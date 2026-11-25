@@ -154,6 +154,38 @@ class TestIsAccessable:
             request, view = build_permission_request(owner, method=method, basename='topic')
             assert IsAccessable().has_object_permission(request, view, topic) is True
 
+    def test_topic_owner_can_update_without_requires_vocabulary_ownership(
+        self, user_factory, topic_factory, vocabulary_factory, topic_member_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
+        member = user_factory()
+        topic_member_factory(
+            topic=topic,
+            member=member,
+            status=TopicMember.TopicMemberStatusEnums.EDITABLE,
+        )
+        vocabulary = vocabulary_factory(topic=topic, created_by=member)
+
+        for method in ['put', 'patch', 'delete']:
+            request, view = build_permission_request(owner, method=method, basename='topic-vocabulary')
+            assert IsAccessable().has_object_permission(request, view, vocabulary) is True
+
+    def test_non_owner_cannot_delete_topic_from_member_context(
+        self, user_factory, topic_factory, topic_member_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
+        requester = user_factory()
+        topic_member_factory(
+            topic=topic,
+            member=requester,
+            status=TopicMember.TopicMemberStatusEnums.EDITABLE,
+        )
+        request, view = build_permission_request(requester, method='delete', basename='topic')
+
+        assert IsAccessable().has_object_permission(request, view, topic) is False
+
     def test_non_member_can_not_read_and_update_private_topic(
         self, user_factory, topic_factory, build_permission_request
     ):
@@ -162,6 +194,27 @@ class TestIsAccessable:
         requester = user_factory()
 
         for method in ['get', 'post', 'put', 'patch', 'delete']:
+            request, view = build_permission_request(requester, method=method, basename='topic')
+            assert IsAccessable().has_object_permission(request, view, topic) is False
+
+    def test_non_member_can_read_public_topic(
+        self, user_factory, topic_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
+        requester = user_factory()
+        request, view = build_permission_request(requester, method='get')
+
+        assert IsAccessable().has_object_permission(request, view, topic) is True
+
+    def test_non_member_can_not_update_public_topic(
+        self, user_factory, topic_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
+        requester = user_factory()
+
+        for method in ['post', 'put', 'patch', 'delete']:
             request, view = build_permission_request(requester, method=method, basename='topic')
             assert IsAccessable().has_object_permission(request, view, topic) is False
 
@@ -212,27 +265,6 @@ class TestIsAccessable:
             request, view = build_permission_request(requester, method=method, basename='topic')
             assert IsAccessable().has_object_permission(request, view, topic) is True
 
-    def test_non_member_can_read_public_topic(
-        self, user_factory, topic_factory, build_permission_request
-    ):
-        owner = user_factory()
-        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
-        requester = user_factory()
-        request, view = build_permission_request(requester, method='get')
-
-        assert IsAccessable().has_object_permission(request, view, topic) is True
-
-    def test_non_member_can_not_update_public_topic(
-        self, user_factory, topic_factory, build_permission_request
-    ):
-        owner = user_factory()
-        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
-        requester = user_factory()
-
-        for method in ['post', 'put', 'patch', 'delete']:
-            request, view = build_permission_request(requester, method=method, basename='topic')
-            assert IsAccessable().has_object_permission(request, view, topic) is False
-
     def test_blocked_member_cannot_access_public_topic(
         self, user_factory, topic_factory, topic_member_factory, build_permission_request
     ):
@@ -247,38 +279,6 @@ class TestIsAccessable:
         request, view = build_permission_request(requester, method='get')
 
         assert IsAccessable().has_object_permission(request, view, topic) is False
-
-    def test_non_owner_cannot_delete_topic_from_member_context(
-        self, user_factory, topic_factory, topic_member_factory, build_permission_request
-    ):
-        owner = user_factory()
-        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
-        requester = user_factory()
-        topic_member_factory(
-            topic=topic,
-            member=requester,
-            status=TopicMember.TopicMemberStatusEnums.EDITABLE,
-        )
-        request, view = build_permission_request(requester, method='delete', basename='topic')
-
-        assert IsAccessable().has_object_permission(request, view, topic) is False
-
-    def test_topic_owner_can_update_without_requires_vocabulary_ownership(
-        self, user_factory, topic_factory, vocabulary_factory, topic_member_factory, build_permission_request
-    ):
-        owner = user_factory()
-        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
-        member = user_factory()
-        topic_member_factory(
-            topic=topic,
-            member=member,
-            status=TopicMember.TopicMemberStatusEnums.EDITABLE,
-        )
-        vocabulary = vocabulary_factory(topic=topic, created_by=member)
-
-        for method in ['put', 'patch', 'delete']:
-            request, view = build_permission_request(owner, method=method, basename='topic-vocabulary')
-            assert IsAccessable().has_object_permission(request, view, vocabulary) is True
 
     def test_vocabulary_update_requires_vocabulary_ownership(
         self, user_factory, topic_factory, vocabulary_factory, topic_member_factory, build_permission_request
@@ -327,8 +327,43 @@ class TestIsAccessable:
 
         assert IsAccessable().has_object_permission(request, view, topic) is False
 
-    def test_non_member_can_not_create_vocabulary_in_public_topic(
-        self, user_factory, topic_factory, build_permission_request
+    def test_readonly_member_can_read_vocabulary_list(
+        self, user_factory, topic_factory, topic_member_factory,
+        vocabulary_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PRIVATE)
+        requester = user_factory()
+        topic_member_factory(
+            topic=topic,
+            member=requester,
+            status=TopicMember.TopicMemberStatusEnums.READ_ONLY,
+        )
+        vocabulary = vocabulary_factory(topic=topic, created_by=requester)
+
+        request, view = build_permission_request(requester, method='get', basename='topic-vocabulary')
+        assert IsAccessable().has_object_permission(request, view, vocabulary) is True
+
+    def test_readonly_member_can_not_edit_thier_vocabulary(
+        self, user_factory, topic_factory, topic_member_factory,
+        vocabulary_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PRIVATE)
+        requester = user_factory()
+        topic_member_factory(
+            topic=topic,
+            member=requester,
+            status=TopicMember.TopicMemberStatusEnums.READ_ONLY,
+        )
+        vocabulary = vocabulary_factory(topic=topic, created_by=requester)
+
+        for method in ['post', 'put', 'patch', 'delete']:
+            request, view = build_permission_request(requester, method=method, basename='topic-vocabulary')
+            assert IsAccessable().has_object_permission(request, view, vocabulary) is False
+
+    def test_non_member_or_pending_member_can_not_create_vocabulary_in_public_topic(
+        self, user_factory, topic_factory, topic_member_factory, build_permission_request
     ):
         owner = user_factory()
         topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PUBLIC)
@@ -336,6 +371,34 @@ class TestIsAccessable:
         request, view = build_permission_request(requester, method='post', basename='topic-vocabulary')
 
         assert IsAccessable().has_object_permission(request, view, topic) is False
+
+        topic_member_factory(
+            topic=topic,
+            member=requester,
+            status=TopicMember.TopicMemberStatusEnums.PENDING,
+        )
+        request, view = build_permission_request(requester, method='post', basename='topic-vocabulary')
+
+        assert IsAccessable().has_object_permission(request, view, topic) is False
+
+    def test_non_member_or_pending_member_can_not_read_vocabulary_list_in_private_topic(
+        self, user_factory, topic_factory, topic_member_factory, vocabulary_factory, build_permission_request
+    ):
+        owner = user_factory()
+        topic = topic_factory(created_by=owner, status=Topic.TopicStatusEnums.PRIVATE)
+        vocabulary = vocabulary_factory(topic=topic, created_by=owner)
+        requester = user_factory()
+
+        request, view = build_permission_request(requester, method='get', basename='topic-vocabulary')
+        assert IsAccessable().has_object_permission(request, view, vocabulary) is False
+
+        topic_member_factory(
+            topic=topic,
+            member=requester,
+            status=TopicMember.TopicMemberStatusEnums.PENDING,
+        )
+        request, view = build_permission_request(requester, method='get', basename='topic-vocabulary')
+        assert IsAccessable().has_object_permission(request, view, vocabulary) is False
 
 
 @pytest.mark.django_db
