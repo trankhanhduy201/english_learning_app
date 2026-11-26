@@ -142,6 +142,7 @@ class VocabularyViewSet(TopicScopedViewMixin, BaseModelViewSet, BulkDestroyModel
 	create_serializer_class = CreateVocabularySerializer
 	update_serializer_class = UpdateVocabularySerializer
 	filterset_class = VocabularyFilter
+	pagination_class = CustomPageNumberPagination
 	permission_classes = [IsAccessable, CanBulkDeleteVocab]
 	auto_add_created_by = True
 	invalidate_data_after_update = False

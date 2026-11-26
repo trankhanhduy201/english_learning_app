@@ -1,7 +1,12 @@
 import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const Pagination = ({ current_page, total_pages, onPageChange }) => {
+const Pagination = ({
+  current_page,
+  total_pages,
+  onPageChange,
+  className = "mb-3 mt-3",
+}) => {
   const handlePrevious = () => {
     if (current_page > 1) {
       onPageChange(current_page - 1);
@@ -41,8 +46,8 @@ const Pagination = ({ current_page, total_pages, onPageChange }) => {
   };
 
   return (
-    <div className="pagination-container">
-      <div className="pagination-info mb-3 mt-3">
+    <div className={`pagination-container ${className}`}>
+      <div className="pagination-info">
         <ul className="pagination">
           <li className={`page-item ${current_page == 1 ? "disabled" : ""}`}>
             <button

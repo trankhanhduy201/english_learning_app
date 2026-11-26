@@ -20,8 +20,11 @@ export const importVocabThunk = createThunkWithCallback(
 
 export const getVocabsThunk = createThunkWithCallback(
   "vocabs/get",
-  async ({ topicId, inclTranslations = false }, { dispatch, rejectWithValue }) => {
-    const query = inclTranslations ? { with: 'translations' } : {};
+  async ({ topicId, inclTranslations = false, filters = {} }, { dispatch, rejectWithValue }) => {
+    const query = {
+      ...(inclTranslations ? { with: 'translations' } : {}),
+      ...filters,
+    };
     const response = await vocabApi.getVocabs(topicId, { query });
     if (response.status === "error") {
       return rejectWithErrorValue(dispatch, rejectWithValue, response);

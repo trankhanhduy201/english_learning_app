@@ -5,7 +5,7 @@ import DeleteConfirmButton from "../../DeleteConfirmButton";
 import { getUserDisplayName } from "../../../commons/userAvatar";
 
 const ROW_HEIGHT = 60;
-const LIST_HEIGHT = ROW_HEIGHT * 7;
+const LIST_HEIGHT = ROW_HEIGHT * 10;
 const LIST_WIDTH = "100%";
 
 const RowComponent = ({ index, style, ...rest }) => {
@@ -62,6 +62,10 @@ const ListVocabTable = memo(
     topicId,
     isSearching,
     onSearchVocab,
+    searchText = "",
+    authors = [],
+    selectedAuthor = "",
+    onAuthorFilter = null,
     onPlayAudio = null,
     delVocabFetcher = null,
     onDeleteVocabSuccess = null,
@@ -91,15 +95,31 @@ const ListVocabTable = memo(
               name="search_word"
               className="form-control vocab-search-input"
               placeholder="Search word, description..."
+              value={searchText}
               onChange={(e) => onSearchVocab(e.target.value)}
             />
+            <select
+              className="form-select vocab-author-filter"
+              value={selectedAuthor}
+              onChange={(e) => onAuthorFilter?.(e.target.value)}
+              aria-label="Filter vocabularies by author"
+            >
+              <option value="">All members</option>
+              {authors.map((author) => (
+                <option key={author.id} value={author.id}>
+                  {author.name}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 
         {/* Content */}
         <div className="vocab-content">
           {isSearching ? (
-            <div className="vocab-message">Searching...</div>
+            <div className="vocab-message">
+              Searching...
+            </div>
           ) : vocabs.length > 0 ? (
             <List
               listRef={listRef}

@@ -56,6 +56,7 @@ const topicShouldRevalidate = ({
   currentUrl,
   nextUrl,
 }) => {
+  console.log(formData, actionResult);
   if (formData) {
     if (isShouldNotRevalidate(formData, actionResult)) {
       return false;
@@ -153,6 +154,10 @@ export const createAppRouter = () => createBrowserRouter(
                 {
                   path: "vocab/import",
                   action: vocabsAction.importVocabs,
+                },
+                {
+                  path: "vocab/list",
+                  loader: vocabsLoader.getVocabs,
                 },
                 {
                   path: "vocab/delete",

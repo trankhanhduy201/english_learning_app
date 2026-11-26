@@ -1,4 +1,4 @@
-from django.db.models import Prefetch, Exists, OuterRef, Count
+from django.db.models import Prefetch, Exists, OuterRef, Count, Q
 from flashcards.querysets.bases import BaseQuerySet
 from flashcards.querysets.mixins import OwnerMixin
 
@@ -36,6 +36,12 @@ class VocabQuerySet(BaseQuerySet, OwnerMixin):
             language=language
         )
         return self.filter(Exists(sub_query))
+
+    def search_by_keyword(self, keyword):
+        return self.filter(
+            Q(word__icontains=keyword)
+            | Q(descriptions__icontains=keyword)
+        )
 
     def count_vocabs(self):
         return self.values('topic') \

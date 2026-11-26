@@ -202,7 +202,7 @@
 .vocab-table-container {
   display: flex;
   flex-direction: column;
-  max-height: 477px;
+  /* max-height: 477px; */
   overflow: hidden;
   background: #fff;
   border: 1px solid #dee2e6;
@@ -223,11 +223,19 @@
 }
 
 .vocab-search-row {
+  display: flex;
+  gap: 8px;
   padding: 12px;
 }
 
 .vocab-search-input {
+  flex: 1;
   padding: 8px 12px;
+}
+
+.vocab-author-filter {
+  width: 220px;
+  flex: 0 0 220px;
 }
 
 .vocab-content {
@@ -422,7 +430,7 @@
   .vocab-table-container {
     display: flex;
     flex-direction: column;
-    max-height: 421px;
+    /* max-height: 421px; */
     overflow: hidden;
     background: #fff;
     border: 1px solid #dee2e6;

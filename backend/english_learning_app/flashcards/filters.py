@@ -39,6 +39,16 @@ class TopicFilter(django_filters.FilterSet):
 class VocabularyFilter(django_filters.FilterSet):
 	topic_id = django_filters.NumberFilter(field_name='topic__id')
 	lang = django_filters.CharFilter(method='filter_has_translation', label='Languge')
+	text_search = django_filters.CharFilter(
+		method='filter_text_search',
+		label='Search word or description'
+	)
+	created_by = django_filters.NumberFilter(field_name='created_by_id')
+	
+	def filter_text_search(self, queryset, name, value):
+		if not value:
+			return queryset
+		return queryset.search_by_keyword(value)
 	
 	def filter_has_translation(self, queryset, name, value):
 		lang = self.request.GET.get('lang', 'en')

@@ -103,9 +103,9 @@ const Topic = memo(() => {
             >
               <Suspense fallback={<p className="text-center">Loading...</p>}>
                 <Await resolve={loaderData.vocabsPromise}>
-                  {(vocabDatas) => (
+                  {(vocabData) => (
                     <>
-                      <ListVocab vocabDatas={vocabDatas} topicId={topicId} />
+                      <ListVocab vocabData={vocabData} topicId={topicId} />
                     </>
                   )}
                 </Await>
