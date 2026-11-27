@@ -54,7 +54,6 @@ export const getTopic = async ({ request, params }) => {
     const topicData = store
       .dispatch(getTopicThunk({ topicId }))
       .unwrap()
-      .then((topic) => topic);
 
     return {
       topicData,
