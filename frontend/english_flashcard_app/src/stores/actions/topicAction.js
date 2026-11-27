@@ -23,7 +23,7 @@ export const getTopicThunk = createThunkWithCallback(
     if (response.status === "error") {
       return rejectWithErrorValue(dispatch, rejectWithValue, response);
     }
-    return response;
+    return response.data;
   },
 );
 
@@ -47,7 +47,7 @@ export const updateTopicThunk = createThunkWithCallback(
       return rejectWithErrorValue(dispatch, rejectWithValue, response);
     }
     dispatchSuccessAlert(dispatch, "Topic is updated successfully");
-    return response;
+    return response.data;
   },
 );
 
@@ -112,7 +112,10 @@ export const memberInteractTopicThunk = createThunkWithCallback(
 
       if (response?.status === "success") {
         dispatchSuccessAlert(dispatch, message);
-        return response
+        return {
+          id: topicId,
+          current_member: response.data,
+        };
       }
       return rejectWithErrorValue(dispatch, rejectWithValue, response);
     } catch (error) {

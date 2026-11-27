@@ -11,7 +11,7 @@ import TranslationTabs from "../components/pages/vocab/TranslationTabs";
 import LoadingOverlay from "../components/LoadingOverlay";
 import VocabDetail from "../components/pages/vocab/VocabDetail";
 import VocabErrors from "../components/pages/vocab/VocabErrors";
-import { useTopicContext } from "../contexts/TopicContext";
+import { useSelector } from "react-redux";
 import { ErrorBoundary } from "react-error-boundary";
 
 const Vocab = memo(() => {
@@ -20,7 +20,7 @@ const Vocab = memo(() => {
   const { topicId, vocabId } = useParams();
   const { vocabPromise } = useLoaderData();
   const isNew = () => vocabId === "new";
-  const { topic: topicData } = useTopicContext();
+  const topicData = useSelector((state) => state.topic ?? null);
   const formRef = useRef();
 
   const handleDelVocab = () => {

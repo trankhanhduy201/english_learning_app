@@ -1,8 +1,8 @@
-import { memo, useEffect } from "react";
+import { memo } from "react";
 import { useFetcher, Link } from "react-router-dom";
 import DeleteConfirmButton from "../../DeleteConfirmButton";
 import { LANGUAGES } from "../../../configs/langConfig";
-import { useTopicContext } from "../../../contexts/TopicContext";
+import { useSelector } from "react-redux";
 import FieldErrors from "../../../components/FieldErrors";
 import Dropdown from "../../../components/Dropdown";
 import UploadImageInput from "../../UploadImageInput";
@@ -10,35 +10,20 @@ import RadioButtons from "../../RadioButtons";
 import { TOPIC_STATUS } from "../../../configs/appConfig";
 import TopicMembers from "./TopicMembers";
 
-const TopicDetail = memo(({ topic = null, topicId = "", isNew = false }) => {
+const TopicDetail = memo(({ isNew = false }) => {
   const editTopicFetcher = useFetcher();
   const delTopicFetcher = useFetcher();
-  const { setTopic } = useTopicContext();
+  const topic = useSelector((state) => state.topic ?? null);
 
   const isSubmitting =
     editTopicFetcher.state === "submitting" ||
     delTopicFetcher.state === "submitting";
 
-  useEffect(() => {
-    setTopic(topic);
-  }, [setTopic, topic]);
-
-  useEffect(() => {
-    if (
-      editTopicFetcher.data?.status === "success" &&
-      editTopicFetcher.data?.data
-    ) {
-      setTopic(prev => ({
-        ...prev,
-        ...editTopicFetcher.data.data
-      }));
-    }
-  }, [editTopicFetcher.data, setTopic]);
 
   return (
     <>
       <editTopicFetcher.Form
-        action={isNew ? "/topics/new" : `/topic/${topicId}`}
+        action={isNew ? "/topics/new" : `/topic/${topic?.id }`}
         method={isNew ? "post" : "put"}
         encType="multipart/form-data"
       >
@@ -51,7 +36,7 @@ const TopicDetail = memo(({ topic = null, topicId = "", isNew = false }) => {
               </label>
               <UploadImageInput
                 name="image"
-                imageUrl={editTopicFetcher?.data?.data?.image_info?.url ?? topic?.image_info?.url}
+                imageUrl={topic?.image_info?.url}
                 placeholderUrl={undefined}
                 shape="circle"
               />
@@ -145,7 +130,7 @@ const TopicDetail = memo(({ topic = null, topicId = "", isNew = false }) => {
             <span className={`btn-text ${!isNew ? "--d-sm-none" : ""}`}> List topic</span>
           </Link>
           {!isNew && (
-            <Link to={`/topic/${topicId}/learn`} className="btn btn-success me-2">
+            <Link to={`/topic/${topic?.id }/learn`} className="btn btn-success me-2">
               <i className="bi bi-clipboard-pulse text-white"></i>
               <span className="btn-text --d-sm-none"> Learn</span>
             </Link>
@@ -162,7 +147,7 @@ const TopicDetail = memo(({ topic = null, topicId = "", isNew = false }) => {
           </button>
           {!isNew && (
             <DeleteConfirmButton
-              action={`/topic/${topicId}/delete?redirectTo=topics`}
+              action={`/topic/${topic?.id }/delete?redirectTo=topics`}
               formName="deleting_topic"
               btnClass="btn-danger"
               color="white"
@@ -181,7 +166,7 @@ const TopicDetail = memo(({ topic = null, topicId = "", isNew = false }) => {
           <div className="row">
             <div className="mb-3">
               <TopicMembers 
-                topicId={topicId} 
+                topicId={topic?.id } 
                 defaultMembers={topic?.members ?? []} 
               />
             </div>

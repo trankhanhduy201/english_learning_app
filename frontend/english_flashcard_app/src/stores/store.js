@@ -5,6 +5,7 @@ import langSlice from "./slices/langSlice";
 import notificationSlice from "./slices/notificationSlice";
 import sidebarSlice from "./slices/sidebarSlice";
 import userSlice from "./slices/userSlice";
+import topicSlice from "./slices/topicSlice";
 
 const store = configureStore({
   reducer: {
@@ -13,6 +14,7 @@ const store = configureStore({
     notifications: notificationSlice,
     sidebar: sidebarSlice,
     user: userSlice,
+    topic: topicSlice,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(notificationMiddleware),

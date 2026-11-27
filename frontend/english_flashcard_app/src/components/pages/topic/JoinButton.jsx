@@ -1,5 +1,5 @@
 
-import { memo, useCallback, useEffect, useRef } from "react";
+import { memo, useCallback, useEffect } from "react";
 import { useFetcher } from "react-router-dom";
 
 const JoinButton = memo(({
@@ -7,10 +7,8 @@ const JoinButton = memo(({
   compact = false,
   topicId,
   topicMember = null,
-  updateTopicMember = null
 }) => {
   const handleJoinFetcher = useFetcher();
-  const processedResult = useRef(null);
 
   // Button state
   const hasMemberRecord = Boolean(topicMember?.has_member_record);
@@ -47,23 +45,6 @@ const JoinButton = memo(({
       method: "post"
     });
   }, [handleJoinFetcher, topicId]);
-
-  useEffect(() => {
-    if (
-      handleJoinFetcher.state === 'idle' &&
-      handleJoinFetcher.data?.status === 'success' &&
-      processedResult.current !== handleJoinFetcher.data
-    ) {
-      processedResult.current = handleJoinFetcher.data;
-      updateTopicMember?.({
-        ...handleJoinFetcher.data.data
-      });
-    }
-  }, [
-    handleJoinFetcher.state,
-    handleJoinFetcher.data,
-    updateTopicMember,
-  ]);
 
   if (!topicMember || topicMember.is_owner) {
     return null;

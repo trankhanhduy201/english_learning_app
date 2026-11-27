@@ -1,4 +1,4 @@
-import { memo, Suspense, useCallback } from "react";
+import { memo, Suspense, useEffect } from "react";
 import {
   useLoaderData,
   Await,
@@ -10,20 +10,12 @@ import { ErrorBoundary } from "react-error-boundary";
 import TopicDetail from "../components/pages/topic/TopicDetail";
 import ListVocab from "../components/pages/topic/ListVocab";
 import LoadingOverlay from "../components/LoadingOverlay";
-import { TopicProvider, useTopicContext } from "../contexts/TopicContext";
+import { useDispatch, useSelector } from "react-redux";
+import { clearTopic } from "../stores/slices/topicSlice";
 import JoinButton from "../components/pages/topic/JoinButton";
 
 const TopicHeader = memo(() => {
-  const { topic, setTopic } = useTopicContext();
-  const updateTopicMember = useCallback((newTopicMember) => {
-    setTopic(prev => ({
-      ...prev,
-      current_member: {
-        ...prev.current_member,
-        ...newTopicMember
-      }
-    }));
-  }, [setTopic]);
+  const topic = useSelector((state) => state.topic ?? null);
 
   return (
     <>
@@ -33,7 +25,6 @@ const TopicHeader = memo(() => {
           <JoinButton
             topicId={topic.id}
             topicMember={topic.current_member}
-            updateTopicMember={updateTopicMember}
           />
         }
       </div>
@@ -46,13 +37,20 @@ const Topic = memo(() => {
   const { topicId } = useParams();
   const isNew = () => isNaN(topicId);
   const loaderData = useLoaderData();
+  const dispatch = useDispatch();
+
+  // Clear topic state when unmounting
+  useEffect(() => {
+    if (isNaN(topicId)) dispatch(clearTopic());
+    return () => dispatch(clearTopic());
+  }, [dispatch, topicId]);
+
   const redirectToTopics = (topic) => {
     return !(topic && !topic?.current_member?.is_blocking);
   }
 
   return (
-    <TopicProvider initialTopic={null}>
-      <div className="row">
+    <div className="row">
         <div className={`${isNew() ? "col-12" : "col-lg-12"} text-start mb-4`}>
           {!isNew() ? (
             <>
@@ -72,11 +70,7 @@ const Topic = memo(() => {
                         {!redirectToTopics(topic) ? (
                           <>
                             <TopicHeader />
-                            <TopicDetail
-                              topic={topic}
-                              topicId={topicId}
-                              isNew={isNew()}
-                            />
+                            <TopicDetail isNew={isNew()} />
                           </>
                         ) : (
                           <Navigate to="/topics" />
@@ -115,7 +109,6 @@ const Topic = memo(() => {
           </div>
         )}
       </div>
-    </TopicProvider>
   );
 });
 

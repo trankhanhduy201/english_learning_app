@@ -11,7 +11,6 @@ import ListVocabTable from "./ListVocabTable";
 import LoadingOverlay from "../../LoadingOverlay";
 import DeleteConfirmButton from "../../DeleteConfirmButton";
 import useAudio from "../../../hooks/useAudio";
-import { useTopicContext } from "../../../contexts/TopicContext";
 import useFetchAudioNotification from "../../../hooks/useFetchAudioNotification";
 import Pagination from "../../Pagination";
 import { getUserDisplayName } from "../../../commons/userAvatar";
@@ -34,7 +33,7 @@ const ListVocabDetail = memo(({
   const [ showImportTextModal, setShowImportTextModal ] = useState(false);
   const { audioRef, onPlayAudio } = useAudio();
   const delVocabFetcher = useFetcher();
-  const { topic } = useTopicContext();
+  const topic = useSelector((state) => state.topic ?? null);
   const currentUser = useSelector((state) => state.user ?? {});
 
   const onCloseImportTextModal = useCallback(() => {
