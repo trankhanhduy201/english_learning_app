@@ -20,7 +20,7 @@ const Vocab = memo(() => {
   const { topicId, vocabId } = useParams();
   const { vocabPromise } = useLoaderData();
   const isNew = () => vocabId === "new";
-  const topicData = useSelector((state) => state.topic ?? null);
+  const topicData = useSelector((state) => state.topicDetail?.topic ?? null);
   const formRef = useRef();
 
   const handleDelVocab = () => {
@@ -49,6 +49,7 @@ const Vocab = memo(() => {
         action={`/topic/${topicId}/vocab/${vocabId}`}
         method={isNew() ? "POST" : "PUT"}
       >
+        <input type="hidden" name="_not_revalidate" defaultValue="1" />
         <input
           type="hidden"
           name="_form_name"

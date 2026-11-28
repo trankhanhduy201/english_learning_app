@@ -29,7 +29,10 @@ export const getVocabsThunk = createThunkWithCallback(
     if (response.status === "error") {
       return rejectWithErrorValue(dispatch, rejectWithValue, response);
     }
-    return response;
+    return {
+      items: response.data ?? [],
+      pagination: response.meta?.paginations ?? null,
+    };
   },
 );
 
@@ -65,7 +68,7 @@ export const updateVocabThunk = createThunkWithCallback(
       return rejectWithErrorValue(null, rejectWithValue, response);
     }
     dispatchSuccessAlert(dispatch, "Vocab is updated successfully");
-    return response;
+    return response.data;
   },
 );
 

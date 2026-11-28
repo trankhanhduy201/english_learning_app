@@ -5,14 +5,15 @@ import LoadingOverlay from "../components/LoadingOverlay";
 import useCheckAuth from "../hooks/useCheckAuth";
 
 const Dashboard = lazy(() => import("../pages/Dashboard"));
+const Settings = lazy(() => import("../pages/Settings"));
+const Profile = lazy(() => import("../pages/Profile"));
 const Topics = lazy(() => import("../pages/Topics"));
 const Topic = lazy(() => import("../pages/Topic"));
 const TopicLearn = lazy(() => import("../pages/TopicLearn"));
-const Vocab = lazy(() => import("../pages/Vocab"));
-const Settings = lazy(() => import("../pages/Settings"));
-const Profile = lazy(() => import("../pages/Profile"));
-const VocabModal = lazy(() => import("../pages/VocabModal"));
 const TopicModal = lazy(() => import("../pages/TopicModal"));
+const Vocab = lazy(() => import("../pages/Vocab"));
+const VocabModal = lazy(() => import("../pages/VocabModal"));
+const VocabImportModal = lazy(() =>import("../pages/VocabImportModal"));
 
 const Page = memo(({ pageName }) => {
   switch (pageName) {
@@ -34,6 +35,8 @@ const Page = memo(({ pageName }) => {
       return <VocabModal />;
     case "TopicLearn":
       return <TopicLearn />;
+    case "VocabImportModal":
+      return <VocabImportModal />;
     default:
       return <Dashboard />;
   }

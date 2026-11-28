@@ -11,11 +11,11 @@ import TopicDetail from "../components/pages/topic/TopicDetail";
 import ListVocab from "../components/pages/topic/ListVocab";
 import LoadingOverlay from "../components/LoadingOverlay";
 import { useDispatch, useSelector } from "react-redux";
-import { clearTopic } from "../stores/slices/topicSlice";
+import { clearTopicDetail } from "../stores/slices/topicSlice";
 import JoinButton from "../components/pages/topic/JoinButton";
 
 const TopicHeader = memo(() => {
-  const topic = useSelector((state) => state.topic ?? null);
+  const topic = useSelector((state) => state.topicDetail?.topic ?? null);
 
   return (
     <>
@@ -41,8 +41,8 @@ const Topic = memo(() => {
 
   // Clear topic state when unmounting
   useEffect(() => {
-    if (isNaN(topicId)) dispatch(clearTopic());
-    return () => dispatch(clearTopic());
+    if (isNaN(topicId)) dispatch(clearTopicDetail());
+    return () => dispatch(clearTopicDetail());
   }, [dispatch, topicId]);
 
   const redirectToTopics = (topic) => {
@@ -96,13 +96,7 @@ const Topic = memo(() => {
               fallback={<p className="alert alert-danger">Can not get data</p>}
             >
               <Suspense fallback={<p className="text-center">Loading...</p>}>
-                <Await resolve={loaderData.vocabsPromise}>
-                  {(vocabData) => (
-                    <>
-                      <ListVocab vocabData={vocabData} topicId={topicId} />
-                    </>
-                  )}
-                </Await>
+                <ListVocab />
               </Suspense>
             </ErrorBoundary>
             <Outlet />

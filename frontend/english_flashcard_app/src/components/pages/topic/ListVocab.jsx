@@ -3,10 +3,8 @@ import {
   useCallback,
   useEffect,
   useMemo,
-  useState,
 } from "react";
-import { Link, useFetcher, useSearchParams } from "react-router-dom";
-import ImportTextModal from "../topic/ImportTextModal";
+import { Link, useFetcher, useParams, useSearchParams } from "react-router-dom";
 import ListVocabTable from "./ListVocabTable";
 import LoadingOverlay from "../../LoadingOverlay";
 import DeleteConfirmButton from "../../DeleteConfirmButton";
@@ -15,57 +13,23 @@ import useFetchAudioNotification from "../../../hooks/useFetchAudioNotification"
 import Pagination from "../../Pagination";
 import { getUserDisplayName } from "../../../commons/userAvatar";
 import { useSelector } from "react-redux";
-import useVocabParams from "../../../hooks/useVocabParams";
+import useVocabSearch from "../../../hooks/useVocabSearch";
 
 const ListVocabDetail = memo(({
+  topicData,
   vocabDatas,
   paginations,
-  members = [],
-  topicId,
+  authors = [],
   onDeleteVocabSuccess,
   isSearching,
   searchText,
   selectedAuthor,
-  onSearchVocab,
+  onSearchText,
   onAuthorFilter,
   onPageChange,
 }) => {
-  const [ showImportTextModal, setShowImportTextModal ] = useState(false);
   const { audioRef, onPlayAudio } = useAudio();
   const delVocabFetcher = useFetcher();
-  const topic = useSelector((state) => state.topic ?? null);
-  const currentUser = useSelector((state) => state.user ?? {});
-
-  const onCloseImportTextModal = useCallback(() => {
-    setShowImportTextModal(false);
-  });
-
-  const authors = useMemo(() => {
-    const result = [];
-    const seen = new Set();
-
-    const currentUserId = currentUser?.id ?? currentUser?.user_id;
-    if (currentUserId) {
-      seen.add(String(currentUserId));
-      result.push({ id: currentUserId, name: "Only me" });
-    }
-
-    const owner = topic?.created_by;
-    if (owner?.id && currentUserId != owner.id) {
-      seen.add(String(owner.id));
-      result.push({ id: owner.id, name: getUserDisplayName(owner) });
-    }
-
-    for (const member of members) {
-      if (!member.member_id || seen.has(String(member.member_id))) continue;
-      seen.add(String(member.member_id));
-      result.push({
-        id: member.member_id,
-        name: member.member_name || member.member_username || "User",
-      });
-    }
-    return result;
-  }, [currentUser, members, topic]);
 
   return (
     <>
@@ -76,9 +40,9 @@ const ListVocabDetail = memo(({
         )}
         <ListVocabTable
           vocabs={vocabDatas}
-          topicId={topicId}
+          topicId={topicData.topicId}
           isSearching={isSearching}
-          onSearchVocab={onSearchVocab}
+          onSearchText={onSearchText}
           searchText={searchText}
           authors={authors}
           selectedAuthor={selectedAuthor}
@@ -100,21 +64,21 @@ const ListVocabDetail = memo(({
           </div>
           <div className="d-block">
             <Link
-              to={`/topic/${topicId}/vocab/export`}
+              to={`/topic/${topicData.topicId}/vocab/export`}
               className="btn btn-secondary me-2"
             >
               <i className="bi bi-download"></i>
               <span className="btn-text --d-sm-none"> Export</span>
             </Link>
-            <button
-              onClick={() => setShowImportTextModal(true)}
+            <Link
+              to={`/topic/${topicData.topicId}/vocab/import`}
               className="btn btn-secondary me-2"
             >
               <i className="bi bi-upload"></i>
               <span className="btn-text --d-sm-none"> Import</span>
-            </button>
+            </Link>
             <Link
-              to={`/topic/${topicId}/vocab/new`}
+              to={`/topic/${topicData.topicId}/vocab/new`}
               className="btn btn-secondary me-2"
             >
               <i className="bi bi-plus-circle"></i>
@@ -122,26 +86,24 @@ const ListVocabDetail = memo(({
             </Link>
             <DeleteConfirmButton
               label="Delete all"
-              action={`/topic/${topicId}/vocab/delete`}
+              action={`/topic/${topicData.topicId}/vocab/delete`}
               formName={"deleting_all_vocab"}
-              confirmMessage={`Are you sure you want to delete all vocabularies of "${topic?.name}" topic?`}
+              confirmMessage={`Are you sure you want to delete all vocabularies of "${topicData.topicName}" topic?`}
             />
           </div>
         </div>
-        {showImportTextModal && (
-          <ImportTextModal
-            topicId={topicId}
-            learningLang={topic?.learning_language} // <-- use context value
-            onClose={onCloseImportTextModal}
-          />
-        )}
       </div>
     </>
   );
 });
 
-const ListVocab = memo(({ vocabData, topicId }) => {
+const ListVocab = memo(() => {
   const [searchParams] = useSearchParams();
+
+  const topic = useSelector((state) => state.topicDetail?.topic ?? null);
+  const currentUser = useSelector((state) => state.user ?? {});
+  const detailMembers = useSelector((state) => state.topicDetail?.members ?? []);
+
   const initialParams = useMemo(() => ({
     text_search: searchParams.get("text_search") || "",
     created_by: searchParams.get("created_by") || "",
@@ -154,12 +116,40 @@ const ListVocab = memo(({ vocabData, topicId }) => {
     isFetching,
     searchText,
     selectedAuthor,
-    onSearchVocab,
+    onSearchText,
     onAuthorFilter,
     onPageChange,
     removeVocab,
-  } = useVocabParams({ topicId, initialVocabData: vocabData, initialParams });
+  } = useVocabSearch({ topicId: topic?.id, initialParams });
   const { audioDatas } = useFetchAudioNotification();
+  
+  const authors = useMemo(() => {
+    const result = [];
+    const seen = new Set();
+    const currentUserId = currentUser?.id ?? currentUser?.user_id;
+
+    if (currentUserId) {
+      seen.add(String(currentUserId));
+      result.push({ id: currentUserId, name: "Only me" });
+    }
+
+    const owner = topic?.created_by;
+    if (owner?.id && currentUserId != owner.id) {
+      seen.add(String(owner.id));
+      result.push({ id: owner.id, name: getUserDisplayName(owner) });
+    }
+
+    for (const member of detailMembers) {
+      if (!member.member_id || seen.has(String(member.member_id))) continue;
+      seen.add(String(member.member_id));
+      result.push({
+        id: member.member_id,
+        name: member.member_name || member.member_username || "User",
+      });
+    }
+
+    return result;
+  }, [currentUser, detailMembers, topic]);
 
   const handleDeleteVocabSuccess = useCallback((vocabId) => {
     removeVocab(vocabId);
@@ -177,15 +167,18 @@ const ListVocab = memo(({ vocabData, topicId }) => {
   
   return (
     <ListVocabDetail
+      topicData={{
+        topicId: topic?.id ?? "",
+        topicName: topic?.name ?? ""
+      }}
       vocabDatas={vocabs}
       paginations={paginations}
-      members={vocabData?.members ?? []}
-      topicId={topicId}
+      authors={authors}
       onDeleteVocabSuccess={handleDeleteVocabSuccess}
       isSearching={isFetching}
       searchText={searchText}
       selectedAuthor={selectedAuthor}
-      onSearchVocab={onSearchVocab}
+      onSearchText={onSearchText}
       onAuthorFilter={onAuthorFilter}
       onPageChange={onPageChange}
     />

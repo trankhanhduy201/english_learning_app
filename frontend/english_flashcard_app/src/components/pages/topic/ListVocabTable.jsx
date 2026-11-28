@@ -61,7 +61,7 @@ const ListVocabTable = memo(
     vocabs,
     topicId,
     isSearching,
-    onSearchVocab,
+    onSearchText,
     searchText = "",
     authors = [],
     selectedAuthor = "",
@@ -96,7 +96,7 @@ const ListVocabTable = memo(
               className="form-control vocab-search-input"
               placeholder="Search word, description..."
               value={searchText}
-              onChange={(e) => onSearchVocab(e.target.value)}
+              onChange={(e) => onSearchText(e.target.value)}
             />
             <select
               className="form-select vocab-author-filter"

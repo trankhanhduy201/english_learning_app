@@ -2,8 +2,7 @@ import { useState, useEffect, useMemo, useCallback, memo } from "react";
 import { Modal, Button, Form, InputGroup, Spinner } from "react-bootstrap";
 import { debounce } from "lodash";
 import { useFetcher } from "react-router-dom";
-import useFetch from "../../../hooks/useFetch";
-import { getMembers } from "../../../services/topicApi";
+import { useSelector } from "react-redux";
 import RadioButtons from "../../RadioButtons";
 import FieldErrors from "../../FieldErrors";
 import { TOPIC_MEMBER_STATUSES } from "../../../configs/appConfig";
@@ -20,16 +19,7 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
     'updatedMembers': {}
   });
 
-  const callApiFunc = useCallback(
-    (options = {}) => getMembers(topicId, options),
-    [topicId]
-  );
-
-  const { data: allMembers, loading, refetch } = useFetch({
-    callApiFunc,
-    manualFetch: true,
-    throttlingFetch: 60
-  });
+  const allMembers = useSelector((state) => state.topicDetail?.members ?? []);
 
   const handleSearch = useMemo(
     () =>
@@ -53,10 +43,6 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
         return data;
       }, {}));
   }, [allMembers]);
-
-  useEffect(() => {
-    if (showModal) refetch();
-  }, [showModal, refetch]);
 
   useEffect(() => {
     if (!initialMap) return;
@@ -250,7 +236,7 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
         </Modal.Header>
 
         <Modal.Body style={{ minHeight: 67 }}>
-          {(loading || fetcher.state === 'submitting') && (
+          {(fetcher.state === 'submitting') && (
             <div
               className="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
               style={{

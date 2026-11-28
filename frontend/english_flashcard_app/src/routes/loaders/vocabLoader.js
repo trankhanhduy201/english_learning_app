@@ -1,6 +1,5 @@
 import store from "../../stores/store";
 import { getVocabThunk, getVocabsThunk } from "../../stores/actions/vocabAction";
-
 export const getVocabFilters = ({ request }) => {
   const searchParams = new URL(request.url).searchParams;
   return {
@@ -22,8 +21,8 @@ export const getVocabs = async ({ request, params }) => {
       .unwrap();
 
     return {
-      vocabs: response.data ?? [],
-      paginations: response.meta?.paginations ?? null,
+      vocabs: response.items ?? [],
+      paginations: response.pagination ?? null,
     };
   } catch (error) {
     throw new Response("", { status: 404 });

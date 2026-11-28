@@ -5,6 +5,17 @@ import {
   rejectWithErrorValue 
 } from "./commonAction";
 
+export const getMembersThunk = createThunkWithCallback(
+  "topic/members/get",
+  async ({ topicId }, { dispatch, rejectWithValue }) => {
+    const response = await topicApi.getMembers(topicId);
+    if (response.status === "error") {
+      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+    }
+    return response.data ?? [];
+  },
+);
+
 export const getTopicsThunk = createThunkWithCallback(
   "topics/get",
   async ({ filters }, { dispatch, rejectWithValue }) => {
@@ -87,7 +98,7 @@ export const updateTopicMembersThunk = createThunkWithCallback(
       return rejectWithErrorValue(dispatch, rejectWithValue, response);
     }
     dispatchSuccessAlert(dispatch, "Topic members are updated successfully");
-    return response;
+    return response.data ?? [];
   },
 );
 

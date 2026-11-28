@@ -1,17 +1,26 @@
-import { memo, useEffect } from "react";
-import { useFetcher } from "react-router-dom";
+import { memo, useCallback, useEffect } from "react";
+import { useFetcher, useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { DEFAULT_LANG, LANGUAGES } from "../../../configs/langConfig";
 import FieldErrors from "../../../components/FieldErrors";
 import Dropdown from "../../../components/Dropdown";
 
-const ImportTextModal = memo(({ topicId, learningLang, onClose }) => {
+const ImportTextModal = memo(() => {
   const fetcher = useFetcher();
+  const navigate = useNavigate();
+  const topic = useSelector((state) => state.topicDetail?.topic ?? null);
+
+  const onClose = useCallback(
+    () => navigate(`/topic/${topic?.id}`), 
+    [navigate, topic?.id]
+  );
 
   useEffect(() => {
-    if (fetcher.state === "idle" && fetcher.data?.status === "success") {
+    if (fetcher.state === "idle" && 
+        fetcher.data?.status === "success") {
       onClose(); // Close modal when import is successful
     }
-  }, [fetcher.state, fetcher.data]);
+  }, [fetcher.state, fetcher.data, onClose]);
 
   return (
     <div
@@ -28,11 +37,12 @@ const ImportTextModal = memo(({ topicId, learningLang, onClose }) => {
           <div className="modal-body">
             <fetcher.Form
               method="post"
-              action={`/topic/${topicId}/vocab/import`}
+              action={`/topic/${topic?.id}/vocab/import`}
             >
+              <input type="hidden" name="_not_revalidate" defaultValue="1" />
               <input type="hidden" name="_form_name" value="importing_vocab" />
               <input type="hidden" name="import_type" value="text" />
-              <input type="hidden" name="language_from" value={learningLang} />
+              <input type="hidden" name="language_from" value={topic?.learning_language ?? ""} />
               <div className="mb-3 col-lg-4">
                 <label htmlFor="language_to" className="form-label">
                   Which language do you want to translate?

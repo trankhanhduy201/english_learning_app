@@ -56,15 +56,15 @@ const topicShouldRevalidate = ({
   currentUrl,
   nextUrl,
 }) => {
-  console.log(formData, actionResult);
   if (formData) {
     if (isShouldNotRevalidate(formData, actionResult)) {
       return false;
     }
-    const formName = formData?.get("_form_name") ?? "";
-    if (formName.includes("vocab")) {
-      return true;
-    }
+    // Handle reload for specific form
+    // const formName = formData?.get("_form_name") ?? "";
+    // if (formName.includes("vocab")) {
+    //   return true;
+    // }
   }
   return false;
 };
@@ -153,6 +153,7 @@ export const createAppRouter = () => createBrowserRouter(
                 },
                 {
                   path: "vocab/import",
+                  element: <PrivatePage pageName="VocabImportModal" />,
                   action: vocabsAction.importVocabs,
                 },
                 {

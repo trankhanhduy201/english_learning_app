@@ -1,8 +1,11 @@
 import { redirect } from "react-router-dom";
 import store from "../../stores/store";
-import { getTopicsThunk, getTopicThunk } from "../../stores/actions/topicAction";
+import {
+  getTopicsThunk,
+  getTopicThunk,
+  getMembersThunk,
+} from "../../stores/actions/topicAction";
 import { getVocabsThunk } from "../../stores/actions/vocabAction";
-import { getMembers } from "../../services/topicApi";
 
 export const getFilters = ({ request }) => {
   const searchParams = new URL(request.url).searchParams;
@@ -38,18 +41,13 @@ export const getTopic = async ({ request, params }) => {
   }
 
   try {
-    const membersPromise = getMembers(topicId).then((resp) =>
-      resp.status === "error" ? [] : resp.data ?? []
-    );
+    const membersPromise = store
+      .dispatch(getMembersThunk({ topicId }))
+      .unwrap();
 
     const vocabsPromise = store
       .dispatch(getVocabsThunk({ topicId, inclTranslations: true }))
-      .unwrap()
-      .then(async (resp) => ({
-        vocabs: resp.data ?? [],
-        paginations: resp.meta?.paginations ?? null,
-        members: await membersPromise,
-      }));
+      .unwrap();
 
     const topicData = store
       .dispatch(getTopicThunk({ topicId }))
@@ -58,6 +56,7 @@ export const getTopic = async ({ request, params }) => {
     return {
       topicData,
       vocabsPromise,
+      membersPromise,
     };
   } catch (error) {
     throw new Response("", { status: 404 });

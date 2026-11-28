@@ -13,17 +13,17 @@ import TopicMembers from "./TopicMembers";
 const TopicDetail = memo(({ isNew = false }) => {
   const editTopicFetcher = useFetcher();
   const delTopicFetcher = useFetcher();
-  const topic = useSelector((state) => state.topic ?? null);
+  const topic = useSelector((state) => state.topicDetail?.topic ?? null);
+  const members = useSelector((state) => state.topicDetail?.members ?? []);
 
   const isSubmitting =
     editTopicFetcher.state === "submitting" ||
     delTopicFetcher.state === "submitting";
 
-
   return (
     <>
       <editTopicFetcher.Form
-        action={isNew ? "/topics/new" : `/topic/${topic?.id }`}
+        action={isNew ? "/topics/new" : `/topic/${topic?.id}`}
         method={isNew ? "post" : "put"}
         encType="multipart/form-data"
       >
@@ -166,8 +166,8 @@ const TopicDetail = memo(({ isNew = false }) => {
           <div className="row">
             <div className="mb-3">
               <TopicMembers 
-                topicId={topic?.id } 
-                defaultMembers={topic?.members ?? []} 
+                topicId={topic?.id}
+                defaultMembers={members} 
               />
             </div>
           </div>

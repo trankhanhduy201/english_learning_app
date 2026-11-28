@@ -14,7 +14,7 @@ const store = configureStore({
     notifications: notificationSlice,
     sidebar: sidebarSlice,
     user: userSlice,
-    topic: topicSlice,
+    topicDetail: topicSlice,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(notificationMiddleware),
