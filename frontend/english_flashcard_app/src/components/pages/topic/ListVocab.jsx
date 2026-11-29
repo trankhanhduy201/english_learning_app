@@ -4,7 +4,7 @@ import {
   useEffect,
   useMemo,
 } from "react";
-import { Link, useFetcher, useParams, useSearchParams } from "react-router-dom";
+import { Link, useFetcher, useParams } from "react-router-dom";
 import ListVocabTable from "./ListVocabTable";
 import LoadingOverlay from "../../LoadingOverlay";
 import DeleteConfirmButton from "../../DeleteConfirmButton";
@@ -98,17 +98,11 @@ const ListVocabDetail = memo(({
 });
 
 const ListVocab = memo(() => {
-  const [searchParams] = useSearchParams();
+  const { topicId } = useParams()
 
   const topic = useSelector((state) => state.topicDetail?.topic ?? null);
   const currentUser = useSelector((state) => state.user ?? {});
   const detailMembers = useSelector((state) => state.topicDetail?.members ?? []);
-
-  const initialParams = useMemo(() => ({
-    text_search: searchParams.get("text_search") || "",
-    created_by: searchParams.get("created_by") || "",
-    page: searchParams.get("page") || 1,
-  }), [searchParams]);
   const {
     vocabs,
     setVocabs,
@@ -120,7 +114,7 @@ const ListVocab = memo(() => {
     onAuthorFilter,
     onPageChange,
     removeVocab,
-  } = useVocabSearch({ topicId: topic?.id, initialParams });
+  } = useVocabSearch({ topicId });
   const { audioDatas } = useFetchAudioNotification();
   
   const authors = useMemo(() => {
@@ -168,7 +162,7 @@ const ListVocab = memo(() => {
   return (
     <ListVocabDetail
       topicData={{
-        topicId: topic?.id ?? "",
+        topicId: topicId,
         topicName: topic?.name ?? ""
       }}
       vocabDatas={vocabs}

@@ -14,7 +14,7 @@ export const importVocabThunk = createThunkWithCallback(
       return rejectWithErrorValue(dispatch, rejectWithValue, response);
     }
     dispatchSuccessAlert(dispatch, "Vocabs are imported successfully");
-    return response;
+    return response.data ?? [];
   },
 );
 
@@ -56,7 +56,7 @@ export const createVocabThunk = createThunkWithCallback(
       return rejectWithErrorValue(null, rejectWithValue, response);
     }
     dispatchSuccessAlert(dispatch, "Vocab is created successfully");
-    return response;
+    return response.data;
   },
 );
 

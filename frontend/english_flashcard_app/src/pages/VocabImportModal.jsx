@@ -16,8 +16,7 @@ const VocabImportModal = memo(() => {
   );
 
   useEffect(() => {
-    if (fetcher.state === "idle" && 
-        fetcher.data?.status === "success") {
+    if (fetcher.state === "idle" && fetcher?.data) {
       onClose(); // Close modal when import is successful
     }
   }, [fetcher.state, fetcher.data, onClose]);

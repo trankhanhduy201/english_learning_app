@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, isAnyOf } from "@reduxjs/toolkit";
 import {
   getTopicThunk,
   getMembersThunk,
@@ -6,7 +6,35 @@ import {
   updateTopicMembersThunk,
   memberInteractTopicThunk,
 } from "../actions/topicAction";
-import { getVocabsThunk, updateVocabThunk } from "../actions/vocabAction";
+import {
+  getVocabsThunk,
+  createVocabThunk,
+  importVocabThunk,
+  updateVocabThunk,
+} from "../actions/vocabAction";
+
+const matchesVocabFilters = (vocab, filters = {}) => {
+  const textSearch = (filters.text_search ?? "").trim().toLowerCase();
+  if (textSearch) {
+    const word = (vocab.word ?? "").toLowerCase();
+    const descriptions = (vocab.descriptions ?? "").toLowerCase();
+    if (!word.includes(textSearch) && !descriptions.includes(textSearch)) {
+      return false;
+    }
+  }
+
+  const createdBy = filters.created_by;
+  if (createdBy) {
+    const creatorId = vocab.created_by?.id
+      ?? vocab.created_by_id
+      ?? vocab.created_by;
+    if (parseInt(creatorId) !== parseInt(createdBy)) {
+      return false;
+    }
+  }
+
+  return true;
+};
 
 const initialState = {
   topic: null,
@@ -15,6 +43,11 @@ const initialState = {
     pagination: null,
   },
   members: [],
+  vocabFilters: {
+    text_search: "",
+    created_by: "",
+    page: 1,
+  },
   force_reload_vocab: false,
 };
 
@@ -25,6 +58,13 @@ const topicSlice = createSlice({
     clearTopicDetail: () => initialState,
     setVocabItems: (state, action) => {
       state.vocabs.items = action.payload;
+    },
+    setVocabFilters: (state, action) => {
+      state.vocabFilters = {
+        text_search: action.payload.text_search ?? "",
+        created_by: action.payload.created_by ?? "",
+        page: Number(action.payload.page) || 1,
+      };
     },
     removeVocab: (state, action) => {
       state.vocabs.items = state.vocabs.items.filter(
@@ -42,6 +82,7 @@ const topicSlice = createSlice({
       })
       .addCase(getVocabsThunk.fulfilled, (state, action) => {
         state.vocabs = action.payload;
+        state.force_reload_vocab = false;
       })
       .addCase(getMembersThunk.fulfilled, (state, action) => {
         state.members = action.payload;
@@ -97,13 +138,52 @@ const topicSlice = createSlice({
           ...state.topic.current_member,
           ...current_member,
         };
-      });
+      })
+      .addMatcher(
+        isAnyOf(createVocabThunk.fulfilled, importVocabThunk.fulfilled),
+        (state, action) => {
+          const createdVocab = Array.isArray(action.payload)
+            ? action.payload
+            : action.payload && typeof action.payload === "object"
+              ? [action.payload]
+              : [];
+          if (createdVocab.length === 0) return;
+
+          const matchingVocabs = createdVocab.filter(
+            (vocab) => matchesVocabFilters(vocab, state.vocabFilters),
+          );
+          if (matchingVocabs.length === 0) return;
+
+          const pageSize = state.vocabs.pagination?.page_size ?? 20;
+          const remainingSlots = pageSize - state.vocabs.items.length;
+
+          if (remainingSlots >= matchingVocabs.length) {
+            state.vocabs.items.push(...matchingVocabs);
+          }
+
+          if (state.vocabs.pagination) {
+            const oldTotalItems = state.vocabs.pagination.total_items ?? 0;
+            const oldTotalPages = state.vocabs.pagination.total_pages
+              ?? Math.max(1, Math.ceil(oldTotalItems / pageSize));
+            const totalItems = oldTotalItems + matchingVocabs.length;
+            const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+
+            state.vocabs.pagination.total_items = totalItems;
+            state.vocabs.pagination.total_pages = totalPages;
+
+            if (totalPages > oldTotalPages) {
+              state.force_reload_vocab = true;
+            }
+          }
+        },
+      );
   },
 });
 
 export const {
   clearTopicDetail,
   setVocabItems,
+  setVocabFilters,
   removeVocab,
   resetForceReloadVocab,
 } = topicSlice.actions;

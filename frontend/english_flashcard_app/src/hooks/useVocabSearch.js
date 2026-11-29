@@ -1,16 +1,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { removeVocab, setVocabItems } from "../stores/slices/topicSlice";
+import {
+  removeVocab,
+  setVocabFilters,
+  setVocabItems,
+} from "../stores/slices/topicSlice";
 import { getVocabsThunk } from "../stores/actions/vocabAction";
 import { debounce } from "lodash";
 
-export const useVocabSearch = ({ topicId, initialParams = {} }) => {
-  const [filterParams, setFilterParams] = useState(() => ({
-    text_search: initialParams.text_search || "",
-    created_by: initialParams.created_by || "",
-    page: Number(initialParams.page) || 1,
-  }));
-  const [searchText, setSearchText] = useState(filterParams.text_search);
+export const useVocabSearch = ({ topicId }) => {
+  const filterParams = useSelector(
+    (state) => state.topicDetail?.vocabFilters ?? {
+      text_search: "",
+      created_by: "",
+      page: 1,
+    },
+  );
+  const [searchText, setSearchText] = useState("");
   const [isFetching, setIsFetching] = useState(false);
   const dispatch = useDispatch();
   const vocabs = useSelector((state) => state.topicDetail?.vocabs?.items ?? []);
@@ -47,13 +53,13 @@ export const useVocabSearch = ({ topicId, initialParams = {} }) => {
 
   const debouncedTextSearch = useMemo(
     () => debounce((value) => {
-      setFilterParams((current) => ({
-        ...current,
+      dispatch(setVocabFilters({
+        ...filterParams,
         text_search: value,
         page: 1,
       }));
     }, 300),
-    [],
+    [dispatch, filterParams],
   );
 
   useEffect(
@@ -68,19 +74,19 @@ export const useVocabSearch = ({ topicId, initialParams = {} }) => {
   }, [debouncedTextSearch]);
 
   const onAuthorFilter = useCallback((authorId) => {
-    setFilterParams((current) => ({
-      ...current,
+    dispatch(setVocabFilters({
+      ...filterParams,
       created_by: authorId || "",
       page: 1,
     }));
-  }, []);
+  }, [dispatch, filterParams]);
 
   const onPageChange = useCallback((page) => {
-    setFilterParams((current) => ({
-      ...current,
+    dispatch(setVocabFilters({
+      ...filterParams,
       page: Number(page) || 1,
     }));
-  }, []);
+  }, [dispatch, filterParams]);
 
   const setVocabs = useCallback((updater) => {
     const nextItems = typeof updater === "function"
