@@ -9,8 +9,8 @@ export const getDashboardSummaryThunk = createThunkWithCallback(
   async (_, { dispatch, rejectWithValue }) => {
     const response = await dashboardApi.getDashboardSummary();
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
-    return response;
+    return response.data;
   },
 );

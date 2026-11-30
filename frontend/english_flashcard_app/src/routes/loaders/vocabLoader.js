@@ -40,8 +40,7 @@ export const getVocab = async ({ request, params }) => {
           vocabId,
           inclTranslations: true 
         }))
-        .unwrap()
-        .then((resp) => resp.data);
+        .unwrap();
     }
     return { vocabPromise };
   } catch (error) {

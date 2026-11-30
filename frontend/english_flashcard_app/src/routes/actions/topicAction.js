@@ -76,7 +76,7 @@ export const createTopic = async ({ request }) => {
   if (data?.status === "error") return data;
   try {
     const result = await store.dispatch(createTopicThunk({ data })).unwrap();
-    return redirect(`/topic/${result.data.id}`);
+    return redirect(`/topic/${result.id}`);
   } catch (err) {
     return err;
   }
@@ -123,7 +123,8 @@ export const updateMembers = async ({ request, params }) => {
     return await updateTopicMembers(params.topicId, validatedData.updating_member_data);
   } catch (_e) {
     return {
-      error: "Can not update topic members",
+      status: "error",
+      errors: ["Can not update topic members"],
     };
   }
 };

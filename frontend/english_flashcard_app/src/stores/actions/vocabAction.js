@@ -11,7 +11,7 @@ export const importVocabThunk = createThunkWithCallback(
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
     const response = await vocabApi.importVocabs(topicId, data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     dispatchSuccessAlert(dispatch, "Vocabs are imported successfully");
     return response.data ?? [];
@@ -27,7 +27,7 @@ export const getVocabsThunk = createThunkWithCallback(
     };
     const response = await vocabApi.getVocabs(topicId, { query });
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     return {
       items: response.data ?? [],
@@ -42,9 +42,9 @@ export const getVocabThunk = createThunkWithCallback(
     const query = inclTranslations ? { with: 'translations' } : {};
     const response = await vocabApi.getVocab(topicId, vocabId, { query });
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
-    return response;
+    return response.data;
   },
 );
 
@@ -53,7 +53,7 @@ export const createVocabThunk = createThunkWithCallback(
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
     const response = await vocabApi.createVocab(topicId, data);
     if (response.status === "error") {
-      return rejectWithErrorValue(null, rejectWithValue, response);
+      return rejectWithErrorValue(null, rejectWithValue, response.errors);
     }
     dispatchSuccessAlert(dispatch, "Vocab is created successfully");
     return response.data;
@@ -65,7 +65,7 @@ export const updateVocabThunk = createThunkWithCallback(
   async ({ topicId, vocabId, data }, { dispatch, rejectWithValue }) => {
     const response = await vocabApi.updateVocab(topicId, vocabId, data);
     if (response.status === "error") {
-      return rejectWithErrorValue(null, rejectWithValue, response);
+      return rejectWithErrorValue(null, rejectWithValue, response.errors);
     }
     dispatchSuccessAlert(dispatch, "Vocab is updated successfully");
     return response.data;
@@ -80,7 +80,7 @@ export const deleteVocabThunk = createThunkWithCallback(
     const response = await vocabApi.deleteVocab(topicId, vocabId);
     if (response?.status === "error") {
       return rejectWithErrorValue(
-        !vocabDetailPage ? dispatch : null, rejectWithValue, response
+        !vocabDetailPage ? dispatch : null, rejectWithValue, response.errors
       );
     }
 
@@ -98,7 +98,7 @@ export const deleteAllVocabThunk = createThunkWithCallback(
     const respParams = { topic_id: topicId };
     const response = await vocabApi.deleteAllVocabs(topicId);
     if (response?.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
 
     dispatchSuccessAlert(dispatch, "All vocabs are deleted successfully");

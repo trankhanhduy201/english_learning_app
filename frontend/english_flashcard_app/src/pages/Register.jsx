@@ -7,12 +7,13 @@ const Register = () => {
   const formRef = useRef(null);
 
   const apiErrors = useMemo(() => {
-    if (registerFetcher.data?.status !== "error") return {};
     return registerFetcher.data?.errors ?? {};
   }, [registerFetcher.data]);
 
   const isSubmitting = registerFetcher.state === "submitting";
-  const isSuccess = registerFetcher.data?.status === "success";
+  const isSuccess =
+    Boolean(registerFetcher.data) &&
+    registerFetcher.data?.status !== "error";
 
   useEffect(() => {
     if (isSuccess) {
@@ -108,6 +109,7 @@ const Register = () => {
                 name="re_password"
                 placeholder="Repeat your password"
               />
+              <FieldErrors errors={getFieldErrors("re_password")} />
             </div>
 
             <button

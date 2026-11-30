@@ -5,8 +5,7 @@ export const getProfile = async () => {
   try {
     const profileData = store
       .dispatch(getProfileThunk())
-      .unwrap()
-      .then((resp) => resp.data);
+      .unwrap();
 
     return { profileData };
   } catch (error) {

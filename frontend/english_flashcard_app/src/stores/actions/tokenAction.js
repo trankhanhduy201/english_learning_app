@@ -23,8 +23,8 @@ export const revokeTokensThunk = createThunkWithCallback(
   async ({ permanent }, { dispatch, rejectWithValue }) => {
     const response = await revokeTokens({ permanent });
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
-    return response;
+    return response.data;
   },
 );

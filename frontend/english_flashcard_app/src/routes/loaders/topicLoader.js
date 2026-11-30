@@ -25,8 +25,8 @@ export const getTopics = async ({ request }) => {
       }))
       .unwrap()
       .then((resp) => ({
-        topics: resp.data ?? [],
-        paginations: resp.meta?.paginations ?? null,
+        topics: resp.items ?? [],
+        paginations: resp.pagination ?? null,
       }));
     return { topicDatas };
   } catch (error) {

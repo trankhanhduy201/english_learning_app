@@ -38,19 +38,34 @@ class RetrieveUserSerializer(serializers.ModelSerializer):
 
 
 class CreateUserSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(
-        write_only=True, trim_whitespace=False, required=True
-    )
-
     class Meta:
         model = get_user_model()
         fields = [
             "username",
             "password",
             "first_name",
-            "last_name",
-            "email",
+            "last_name"
         ]
+        extra_kwargs = {
+            "username": {
+                "required": True,
+                "allow_blank": False,
+            },
+            "password": {
+                "required": True,
+                "allow_blank": False,
+                "trim_whitespace": False,
+                "write_only": True,
+            },
+            "first_name": {
+                "required": True,
+                "allow_blank": False,
+            },
+            "last_name": {
+                "required": True,
+                "allow_blank": False,
+            }
+        }
 
     def validate_username(self, value):
         username = (value or "").strip()
@@ -87,6 +102,20 @@ class UpdateUserSerializer(serializers.ModelSerializer):
             "avatar",
             "bio",
         ]
+        extra_kwargs = {
+            "email": {
+                "required": True,
+                "allow_blank": False,
+            },
+            "first_name": {
+                "required": True,
+                "allow_blank": False,
+            },
+            "last_name": {
+                "required": True,
+                "allow_blank": False,
+            }
+        }
 
     @transaction.atomic
     def update(self, instance, validated_data):

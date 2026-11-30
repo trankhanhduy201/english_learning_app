@@ -70,12 +70,12 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
 
   useEffect(() => {
     if (fetcher.state !== 'idle') return;
-    if (fetcher.data?.status !== 'success') return;
+    if (fetcher.data?.status === 'error') return;
 
     // Reset updated data in modal
     setModalMembers(prev => ({ ...prev, updatedMembers: {} }));
 
-    let respData = fetcher.data?.data ?? [];
+    let respData = fetcher.data ?? [];
     if (!Array.isArray(respData)) {
       respData = respData ? [respData] : [];
     }
@@ -180,8 +180,7 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
   );
 
   const updateMemberErrors = useMemo(() => {
-    if (fetcher.data?.status !== "error") return {};
-    return fetcher.data?.errors ?? {};
+    return fetcher.data?.errors ?? [];
   }, [fetcher.data]);
 
   const getMemberErrors = useCallback((index) => {

@@ -12,7 +12,7 @@ export const getProfileThunk = createThunkWithCallback(
   async (_, { dispatch, rejectWithValue }) => {
     const response = await userApi.getProfile();
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     
     const user = response?.data ?? {};
@@ -20,7 +20,7 @@ export const getProfileThunk = createThunkWithCallback(
 
     const authManager = getAuthManager();
     await authManager.getUserManager().setUser(user);
-    return response;
+    return response.data;
   },
 );
 
@@ -29,7 +29,7 @@ export const updateProfileThunk = createThunkWithCallback(
   async ({ data }, { dispatch, rejectWithValue }) => {
     const response = await userApi.updateProfile(data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
 
     const updatedUser = response.data ?? {};
@@ -39,6 +39,6 @@ export const updateProfileThunk = createThunkWithCallback(
     await authManager.getUserManager().setUser(updatedUser);
 
     dispatchSuccessAlert(dispatch, "Profile updated successfully");
-    return response;
+    return response.data;
   },
 );

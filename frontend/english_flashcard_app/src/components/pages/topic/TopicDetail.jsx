@@ -42,7 +42,7 @@ const TopicDetail = memo(({ isNew = false }) => {
               />
               {editTopicFetcher.data?.errors?.upload_image && (
                 <FieldErrors
-                  errors={editTopicFetcher.data?.errors?.upload_image}
+                  errors={editTopicFetcher.data.errors.upload_image}
                 />
               )}
             </div>
@@ -118,7 +118,7 @@ const TopicDetail = memo(({ isNew = false }) => {
               </div>
               {editTopicFetcher.data?.errors?.status && (
                 <FieldErrors
-                  errors={editTopicFetcher.data?.errors?.status}
+                  errors={editTopicFetcher.data.errors.status}
                 />
               )}
             </div>

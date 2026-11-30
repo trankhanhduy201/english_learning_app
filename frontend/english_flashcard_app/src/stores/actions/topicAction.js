@@ -10,7 +10,7 @@ export const getMembersThunk = createThunkWithCallback(
   async ({ topicId }, { dispatch, rejectWithValue }) => {
     const response = await topicApi.getMembers(topicId);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     return response.data ?? [];
   },
@@ -21,9 +21,12 @@ export const getTopicsThunk = createThunkWithCallback(
   async ({ filters }, { dispatch, rejectWithValue }) => {
     const response = await topicApi.getTopics(filters);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
-    return response;
+    return {
+      items: response.data ?? [],
+      pagination: response.meta?.paginations ?? null,
+    };
   },
 );
 
@@ -32,7 +35,7 @@ export const getTopicThunk = createThunkWithCallback(
   async ({ topicId }, { dispatch, rejectWithValue }) => {
     const response = await topicApi.getTopicById(topicId);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     return response.data;
   },
@@ -43,10 +46,10 @@ export const createTopicThunk = createThunkWithCallback(
   async ({ data }, { dispatch, rejectWithValue }) => {
     const response = await topicApi.createTopic(data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     dispatchSuccessAlert(dispatch, "Topic is created successfully");
-    return response;
+    return response.data;
   },
 );
 
@@ -55,7 +58,7 @@ export const updateTopicThunk = createThunkWithCallback(
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
     const response = await topicApi.updateTopic(topicId, data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     dispatchSuccessAlert(dispatch, "Topic is updated successfully");
     return response.data;
@@ -68,14 +71,11 @@ export const deleteTopicThunk = createThunkWithCallback(
     const params = { id: topicId };
     const response = await topicApi.deleteTopic(topicId);
     if (response?.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
 
     dispatchSuccessAlert(dispatch, "Topic is deleted successfully");
-    return {
-      status: "success",
-      data: params,
-    };
+    return params;
   },
 );
 
@@ -95,7 +95,7 @@ export const updateTopicMembersThunk = createThunkWithCallback(
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
     const response = await topicApi.updateTopicMembers(topicId, data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
     dispatchSuccessAlert(dispatch, "Topic members are updated successfully");
     return response.data ?? [];
@@ -125,12 +125,12 @@ export const memberInteractTopicThunk = createThunkWithCallback(
         dispatchSuccessAlert(dispatch, message);
         return {
           id: topicId,
-          current_member: response.data,
+          current_member: response.data
         };
       }
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     } catch (error) {
-      return rejectWithErrorValue(dispatch, rejectWithValue, error);
+      return rejectWithErrorValue(dispatch, rejectWithValue, [error.message]);
     }
   },
 );

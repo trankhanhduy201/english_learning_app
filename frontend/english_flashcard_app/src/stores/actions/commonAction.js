@@ -14,7 +14,7 @@ export const dispatchSuccessAlert = (dispatch, message) => {
 export const rejectWithErrorValue = (
   dispatch,
   rejectWithValue,
-  error,
+  errors,
   message = "",
 ) => {
   if (dispatch) {
@@ -25,7 +25,10 @@ export const rejectWithErrorValue = (
       }),
     );
   }
-  return rejectWithValue(error);
+  return rejectWithValue({
+    status: "error",
+    errors
+  });
 };
 
 export const createThunkWithCallback = (type, callback) =>
@@ -35,8 +38,6 @@ export const createThunkWithCallback = (type, callback) =>
     } catch (err) {
       console.error(err);
       const { dispatch, rejectWithValue } = thunkAPI;
-      return rejectWithErrorValue(dispatch, rejectWithValue, {
-        status: "error",
-      });
+      return rejectWithErrorValue(dispatch, rejectWithValue, [err.message]);
     }
   });

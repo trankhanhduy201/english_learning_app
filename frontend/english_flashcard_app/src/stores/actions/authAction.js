@@ -10,7 +10,7 @@ export const loginThunk = createThunkWithCallback(
   async ({ username, password }, { dispatch, rejectWithValue }) => {
     const response = await getTokenApi(username, password);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
 
     const authManager = getAuthManager();
@@ -23,28 +23,24 @@ export const loginThunk = createThunkWithCallback(
       return rejectWithErrorValue(
         dispatch,
         rejectWithValue,
-        response,
+        response.errors,
         "Invalid user info",
       );
     }
 
     dispatch(setUser(userInfo));
     dispatchSuccessAlert(dispatch, `Hi ${userInfo?.full_name}, wellcome back!`);
-    return response;
+    return response.data;
   },
 );
 
 export const logoutThunk = createThunkWithCallback(
   "auth/logout",
-  async ({ revokeTokenPermanent }, { dispatch, rejectWithValue }) => {
+  async ({ revokeTokenPermanent }, { dispatch }) => {
     const authManager = getAuthManager();
-    const response = await dispatch(
+    await dispatch(
       revokeTokensThunk({ permanent: revokeTokenPermanent })
     ).unwrap();
-
-    if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
-    }
 
     dispatch(clearUser());
     dispatch(clearNotifications());
@@ -58,18 +54,13 @@ export const logoutThunk = createThunkWithCallback(
 
 export const registerThunk = createThunkWithCallback(
   "auth/register",
-  async ({ username, password, first_name, last_name }, { dispatch, rejectWithValue }) => {
-    const response = await registerUserApi({
-      username,
-      password,
-      first_name,
-      last_name,
-    });
+  async ({ data }, { dispatch, rejectWithValue }) => {
+    const response = await registerUserApi(data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response);
+      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
 
     dispatchSuccessAlert(dispatch, "Account created successfully");
-    return response;
+    return response.data;
   },
 );
