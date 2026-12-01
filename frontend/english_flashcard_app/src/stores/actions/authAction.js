@@ -10,7 +10,7 @@ export const loginThunk = createThunkWithCallback(
   async ({ username, password }, { dispatch, rejectWithValue }) => {
     const response = await getTokenApi(username, password);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
+      return rejectWithErrorValue(null, rejectWithValue, response.errors);
     }
 
     const authManager = getAuthManager();
@@ -57,7 +57,7 @@ export const registerThunk = createThunkWithCallback(
   async ({ data }, { dispatch, rejectWithValue }) => {
     const response = await registerUserApi(data);
     if (response.status === "error") {
-      return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
+      return rejectWithErrorValue(null, rejectWithValue, response.errors);
     }
 
     dispatchSuccessAlert(dispatch, "Account created successfully");
