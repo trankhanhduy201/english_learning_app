@@ -29,49 +29,86 @@ const topicMemberItemSchema = yup
   })
   .required();
 
-const topicMemberDataSchema = yup
-  .mixed()
-  .transform((_value, originalValue) => {
-    const parseData = parseJson(originalValue);
-    if (parseData === null) return null;
-
-    const parseDataValues = Object.values(parseData);
-    if (parseDataValues.length === 0) return null;
-
-    if (typeof parseDataValues[0] === "object") {
-      return parseDataValues;
-    }
-    return parseData;
-  })
-  .test({
-    name: "topic-member-data",
-    test(value) {
-      return yup.lazy((val) => {
-        if (Array.isArray(val)) {
-          return yup
-            .array()
-            .of(topicMemberItemSchema)
-            .min(1, "Updating member data is invalid.")
-            .required("Updating member data is required.");
-        }
-        
-        return topicMemberItemSchema.required(
-          "Updating member data is required."
-        );
-      }).validateSync(value);
-    },
-  });
-
-export const topicMemberUpdateSchema = yup
-  .object({
-    updating_member_data: topicMemberDataSchema.required(
-      "Updating member data is required."
-    ),
-  })
-  .required();
+const normalizeTopicMemberData = (rawValue) => {
+  return typeof rawValue === "string"
+    ? parseJson(rawValue)
+    : rawValue;
+};
 
 export const validateTopicMemberUpdate = async (data) => {
-  return validateWithSchema(topicMemberUpdateSchema, {
-    updating_member_data: data?.updating_member_data,
+  const parsedData = normalizeTopicMemberData(data?.updating_member_data);
+
+  if (
+    !parsedData
+    || typeof parsedData !== "object"
+    || Array.isArray(parsedData)
+  ) {
+    const topicMemberUpdateSchema = yup
+      .object({
+        updating_member_data: yup
+          .object()
+          .required("Updating member data is required."),
+      })
+      .required();
+
+    const invalidResult = await validateWithSchema(topicMemberUpdateSchema, {
+      updating_member_data: parsedData,
+    });
+
+    if (invalidResult.errors) {
+      return {
+        ...invalidResult,
+        errors: {
+          updating_member_data: {},
+        },
+      };
+    }
+
+    return invalidResult;
+  }
+
+  const memberKeys = Object.keys(parsedData);
+  const memberShape = memberKeys.reduce((shape, memberId) => {
+    shape[memberId] = topicMemberItemSchema;
+    return shape;
+  }, {});
+
+  const topicMemberUpdateSchema = yup
+    .object({
+      updating_member_data: yup
+        .object()
+        .required("Updating member data is required.")
+        .test(
+          "notEmpty",
+          "Updating member data is invalid.",
+          (value) => {
+            if (!value || typeof value !== "object") return false;
+            return Object.keys(value).length > 0;
+          },
+        )
+        .shape(memberShape),
+    })
+    .required();
+
+  const result = await validateWithSchema(topicMemberUpdateSchema, {
+    updating_member_data: parsedData,
   });
+
+  if (!result.errors) return result;
+
+  const validationErrors = result.errors.updating_member_data ?? {};
+  const memberErrors = Object.keys(parsedData).reduce((errorsByMemberId, memberId) => {
+    const itemErrors = validationErrors[memberId];
+    errorsByMemberId[memberId] = (
+      itemErrors && typeof itemErrors === "object" ? itemErrors : {}
+    );
+    return errorsByMemberId;
+  }, {});
+
+  return {
+    ...result,
+    errors: {
+      updating_member_data: memberErrors,
+    },
+  };
 };

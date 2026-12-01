@@ -180,11 +180,11 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
   );
 
   const updateMemberErrors = useMemo(() => {
-    return fetcher.data?.errors ?? [];
+    return fetcher.data?.errors?.updating_member_data ?? {};
   }, [fetcher.data]);
 
-  const getMemberErrors = useCallback((index) => {
-    const itemErrors = updateMemberErrors?.updating_member_data?.[index];
+  const getMemberErrors = useCallback((key) => {
+    const itemErrors = updateMemberErrors[key];
     if (!itemErrors || typeof itemErrors !== "object") return [];
 
     return Object.values(itemErrors).reduce((acc, fieldErrors) => {
@@ -198,10 +198,10 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
   return (
     <>
       <div className="d-flex align-items-center">
-        {defaultDisplayedMembers.map((user) => (
-          <span key={user.id} className="me-2">
+        {defaultDisplayedMembers.map((memberSettings) => (
+          <span key={memberSettings.id} className="me-2">
             <UserAvatar
-              user={memberToUserData(user)}
+              user={memberToUserData(memberSettings)}
               size={45}
               className="member-avatar"
             />
@@ -249,13 +249,13 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
           )}
           {(modalMembers.displayedMembers && modalMembers.displayedMembers.length > 0) ? (
             <div className="list-group">
-              {modalMembers.displayedMembers.map((user, index) => (
+              {modalMembers.displayedMembers.map((memberSettings, index) => (
                 <div
-                  key={user.member_id}
+                  key={memberSettings.member_id}
                   className="list-group-item position-relative"
                   style={{ minHeight: 50 }}
                 >
-                  {user.is_remove && (
+                  {memberSettings.is_remove && (
                     <div className="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
                       <div
                         className="position-absolute top-0 start-0 w-100 h-100"
@@ -279,25 +279,25 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
 
                   <div
                     className="d-flex justify-content-between align-items-center"
-                    style={{ opacity: user.is_remove ? 0.4 : 1 }}
+                    style={{ opacity: memberSettings.is_remove ? 0.4 : 1 }}
                   >
                     <div className="d-flex align-items-center">
                       <div className="me-2">
                         <UserAvatar
-                          user={memberToUserData(user)}
+                          user={memberToUserData(memberSettings)}
                           size={35}
                         />
                       </div>
-                      <span>{getUserDisplayName(memberToUserData(user))}</span>
+                      <span>{getUserDisplayName(memberToUserData(memberSettings))}</span>
                     </div>
 
                     <div className="d-flex align-items-center">
-                      {user.status === "pending" ? (
+                      {memberSettings.status === "pending" ? (
                         <Button
                           variant="success"
                           size="sm"
-                          disabled={fetcher.state === "submitting" || user.is_remove}
-                          onClick={() => acceptPendingMember(user)}
+                          disabled={fetcher.state === "submitting" || memberSettings.is_remove}
+                          onClick={() => acceptPendingMember(memberSettings)}
                         >
                           <i className="bi bi-check-circle text-white me-1"></i>
                           Accept
@@ -307,14 +307,14 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
                           <RadioButtons
                             name={`status-${index}`}
                             options={Object.values(TOPIC_MEMBER_STATUSES)}
-                            selectedOption={user.status}
-                            disabled={user.is_remove}
+                            selectedOption={memberSettings.status}
+                            disabled={memberSettings.is_remove}
                             onChange={(e) => onChangeStatus(index, e.target.value)}
                           />
 
                           <a
                             className="btn p-0 ms-2"
-                            onClick={() => toggleRemove(index, !user.is_remove)}
+                            onClick={() => toggleRemove(index, !memberSettings.is_remove)}
                             style={{ cursor: "pointer" }}
                           >
                             <i className="bi bi-trash"></i>
@@ -324,8 +324,8 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
                     </div>
                   </div>
 
-                  {getMemberErrors(index).length > 0 && (
-                    <FieldErrors errors={getMemberErrors(index)} />
+                  {getMemberErrors(memberSettings.id).length > 0 && (
+                    <FieldErrors errors={getMemberErrors(memberSettings.id)} />
                   )}
                 </div>
               ))}

@@ -12,6 +12,24 @@ import { blobToBase64 } from "../../commons/images";
 import { validateTopicDetail } from "../../validations/topicValidation";
 import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
 
+const getMemberUpdateErrorData = (rawErrors, memberData) => {
+  const sourceErrors = Array.isArray(rawErrors)
+    ? rawErrors
+    : [];
+
+  return memberData.reduce((errorsByMemberId, member, index) => {
+    const itemErrors = sourceErrors[index];
+
+    if (itemErrors && 
+        typeof itemErrors === "object" &&
+        Object.keys(itemErrors).length > 0
+    ) {
+      errorsByMemberId[member.id] = itemErrors;
+    }
+    return errorsByMemberId;
+  }, {});
+};
+
 const updateTopicMembers = async (topicId, data) => {
   try {
     return await store.dispatch(updateTopicMembersThunk({ topicId, data })).unwrap();
@@ -115,12 +133,27 @@ export const updateMembers = async ({ request, params }) => {
   if (errors) {
     return {
       status: "error",
-      errors,
+      errors: errors?.updating_member_data,
     };
   }
 
   try {
-    return await updateTopicMembers(params.topicId, validatedData.updating_member_data);
+    const updateData = Object.values(validatedData.updating_member_data);
+    const result = await updateTopicMembers(params.topicId, updateData);
+
+    if (result?.status === "error") {
+      return {
+        status: "error",
+        errors: {
+          updating_member_data: getMemberUpdateErrorData(
+            result.errors,
+            updateData,
+          ),
+        },
+      };
+    }
+
+    return result;
   } catch (_e) {
     return {
       status: "error",
