@@ -32,7 +32,6 @@ export const validateRegister = async (data) => {
     username: data?.username,
     first_name: data?.firstname,
     last_name: data?.lastname,
-    email: data?.email,
     password: data?.password,
     re_password: data?.re_password,
   });

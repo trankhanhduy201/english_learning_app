@@ -57,9 +57,9 @@ const topicShouldRevalidate = ({
   nextUrl,
 }) => {
   if (formData) {
-    if (isShouldNotRevalidate(formData, actionResult)) {
-      return false;
-    }
+    // if (isShouldNotRevalidate(formData, actionResult)) {
+    //   return false;
+    // }
     // Handle reload for specific form
     // const formName = formData?.get("_form_name") ?? "";
     // if (formName.includes("vocab")) {

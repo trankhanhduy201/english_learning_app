@@ -35,10 +35,10 @@ export const revokeTokens = async (data, options = {}) => {
   });
 };
 
-export const registerUser = async (userInfo, options = {}) => {
+export const registerUser = async (data, options = {}) => {
   return await callApi("account/", {
     method: "POST",
-    body: JSON.stringify(userInfo),
+    body: JSON.stringify(data),
     ...options,
   });
 };

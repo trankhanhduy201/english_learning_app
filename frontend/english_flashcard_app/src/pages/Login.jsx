@@ -6,8 +6,7 @@ const Login = () => {
   const loginFetcher = useFetcher();
 
   const apiErrors = useMemo(() => {
-    if (loginFetcher.data?.status !== "error") return {};
-    return loginFetcher.data?.errors ?? {};
+    return loginFetcher.data?.errors;
   }, [loginFetcher.data]);
 
   const getFieldErrors = (fieldName) => {
@@ -23,7 +22,7 @@ const Login = () => {
     <div className="d-flex align-items-center justify-content-center vh-100">
       <div className="card shadow p-4" style={{ width: "24rem" }}>
         <h3 className="text-center mb-4">Login</h3>
-        {hasErrors && loginFetcher.data?.errors?.detail && (
+        {hasErrors && (
           <div className="alert alert-danger text-center">
             Login failed. Please try again.
           </div>

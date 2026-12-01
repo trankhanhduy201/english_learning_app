@@ -7,25 +7,23 @@ const Register = () => {
   const formRef = useRef(null);
 
   const apiErrors = useMemo(() => {
-    return registerFetcher.data?.errors ?? {};
+    return registerFetcher.data?.errors;
   }, [registerFetcher.data]);
-
-  const isSubmitting = registerFetcher.state === "submitting";
-  const isSuccess =
-    Boolean(registerFetcher.data) &&
-    registerFetcher.data?.status !== "error";
-
-  useEffect(() => {
-    if (isSuccess) {
-      formRef.current?.reset();
-    }
-  }, [isSuccess]);
 
   const getFieldErrors = (fieldName) => {
     const errors = apiErrors?.[fieldName];
     if (!errors) return [];
     return Array.isArray(errors) ? errors : [String(errors)];
   };
+
+  const isSubmitting = registerFetcher.state === "submitting";
+  const isSuccess = registerFetcher.data?.status !== "error";
+
+  useEffect(() => {
+    if (isSuccess) {
+      formRef.current?.reset();
+    }
+  }, [isSuccess]);
 
   return (
     <div className="d-flex align-items-center justify-content-center vh-100">
