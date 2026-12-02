@@ -157,7 +157,7 @@ export const updateMembers = async ({ request, params }) => {
   } catch (_e) {
     return {
       status: "error",
-      errors: ["Can not update topic members"],
+      errors: ["Can not update topic members"]
     };
   }
 };

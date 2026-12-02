@@ -14,7 +14,6 @@ const TopicDetail = memo(({ isNew = false }) => {
   const editTopicFetcher = useFetcher();
   const delTopicFetcher = useFetcher();
   const topic = useSelector((state) => state.topicDetail?.topic ?? null);
-  const members = useSelector((state) => state.topicDetail?.members ?? []);
 
   const isSubmitting =
     editTopicFetcher.state === "submitting" ||
@@ -165,10 +164,7 @@ const TopicDetail = memo(({ isNew = false }) => {
           <hr />
           <div className="row">
             <div className="mb-3">
-              <TopicMembers 
-                topicId={topic?.id}
-                defaultMembers={members} 
-              />
+              <TopicMembers />
             </div>
           </div>
         </>
