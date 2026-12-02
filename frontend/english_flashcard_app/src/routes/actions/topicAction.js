@@ -133,7 +133,7 @@ export const updateMembers = async ({ request, params }) => {
   if (errors) {
     return {
       status: "error",
-      errors: errors?.updating_member_data,
+      errors,
     };
   }
 

@@ -39,7 +39,7 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
     // For first assignment
     setInitialMap(prev =>
       (allMembers || []).reduce((data, item) => {
-        data[item.member_id] = item;
+        data[item.id] = item;
         return data;
       }, {}));
   }, [allMembers]);
@@ -106,7 +106,7 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
         const oldSettings = prev.displayedMembers[index];
         if (!oldSettings) return prev;
 
-        const memberId = oldSettings.member_id;
+        const memberId = oldSettings.id;
         const baseStatus = initialMap?.[memberId]?.status;
 
         const newSettings = {
@@ -251,7 +251,7 @@ const TopicMembers = memo(({ defaultMembers, topicId }) => {
             <div className="list-group">
               {modalMembers.displayedMembers.map((memberSettings, index) => (
                 <div
-                  key={memberSettings.member_id}
+                  key={memberSettings.id}
                   className="list-group-item position-relative"
                   style={{ minHeight: 50 }}
                 >
