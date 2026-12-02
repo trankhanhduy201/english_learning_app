@@ -163,6 +163,12 @@ const TopicMemberSettingModal = memo(({ allMembers, topicId, show, onHide }) => 
     return fetcher.data?.errors?.updating_member_data ?? {};
   }, [fetcher.data]);
 
+  const isUpdateSuccessful = (
+    fetcher.state === "idle" &&
+    fetcher.data &&
+    fetcher.data.status !== "error"
+  );
+
   const getMemberErrors = useCallback((key) => {
     const itemErrors = updateMemberErrors[key];
     if (!itemErrors || typeof itemErrors !== "object") return [];
@@ -178,12 +184,20 @@ const TopicMemberSettingModal = memo(({ allMembers, topicId, show, onHide }) => 
   return (
     <Modal show={show} onHide={onHide}>
       <Modal.Header>
-        <InputGroup>
-          <Form.Control
-            placeholder="Search members..."
-            onChange={(event) => handleSearch(event.target.value)}
-          />
-        </InputGroup>
+        <div className="w-100">
+          {isUpdateSuccessful && (
+            <div className="alert alert-success py-2 mb-2" role="alert">
+              Topic members are updated successfully
+            </div>
+          )}
+
+          <InputGroup>
+            <Form.Control
+              placeholder="Search members..."
+              onChange={(event) => handleSearch(event.target.value)}
+            />
+          </InputGroup>
+        </div>
       </Modal.Header>
 
       <Modal.Body style={{ minHeight: 67 }}>

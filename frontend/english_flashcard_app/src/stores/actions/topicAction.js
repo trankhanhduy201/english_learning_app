@@ -97,7 +97,6 @@ export const updateTopicMembersThunk = createThunkWithCallback(
     if (response.status === "error") {
       return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
-    dispatchSuccessAlert(dispatch, "Topic members are updated successfully");
     return response.data ?? [];
   },
 );
@@ -105,7 +104,6 @@ export const updateTopicMembersThunk = createThunkWithCallback(
 export const memberInteractTopicThunk = createThunkWithCallback(
   "topic/member/interact",
   async ({ topicId, action }, { dispatch, rejectWithValue }) => {
-    const params = { id: topicId };
     try {
       let response, message;
       switch (action) {
