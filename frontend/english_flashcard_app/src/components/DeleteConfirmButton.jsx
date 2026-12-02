@@ -66,12 +66,12 @@ const DeleteConfirmButton = memo(
 
       if (
         submitFetcher.state !== "idle" ||
-        submitFetcher.data?.status !== "success"
+        submitFetcher.data?.status === "error"
       ) {
         return;
       }
 
-      const respId = submitFetcher.data?.data?.id;
+      const respId = submitFetcher.data?.id;
       additionalCallback(respId);
     }, [
       submitFetcher.state,

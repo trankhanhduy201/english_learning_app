@@ -35,17 +35,18 @@ const Topics = memo(() => {
   }, [deleteTopicFetcher]);
 
   useEffect(() => {
-    if (deleteTopicFetcher.state === 'idle' && deleteTopicFetcher.data?.status === 'success') {
-      const topicCards = document.querySelectorAll('[data-topic-card="1"]');
-      const page = parseInt(searchParams.get('page')) || 1;
-      let newPage = 1;
-      if (topicCards.length > 1) {
-        newPage = page;
-      } else if (page > 1) {
-        newPage = page - 1;
-      }
-      navigate(getPageLink(newPage));
+    if (deleteTopicFetcher.state !== 'idle') return;
+    if (deleteTopicFetcher.data?.status === 'error') return;
+
+    const topicCards = document.querySelectorAll('[data-topic-card="1"]');
+    const page = parseInt(searchParams.get('page')) || 1;
+    let newPage = 1;
+    if (topicCards.length > 1) {
+      newPage = page;
+    } else if (page > 1) {
+      newPage = page - 1;
     }
+    navigate(getPageLink(newPage));
   }, [deleteTopicFetcher.state, deleteTopicFetcher.data]);
 
   return (

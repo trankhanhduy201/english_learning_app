@@ -85,10 +85,7 @@ export const deleteVocabThunk = createThunkWithCallback(
     }
 
     dispatchSuccessAlert(dispatch, "Vocab is deleted successfully");
-    return {
-      status: "success",
-      data: respParams,
-    };
+    return respParams;
   },
 );
 

@@ -37,8 +37,8 @@ const Vocab = memo(() => {
     vocabFetcher.state === "submitting" ||
     delVocabFetcher.state === "submitting";
 
-  const submitError = vocabFetcher.data?.errors?.detail;
-  const deleteError = delVocabFetcher.data?.errors?.detail;
+  const submitError = vocabFetcher.data?.status === 'error';
+  const deleteError = delVocabFetcher.data?.status === 'error';
   const commonErrors = [submitError, deleteError].filter(Boolean);
 
   return (

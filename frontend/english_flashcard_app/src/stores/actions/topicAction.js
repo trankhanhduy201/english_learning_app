@@ -68,14 +68,14 @@ export const updateTopicThunk = createThunkWithCallback(
 export const deleteTopicThunk = createThunkWithCallback(
   "topic/delete",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
-    const params = { id: topicId };
+    const respParams = { id: topicId };
     const response = await topicApi.deleteTopic(topicId);
     if (response?.status === "error") {
       return rejectWithErrorValue(dispatch, rejectWithValue, response.errors);
     }
 
     dispatchSuccessAlert(dispatch, "Topic is deleted successfully");
-    return params;
+    return respParams;
   },
 );
 

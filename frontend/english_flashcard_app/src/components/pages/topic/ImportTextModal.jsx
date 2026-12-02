@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect } from "react";
-import { useFetcher, useNavigate, useParams } from "react-router-dom";
+import { useFetcher, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { DEFAULT_LANG, LANGUAGES } from "../../../configs/langConfig";
 import FieldErrors from "../../../components/FieldErrors";
@@ -17,7 +17,8 @@ const ImportTextModal = memo(() => {
 
   useEffect(() => {
     if (fetcher.state === "idle" && 
-        fetcher.data?.status === "success") {
+        fetcher.data &&
+        fetcher.data.status !== "error") {
       onClose(); // Close modal when import is successful
     }
   }, [fetcher.state, fetcher.data, onClose]);

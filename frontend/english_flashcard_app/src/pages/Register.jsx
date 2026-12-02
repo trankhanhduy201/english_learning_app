@@ -17,7 +17,11 @@ const Register = () => {
   };
 
   const isSubmitting = registerFetcher.state === "submitting";
-  const isSuccess = registerFetcher.data?.status !== "error";
+  const isSuccess = (
+    registerFetcher.state === "idle" &&
+    registerFetcher.data &&
+    registerFetcher.data.status !== "error"
+  );
 
   useEffect(() => {
     if (isSuccess) {
