@@ -65,7 +65,6 @@ const Topics = memo(() => {
                 <Pagination 
                   current_page={paginations.current_page}
                   total_pages={paginations.total_pages}
-                  total_items={paginations.total_items}
                   onPageChange={(page) => navigate(getPageLink(page))}
                 />
               )}

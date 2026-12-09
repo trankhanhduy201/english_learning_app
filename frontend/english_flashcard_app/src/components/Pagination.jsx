@@ -1,6 +1,7 @@
+import { memo } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const Pagination = ({
+const Pagination = memo(({
   current_page,
   total_pages,
   onPageChange,
@@ -25,23 +26,63 @@ const Pagination = ({
   };
 
   const renderPageNumbers = () => {
-    const pages = [];
-    for (let i = 1; i <= total_pages; i++) {
-      pages.push(
+    const normalizedCurrentPage = Math.min(
+      Math.max(Number(current_page) || 1, 1),
+      total_pages,
+    );
+    const normalizedTotalPages = Math.max(Number(total_pages) || 1, 1);
+    const siblingCount = 1;
+    const visiblePages = new Set([1, normalizedTotalPages]);
+
+    for (
+      let page = normalizedCurrentPage - siblingCount;
+      page <= normalizedCurrentPage + siblingCount;
+      page++
+    ) {
+      if (page > 1 && page < normalizedTotalPages) {
+        visiblePages.add(page);
+      }
+    }
+
+    const sortedPages = [...visiblePages].sort((a, b) => a - b);
+    const items = [];
+
+    sortedPages.forEach((page, index) => {
+      const previousPage = sortedPages[index - 1];
+      if (previousPage && page - previousPage > 1) {
+        const middlePage = Math.floor((previousPage + page) / 2);
+        items.push(
+          <li key={`ellipsis-${previousPage}-${page}`} className="page-item">
+            <button
+              className="page-link"
+              onClick={() => handlePageClick(middlePage)}
+              aria-label={`Jump to middle page ${middlePage}`}
+              title={`Go to page ${middlePage}`}
+            >
+              …
+            </button>
+          </li>,
+        );
+      }
+
+      items.push(
         <li
-          key={i}
-          className={`page-item ${i == current_page ? "active" : ""}`}
+          key={page}
+          className={`page-item ${page === normalizedCurrentPage ? "active" : ""}`}
         >
           <button
             className="page-link"
-            onClick={() => handlePageClick(i)}
+            onClick={() => handlePageClick(page)}
+            aria-label={`Go to page ${page}`}
+            aria-current={page === normalizedCurrentPage ? "page" : undefined}
           >
-            {i}
+            {page}
           </button>
-        </li>
+        </li>,
       );
-    }
-    return pages;
+    });
+
+    return items;
   };
 
   return (
@@ -75,6 +116,6 @@ const Pagination = ({
       </div>
     </div>
   );
-};
+});
 
 export default Pagination;
