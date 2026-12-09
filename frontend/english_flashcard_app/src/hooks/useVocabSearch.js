@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  removeVocab,
   setVocabFilters,
   setVocabItems,
 } from "../stores/slices/topicSlice";
@@ -42,7 +41,6 @@ export const useVocabSearch = ({ topicId }) => {
       isInitialFetch.current = false;
       return;
     }
-
     reloadVocabs();
   }, [filterParams, reloadVocabs]);
 
@@ -95,10 +93,6 @@ export const useVocabSearch = ({ topicId }) => {
     dispatch(setVocabItems(nextItems));
   }, [dispatch, vocabs]);
 
-  const removeVocabById = useCallback((vocabId) => {
-    dispatch(removeVocab(vocabId));
-  }, [dispatch]);
-
   return {
     vocabs,
     setVocabs,
@@ -108,8 +102,7 @@ export const useVocabSearch = ({ topicId }) => {
     selectedAuthor: filterParams.created_by,
     onSearchText,
     onAuthorFilter,
-    onPageChange,
-    removeVocab: removeVocabById,
+    onPageChange
   };
 };
 

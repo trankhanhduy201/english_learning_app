@@ -9,7 +9,7 @@ const LIST_HEIGHT = ROW_HEIGHT * 10;
 const LIST_WIDTH = "100%";
 
 const RowComponent = ({ index, style, ...rest }) => {
-  const { vocabs, topicId, onPlayAudio, delVocabFetcher, onDeleteVocabSuccess } = rest;
+  const { vocabs, topicId, onPlayAudio, delVocabFetcher } = rest;
   const vocab = vocabs[index];
 
   return (
@@ -48,7 +48,6 @@ const RowComponent = ({ index, style, ...rest }) => {
             allowHideBtnText={true}
             revalidate={false}
             expectedId={vocab.id}
-            additionalCallback={onDeleteVocabSuccess}
           />
         </div>
       </div>
@@ -68,12 +67,11 @@ const ListVocabTable = memo(
     onAuthorFilter = null,
     onPlayAudio = null,
     delVocabFetcher = null,
-    onDeleteVocabSuccess = null,
   }) => {
     const listRef = useRef(null);
     const itemData = useMemo(
-      () => ({ vocabs, topicId, onPlayAudio, delVocabFetcher, onDeleteVocabSuccess }),
-      [vocabs, topicId, onPlayAudio, delVocabFetcher, onDeleteVocabSuccess],
+      () => ({ vocabs, topicId, onPlayAudio, delVocabFetcher }),
+      [vocabs, topicId, onPlayAudio, delVocabFetcher],
     );
 
     return (

@@ -20,7 +20,6 @@ const ListVocabDetail = memo(({
   vocabDatas,
   paginations,
   authors = [],
-  onDeleteVocabSuccess,
   isSearching,
   searchText,
   selectedAuthor,
@@ -49,7 +48,6 @@ const ListVocabDetail = memo(({
           onAuthorFilter={onAuthorFilter}
           onPlayAudio={onPlayAudio}
           delVocabFetcher={delVocabFetcher}
-          onDeleteVocabSuccess={onDeleteVocabSuccess}
         />
         <div className="d-flex justify-content-between mt-2">
           <div className="d-block">
@@ -113,7 +111,6 @@ const ListVocab = memo(() => {
     onSearchText,
     onAuthorFilter,
     onPageChange,
-    removeVocab,
   } = useVocabSearch({ topicId });
   const { audioDatas } = useFetchAudioNotification();
   
@@ -145,9 +142,6 @@ const ListVocab = memo(() => {
     return result;
   }, [currentUser, detailMembers, topic]);
 
-  const handleDeleteVocabSuccess = useCallback((vocabId) => {
-    removeVocab(vocabId);
-  }, [removeVocab]);
 
   useEffect(() => {
     if (!audioDatas) return;
@@ -168,7 +162,6 @@ const ListVocab = memo(() => {
       vocabDatas={vocabs}
       paginations={paginations}
       authors={authors}
-      onDeleteVocabSuccess={handleDeleteVocabSuccess}
       isSearching={isFetching}
       searchText={searchText}
       selectedAuthor={selectedAuthor}

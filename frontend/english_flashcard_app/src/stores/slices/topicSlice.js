@@ -11,6 +11,8 @@ import {
   createVocabThunk,
   importVocabThunk,
   updateVocabThunk,
+  deleteVocabThunk,
+  deleteAllVocabThunk,
 } from "../actions/vocabAction";
 
 const matchesVocabFilters = (vocab, filters = {}) => {
@@ -66,11 +68,6 @@ const topicSlice = createSlice({
         page: Number(action.payload.page) || 1,
       };
     },
-    removeVocab: (state, action) => {
-      state.vocabs.items = state.vocabs.items.filter(
-        (item) => item.id != action.payload,
-      );
-    },
     resetForceReloadVocab: (state) => {
       state.force_reload_vocab = false;
     },
@@ -86,6 +83,35 @@ const topicSlice = createSlice({
       })
       .addCase(getMembersThunk.fulfilled, (state, action) => {
         state.members = action.payload;
+      })
+      .addCase(deleteVocabThunk.fulfilled, (state, action) => {
+        const deletedVocab = action.payload;
+        if (!deletedVocab?.id) return;
+
+        state.vocabs.items = state.vocabs.items.filter(
+          (item) => parseInt(item.id) !== parseInt(deletedVocab.id),
+        );
+
+        if (state.vocabs.pagination) {
+          const prevTotalPage = state.vocabs.pagination.total_pages
+          const pageSize = state.vocabs.pagination.page_size ?? 20;
+          const totalItems = Math.max(0, (state.vocabs.pagination.total_items ?? 0) - 1);
+          const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+          const workingPage = Number(state.vocabs.pagination.current_page ?? 1);
+          const targetPage = Math.min(workingPage, totalPages);
+
+          state.vocabs.pagination.total_items = totalItems;
+          state.vocabs.pagination.total_pages = totalPages;
+          state.vocabs.pagination.current_page = targetPage;
+          state.vocabFilters.page = targetPage;
+          if (workingPage !== targetPage || workingPage < prevTotalPage) {
+            state.force_reload_vocab = true;
+          }
+        }
+      })
+      .addCase(deleteAllVocabThunk.fulfilled, (state) => {
+        state.vocabFilters.page = 1;
+        state.force_reload_vocab = true;
       })
       .addCase(updateVocabThunk.fulfilled, (state, action) => {
         const updatedVocab = action.payload;
@@ -184,7 +210,6 @@ export const {
   clearTopicDetail,
   setVocabItems,
   setVocabFilters,
-  removeVocab,
   resetForceReloadVocab,
 } = topicSlice.actions;
 
