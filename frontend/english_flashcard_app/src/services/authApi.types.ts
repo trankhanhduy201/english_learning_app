@@ -1,4 +1,4 @@
-import type { EmptyObject } from "../types/common";
+import type { EmptyObject, NameFields } from "../types/common";
 
 // Request types
 
@@ -15,11 +15,7 @@ export interface RevokeTokensRequest {
   permanent: boolean;
 }
 
-export interface RegisterUserRequest 
-  extends LoginRequest {
-  first_name: string;
-  last_name: string;
-}
+export type RegisterUserRequest = LoginRequest & NameFields;
 
 // Response data types
 
@@ -30,8 +26,4 @@ export interface AccessTokenData {
 
 export type VerifyTokenData = EmptyObject;
 
-export interface RegisteredUserData {
-  username: string;
-  first_name: string;
-  last_name: string;
-}
+export type RegisteredUserData = Omit<LoginRequest, 'password'> & NameFields;

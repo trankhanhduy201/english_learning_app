@@ -1,4 +1,4 @@
-import type { QueryParams } from "../types/common";
+import type { QueryParams, UserInfo } from "../types/common";
 
 export type TopicStatus = "private" | "public";
 export type LanguageCode = "en" | "vn" | "ja";
@@ -43,15 +43,7 @@ export interface ImageInfo {
   height?: number | null;
 }
 
-export interface TopicAuthor {
-  id: number;
-  username: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  full_name: string;
-  avatar?: string | null;
-}
+export type TopicAuthor = Omit<UserInfo, "bio">;
 
 export interface TopicMemberPermissions {
   is_owner: boolean;

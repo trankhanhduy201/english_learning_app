@@ -1,4 +1,4 @@
-import type { QueryParams } from "../types/common";
+import type { QueryParams, UserInfo } from "../types/common";
 import type {
   TranslationData,
   TranslationType,
@@ -50,14 +50,7 @@ export interface UpdateTranslationRequest {
 
 // Response data types
 
-export interface VocabularyAuthor {
-  id: number;
-  username: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  full_name: string;
-}
+export type VocabularyAuthor = Omit<UserInfo, "avatar" | "bio">;
 
 export interface VocabularyData {
   id: number;
