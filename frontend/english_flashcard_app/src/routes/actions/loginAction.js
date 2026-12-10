@@ -16,7 +16,7 @@ export const login = async ({ request }) => {
   }
 
   try {
-    await store.dispatch(loginThunk({ ...validatedData })).unwrap();
+    await store.dispatch(loginThunk({ data: validatedData })).unwrap();
     return redirect("/dashboard");
   } catch (err) {
     return err;

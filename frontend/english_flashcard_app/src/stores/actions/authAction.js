@@ -7,8 +7,8 @@ import { clearUser, setUser } from "../slices/userSlice";
 
 export const loginThunk = createThunkWithCallback(
   "auth/login",
-  async ({ username, password }, { dispatch, rejectWithValue }) => {
-    const response = await getTokenApi(username, password);
+  async ({ data }, { dispatch, rejectWithValue }) => {
+    const response = await getTokenApi(data);
     if (response.status === "error") {
       return rejectWithErrorValue(null, rejectWithValue, response.errors);
     }

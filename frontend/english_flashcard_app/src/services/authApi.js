@@ -1,9 +1,9 @@
 import { callApi } from "./apiService";
 
-export const getToken = async (username, password, options = {}) => {
+export const getToken = async (data, options = {}) => {
   return await callApi("token/", {
     method: "POST",
-    body: JSON.stringify({ username, password }),
+    body: JSON.stringify(data),
     credentials: "include",
     ...options,
   });
