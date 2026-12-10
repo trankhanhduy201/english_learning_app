@@ -50,7 +50,7 @@ export interface UpdateTranslationRequest {
 
 // Response data types
 
-export type VocabularyAuthor = Omit<UserInfo, "avatar" | "bio">;
+export type VocabularyAuthor = UserInfo;
 
 export interface VocabularyData {
   id: number;

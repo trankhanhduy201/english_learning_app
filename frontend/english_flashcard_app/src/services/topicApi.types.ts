@@ -43,7 +43,7 @@ export interface ImageInfo {
   height?: number | null;
 }
 
-export type TopicAuthor = Omit<UserInfo, "bio">;
+export type TopicAuthor = UserInfo;
 
 export interface TopicMemberPermissions {
   is_owner: boolean;
