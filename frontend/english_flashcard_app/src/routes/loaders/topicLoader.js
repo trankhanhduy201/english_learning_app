@@ -62,3 +62,23 @@ export const getTopic = async ({ request, params }) => {
     throw new Response("", { status: 404 });
   }
 };
+
+export const getTopicLearn = async ({ params }) => {
+  const { topicId } = params;
+  if (isNaN(topicId)) {
+    return redirect("/topics");
+  }
+
+  try {
+    const vocabsPromise = store
+      .dispatch(getVocabsThunk({ topicId, inclTranslations: true }))
+      .unwrap()
+      .then((resp) => resp.items)
+
+    return {
+      vocabsPromise
+    };
+  } catch (error) {
+    throw new Response("", { status: 404 });
+  }
+};

@@ -186,7 +186,7 @@ export const createAppRouter = () => createBrowserRouter(
             {
               path: "/topic/:topicId/learn",
               element: <PrivatePage pageName="TopicLearn" />,
-              loader: topicsLoader.getTopic,
+              loader: topicsLoader.getTopicLearn,
             },
           ],
         },
