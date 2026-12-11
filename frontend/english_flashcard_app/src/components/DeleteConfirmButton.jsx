@@ -66,6 +66,7 @@ const DeleteConfirmButton = memo(
 
       if (
         submitFetcher.state !== "idle" ||
+        !submitFetcher.state ||
         submitFetcher.data?.status === "error"
       ) {
         return;

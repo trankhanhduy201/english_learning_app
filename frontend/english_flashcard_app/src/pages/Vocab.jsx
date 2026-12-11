@@ -43,7 +43,9 @@ const Vocab = memo(() => {
 
   return (
     <ErrorBoundary fallback={<Navigate to={`/topic/${topicId}`} />}>
-      {commonErrors.length > 0 && <VocabErrors errors={['There was something wrong']} />}
+      {commonErrors.length > 0 && 
+        <VocabErrors errors={['There was something wrong']} />
+      }
       <vocabFetcher.Form
         ref={formRef}
         action={`/topic/${topicId}/vocab/${vocabId}`}

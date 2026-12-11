@@ -63,7 +63,8 @@ const TopicMemberSettingModal = memo(({ allMembers, topicId, show, onHide }) => 
 
   useEffect(() => {
     if (fetcher.state !== "idle") return;
-    if (fetcher.data?.status === "error") return;
+    if (!fetcher.data) return;
+    if (fetcher.data.status === "error") return;
 
     setModalMembers((previous) => ({
       ...previous,
