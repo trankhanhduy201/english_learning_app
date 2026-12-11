@@ -68,7 +68,8 @@ const useOriginVocabs = ({ vocabsPromise }) => {
   useEffect(() => {
     const getVocabs = async () => {
       try {
-        setOriginVocabs(getOriginDatas(await vocabsPromise));
+        const { items } = await vocabsPromise;
+        setOriginVocabs(getOriginDatas(items));
         setIsLoadingData(true);
       } catch (error) {
         dispatch(
