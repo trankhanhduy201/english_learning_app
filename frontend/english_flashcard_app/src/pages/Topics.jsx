@@ -5,7 +5,9 @@ import {
   Await,
   Outlet,
   useFetcher,
+  Navigate
 } from "react-router-dom";
+import { ErrorBoundary } from "react-error-boundary";
 import LoadingOverlay from "../components/LoadingOverlay";
 import Pagination from "../components/Pagination";
 import { useSearchParams } from "react-router-dom";
@@ -36,11 +38,13 @@ const Topics = memo(() => {
 
   useEffect(() => {
     if (deleteTopicFetcher.state !== 'idle') return;
+    if (!deleteTopicFetcher.data) return;
     if (deleteTopicFetcher.data?.status === 'error') return;
 
     const topicCards = document.querySelectorAll('[data-topic-card="1"]');
     const page = parseInt(searchParams.get('page')) || 1;
     let newPage = 1;
+    
     if (topicCards.length > 1) {
       newPage = page;
     } else if (page > 1) {
@@ -53,25 +57,27 @@ const Topics = memo(() => {
     <>
       <TopicHeader />
       <TopicFormSearch key={searchParams.toString()}/>
-      <Suspense fallback={<LoadingOverlay />}>
-        <Await resolve={topicDatas}>
-          {({ topics, paginations }) => 
-            <>
-              <ListTopic 
-                topics={topics} 
-                removeTopic={removeTopic} 
-              />
-              {topics.length > 0 && paginations && (
-                <Pagination 
-                  current_page={paginations.current_page}
-                  total_pages={paginations.total_pages}
-                  onPageChange={(page) => navigate(getPageLink(page))}
+      <ErrorBoundary fallback={<Navigate to="/dashboard" />}>
+        <Suspense fallback={<LoadingOverlay />}>
+          <Await resolve={topicDatas}>
+            {({ topics, paginations }) => 
+              <>
+                <ListTopic 
+                  topics={topics} 
+                  removeTopic={removeTopic} 
                 />
-              )}
-            </>
-          }
-        </Await>
-      </Suspense>
+                {topics.length > 0 && paginations && (
+                  <Pagination 
+                    current_page={paginations.current_page}
+                    total_pages={paginations.total_pages}
+                    onPageChange={(page) => navigate(getPageLink(page))}
+                  />
+                )}
+              </>
+            }
+          </Await>
+        </Suspense>
+      </ErrorBoundary>
       <Outlet />
     </>
   );
