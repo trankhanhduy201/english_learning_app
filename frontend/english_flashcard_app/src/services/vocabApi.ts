@@ -11,7 +11,7 @@ import type {
 } from "../types";
 
 export const getVocabs = async (
-  topicId: string | number,
+  topicId: number,
   options: ApiCallOptions<GetVocabsRequest> = {},
 ): Promise<ApiResp<Vocabulary[]>> =>
   callApi<Vocabulary[]>(`topics/${topicId}/vocabularies/`, {
@@ -20,8 +20,8 @@ export const getVocabs = async (
   });
 
 export const getVocab = async (
-  topicId: string | number,
-  id: string | number,
+  topicId: number,
+  id: number,
   options: ApiCallOptions<GetVocabRequest> = {},
 ): Promise<ApiResp<Vocabulary>> =>
   callApi<Vocabulary>(`topics/${topicId}/vocabularies/${id}/`, {
@@ -30,8 +30,8 @@ export const getVocab = async (
   });
 
 export const updateVocab = async (
-  topicId: string | number,
-  id: string | number,
+  topicId: number,
+  id: number,
   data: UpdateVocabularyRequest,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<Vocabulary>> =>
@@ -42,7 +42,7 @@ export const updateVocab = async (
   });
 
 export const createVocab = async (
-  topicId: string | number,
+  topicId: number,
   data: CreateVocabularyRequest,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<Vocabulary>> =>
@@ -53,7 +53,7 @@ export const createVocab = async (
   });
 
 export const importVocabs = async (
-  topicId: string | number,
+  topicId: number,
   data: ImportVocabulariesRequest,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<Vocabulary[]>> =>
@@ -64,8 +64,8 @@ export const importVocabs = async (
   });
 
 export const deleteVocab = async (
-  topicId: string | number,
-  id: string | number,
+  topicId: number,
+  id: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<void>> =>
   callApi<void>(`topics/${topicId}/vocabularies/${id}/`, {
@@ -74,7 +74,7 @@ export const deleteVocab = async (
   });
 
 export const deleteAllVocabs = async (
-  topicId: string | number,
+  topicId: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<void>> =>
   callApi<void>(`topics/${topicId}/vocabularies/bulk-delete/`, {

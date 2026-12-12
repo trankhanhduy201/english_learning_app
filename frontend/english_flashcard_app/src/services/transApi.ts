@@ -7,7 +7,7 @@ import type {
 } from "../types";
 
 export const updateTrans = async (
-  id: string | number,
+  id: number,
   data: UpdateTranslationRequest,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<Translation>> =>

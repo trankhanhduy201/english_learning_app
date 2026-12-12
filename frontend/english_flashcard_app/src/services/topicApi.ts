@@ -32,7 +32,7 @@ export const getTopics = async (
 };
 
 export const getMembers = async (
-  id: string | number,
+  id: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<TopicMember[]>> =>
   callApi<TopicMember[]>(`topics/${id}/members`, {
@@ -41,7 +41,7 @@ export const getMembers = async (
   });
 
 export const getTopicById = async (
-  id: string | number,
+  id: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<Topic>> =>
   callApi<Topic>(`topics/${id}`, {
@@ -60,7 +60,7 @@ export const createTopic = async (
   });
 
 export const updateTopic = async (
-  id: string | number,
+  id: number,
   data: UpdateTopicRequest,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<Topic>> =>
@@ -71,7 +71,7 @@ export const updateTopic = async (
   });
 
 export const deleteTopic = async (
-  id: string | number,
+  id: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<void>> =>
   callApi<void>(`topics/${id}/`, {
@@ -80,7 +80,7 @@ export const deleteTopic = async (
   });
 
 export const joinTopic = async (
-  id: string | number,
+  id: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<TopicMemberPermissions>> =>
   callApi<TopicMemberPermissions>(`topics/${id}/join/`, {
@@ -89,7 +89,7 @@ export const joinTopic = async (
   });
 
 export const leaveTopic = async (
-  id: string | number,
+  id: number,
   options: ApiCallOptions = {},
 ): Promise<ApiResp<TopicMemberPermissions>> =>
   callApi<TopicMemberPermissions>(`topics/${id}/leave/`, {
@@ -106,7 +106,7 @@ export const deleteTopics = async (
   });
 
 export const updateTopicMembers = async (
-  id: string | number,
+  id: number,
   data: UpdateTopicMemberRequest[],
   options: ApiCallOptions = {},
 ): Promise<ApiResp<TopicMember[]>> =>
