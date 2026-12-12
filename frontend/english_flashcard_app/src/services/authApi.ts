@@ -1,30 +1,22 @@
 import { callApi } from "./apiService";
-import type { ApiCallOptions, ApiResp } from "./apiService.types";
 import type {
+  ApiCallOptions,
+  ApiResp,
   LoginRequest,
-  AccessTokenData,
-  VerifyTokenData,
+  AccessToken,
+  RefreshToken,
+  VerifyToken,
   RefreshTokenRequest,
   RevokeTokensRequest,
   RegisterUserRequest,
-  RegisteredUserData,
-} from "./authApi.types";
-
-export type {
-  LoginRequest,
-  AccessTokenData,
-  VerifyTokenData,
-  RefreshTokenRequest,
-  RevokeTokensRequest,
-  RegisterUserRequest,
-  RegisteredUserData,
-} from "./authApi.types";
+  RegisteredUser,
+} from "../types";
 
 export const getToken = async (
   data: LoginRequest,
   options: ApiCallOptions = {},
-): Promise<ApiResp<AccessTokenData>> =>
-  callApi<AccessTokenData>("token/", {
+): Promise<ApiResp<AccessToken>> =>
+  callApi<AccessToken>("token/", {
     method: "POST",
     body: JSON.stringify(data),
     credentials: "include",
@@ -34,8 +26,8 @@ export const getToken = async (
 export const verifyToken = async (
   token: string,
   options: ApiCallOptions = {},
-): Promise<ApiResp<VerifyTokenData>> =>
-  callApi<VerifyTokenData>("token/verify", {
+): Promise<ApiResp<VerifyToken>> =>
+  callApi<VerifyToken>("token/verify", {
     method: "POST",
     body: JSON.stringify({ token }),
     ...options,
@@ -44,8 +36,8 @@ export const verifyToken = async (
 export const refreshToken = async (
   data: RefreshTokenRequest,
   options: ApiCallOptions = {},
-): Promise<ApiResp<AccessTokenData>> =>
-  callApi<AccessTokenData>("token/refresh", {
+): Promise<ApiResp<RefreshToken>> =>
+  callApi<RefreshToken>("token/refresh", {
     method: "POST",
     body: JSON.stringify(data),
     credentials: "include",
@@ -66,8 +58,8 @@ export const revokeTokens = async (
 export const registerUser = async (
   data: RegisterUserRequest,
   options: ApiCallOptions = {},
-): Promise<ApiResp<RegisteredUserData>> =>
-  callApi<RegisteredUserData>("account/", {
+): Promise<ApiResp<RegisteredUser>> =>
+  callApi<RegisteredUser>("account/", {
     method: "POST",
     body: JSON.stringify(data),
     ...options,

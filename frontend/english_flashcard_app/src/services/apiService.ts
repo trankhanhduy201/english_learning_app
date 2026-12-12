@@ -1,17 +1,6 @@
 import * as apiConfig from "../configs/apiConfig";
 import { getAuthManager } from "auth";
-import type { QueryParams } from "../types/common";
-import type {
-  ApiCallOptions,
-  ApiResp,
-} from "./apiService.types";
-
-export type {
-  ApiStatus,
-  ApiErrors,
-  ApiResp,
-  ApiCallOptions,
-} from "./apiService.types";
+import type { ApiCallOptions, ApiResp, QueryParams } from "../types";
 
 const API_BASE_URL = apiConfig.API_BASE_URL;
 

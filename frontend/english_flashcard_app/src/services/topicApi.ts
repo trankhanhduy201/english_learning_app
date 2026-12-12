@@ -1,29 +1,20 @@
 import { callApi } from "./apiService";
-import type { ApiCallOptions, ApiResp } from "./apiService.types";
 import type {
+  ApiCallOptions,
+  ApiResp,
   GetTopicsRequest,
   CreateTopicRequest,
   UpdateTopicRequest,
   UpdateTopicMemberRequest,
-  TopicData,
-  TopicMemberData,
+  Topic,
+  TopicMember,
   TopicMemberPermissions,
-} from "./topicApi.types";
-
-export type {
-  GetTopicsRequest,
-  CreateTopicRequest,
-  UpdateTopicRequest,
-  UpdateTopicMemberRequest,
-  TopicData,
-  TopicMemberData,
-  TopicMemberPermissions,
-} from "./topicApi.types";
+} from "../types";
 
 export const getTopics = async (
   filters: GetTopicsRequest,
   options: ApiCallOptions = {},
-): Promise<ApiResp<TopicData[]>> => {
+): Promise<ApiResp<Topic[]>> => {
   const queryString = new URLSearchParams(
     Object.entries(filters).reduce<Record<string, string>>(
       (params, [key, value]) => {
@@ -34,7 +25,7 @@ export const getTopics = async (
     ),
   ).toString();
 
-  return callApi<TopicData[]>(`topics?${queryString}`, {
+  return callApi<Topic[]>(`topics?${queryString}`, {
     method: "GET",
     ...options,
   });
@@ -43,8 +34,8 @@ export const getTopics = async (
 export const getMembers = async (
   id: string | number,
   options: ApiCallOptions = {},
-): Promise<ApiResp<TopicMemberData[]>> =>
-  callApi<TopicMemberData[]>(`topics/${id}/members`, {
+): Promise<ApiResp<TopicMember[]>> =>
+  callApi<TopicMember[]>(`topics/${id}/members`, {
     method: "GET",
     ...options,
   });
@@ -52,8 +43,8 @@ export const getMembers = async (
 export const getTopicById = async (
   id: string | number,
   options: ApiCallOptions = {},
-): Promise<ApiResp<TopicData>> =>
-  callApi<TopicData>(`topics/${id}`, {
+): Promise<ApiResp<Topic>> =>
+  callApi<Topic>(`topics/${id}`, {
     method: "GET",
     ...options,
   });
@@ -61,8 +52,8 @@ export const getTopicById = async (
 export const createTopic = async (
   data: CreateTopicRequest,
   options: ApiCallOptions = {},
-): Promise<ApiResp<TopicData>> =>
-  callApi<TopicData>("topics/", {
+): Promise<ApiResp<Topic>> =>
+  callApi<Topic>("topics/", {
     method: "POST",
     body: JSON.stringify(data),
     ...options,
@@ -72,8 +63,8 @@ export const updateTopic = async (
   id: string | number,
   data: UpdateTopicRequest,
   options: ApiCallOptions = {},
-): Promise<ApiResp<TopicData>> =>
-  callApi<TopicData>(`topics/${id}/`, {
+): Promise<ApiResp<Topic>> =>
+  callApi<Topic>(`topics/${id}/`, {
     method: "PUT",
     body: JSON.stringify(data),
     ...options,
@@ -118,8 +109,8 @@ export const updateTopicMembers = async (
   id: string | number,
   data: UpdateTopicMemberRequest[],
   options: ApiCallOptions = {},
-): Promise<ApiResp<UpdateTopicMemberRequest[]>> =>
-  callApi<UpdateTopicMemberRequest[]>(`topics/${id}/members/`, {
+): Promise<ApiResp<TopicMember[]>> =>
+  callApi<TopicMember[]>(`topics/${id}/members/`, {
     method: "PUT",
     body: JSON.stringify(data),
     ...options,

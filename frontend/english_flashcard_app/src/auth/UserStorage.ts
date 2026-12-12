@@ -1,10 +1,10 @@
 import type { Storage } from "storages";
-import type { UserInfo } from "./types";
+import type { User } from "../types";
 import { USER_INFO_KEY } from "./constants";
 
 export interface IUserStorage {
-  setUser(user: UserInfo | null): Promise<void>;
-  getUser(): Promise<UserInfo | null>;
+  setUser(user: User | null): Promise<void>;
+  getUser(): Promise<User | null>;
   clearUser(): Promise<void>;
 }
 
@@ -15,17 +15,17 @@ export class UserStorage implements IUserStorage {
     this.storage = storage;
   }
 
-  async setUser(user: UserInfo | null): Promise<void> {
+  async setUser(user: User | null): Promise<void> {
     if (user === null) {
       await this.storage.remove(USER_INFO_KEY);
       return;
     }
 
-    await this.storage.set<UserInfo>(USER_INFO_KEY, user);
+    await this.storage.set<User>(USER_INFO_KEY, user);
   }
 
-  async getUser(): Promise<UserInfo | null> {
-    const user = await this.storage.get<UserInfo>(USER_INFO_KEY);
+  async getUser(): Promise<User | null> {
+    const user = await this.storage.get<User>(USER_INFO_KEY);
     return user ?? null;
   }
 

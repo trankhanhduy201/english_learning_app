@@ -1,6 +1,4 @@
-// Response data types
-
-export interface NotificationData {
+export interface Notification {
   id: number;
   title: string;
   message: string;

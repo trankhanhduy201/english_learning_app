@@ -1,5 +1,5 @@
 import type { IUserStorage } from "./UserStorage";
-import type { UserInfo } from "./types";
+import type { User } from "../types";
 
 export class UserManager {
   private repo: IUserStorage;
@@ -8,11 +8,11 @@ export class UserManager {
     this.repo = repo;
   }
 
-  async setUser(user: UserInfo | null): Promise<void> {
+  async setUser(user: User | null): Promise<void> {
     await this.repo.setUser(user);
   }
 
-  async getUser(): Promise<UserInfo | null> {
+  async getUser(): Promise<User | null> {
     return await this.repo.getUser();
   }
 

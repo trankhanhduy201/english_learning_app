@@ -90,10 +90,12 @@ class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
 
         # Add custom claims
         token['username'] = user.username
-        token['avatar'] = str(user.profile.avatar)
         token['email'] = user.email
-        token['is_staff'] = user.is_staff
+        token['first_name'] = user.first_name
+        token['last_name'] = user.last_name
         token['full_name'] = user.get_full_name().strip()
+        token['avatar'] = str(user.profile.avatar)
+        token['is_staff'] = user.is_staff
         token['token_version'] = self.get_refresh_token_version(user)
 
         return token

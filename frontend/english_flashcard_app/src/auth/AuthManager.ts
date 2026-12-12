@@ -3,7 +3,8 @@ import TokenManager from "./TokenManager";
 import TokenStorage from "./TokenStorage";
 import UserManager from "./UserManager";
 import UserStorage from "./UserStorage";
-import type { Token, TokenKey, UserInfo } from "./types";
+import type { Token, TokenKey } from "../types";
+import type { User } from "../types";
 
 export class AuthManager {
   private tokenManager: TokenManager | null = null;
@@ -30,9 +31,9 @@ export class AuthManager {
   }
 
   async login(
-    accessToken: Token,
-    refreshTokenKey: TokenKey,
-  ): Promise<UserInfo | null> {
+    accessToken: Token | null,
+    refreshTokenKey: TokenKey | null,
+  ): Promise<User | null> {
     const tokenManager = this.getTokenManager();
     const userManager = this.getUserManager();
     const userInfo = tokenManager.getTokenClaim(accessToken);

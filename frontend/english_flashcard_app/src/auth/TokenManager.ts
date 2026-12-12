@@ -1,7 +1,8 @@
 import * as authApi from "../services/authApi";
 import * as jwtUtils from "../commons/jwt";
 import type { ITokenStorage } from "./TokenStorage";
-import type { TokenPayload, UserInfo, Token, RefreshTokenResponse, VerifyTokenResponse } from "./types";
+import type { ApiResp, RefreshToken, VerifyToken, AccessTokenPayload, Token, TokenKey } from "../types";
+import type { User } from "../types";
 
 export class TokenManager {
   private repo: ITokenStorage;
@@ -10,11 +11,11 @@ export class TokenManager {
     this.repo = repo;
   }
 
-  async setRefreshTokenKey(key: string | null): Promise<void> {
+  async setRefreshTokenKey(key: TokenKey | null): Promise<void> {
     await this.repo.setRefreshTokenKey(key);
   }
 
-  async getRefreshTokenKey(): Promise<string | null> {
+  async getRefreshTokenKey(): Promise<TokenKey | null> {
     return await this.repo.getRefreshTokenKey();
   }
 
@@ -22,11 +23,11 @@ export class TokenManager {
     await this.repo.clearRefreshTokenKey();
   }
 
-  async setAccessToken(token: Token): Promise<void> {
+  async setAccessToken(token: Token | null): Promise<void> {
     await this.repo.setAccessToken(token);
   }
 
-  async getAccessToken(): Promise<Token> {
+  async getAccessToken(): Promise<Token | null> {
     return await this.repo.getAccessToken();
   }
 
@@ -34,12 +35,12 @@ export class TokenManager {
     await this.repo.clearAccessToken();
   }
 
-  async getVerifyCache(token: Token): Promise<boolean | null> {
+  async getVerifyCache(token: Token | null): Promise<boolean | null> {
     return await this.repo.getVerifyCache(token);
   }
 
   async setVerifyCache(
-    token: Token,
+    token: Token | null,
     verified: boolean
   ): Promise<boolean | null> {
     await this.repo.setVerifyCache(token, verified);
@@ -50,7 +51,7 @@ export class TokenManager {
     await this.repo.clearVerifyCache();
   }
 
-  async refreshNewToken(): Promise<string | false> {
+  async refreshNewToken(): Promise<Token | false> {
     const refreshTokenKey = await this.repo.getRefreshTokenKey();
 
     if (!refreshTokenKey) {
@@ -60,7 +61,7 @@ export class TokenManager {
 
     const resp = (await authApi.refreshToken({
       refresh_token_key: refreshTokenKey,
-    })) as RefreshTokenResponse;
+    })) as ApiResp<RefreshToken>;
 
     if (resp.status === "error") {
       await this.repo.clearAccessToken();
@@ -77,7 +78,7 @@ export class TokenManager {
     return accessToken || false;
   }
 
-  async verifyToken(token: Token): Promise<boolean> {
+  async verifyToken(token: Token | null): Promise<boolean> {
     try {
       const cached = await this.repo.getVerifyCache(token);
 
@@ -86,7 +87,7 @@ export class TokenManager {
       }
 
       if (token) {
-        const resp = (await authApi.verifyToken(token)) as VerifyTokenResponse;
+        const resp = (await authApi.verifyToken(token)) as ApiResp<VerifyToken>;
 
         if (resp.status === "success") {
           await this.repo.setVerifyCache(token, true);
@@ -98,9 +99,7 @@ export class TokenManager {
       const verified = !!accessToken;
 
       await this.repo.setVerifyCache(
-        verified && typeof accessToken === "string"
-          ? (accessToken as Token)
-          : null,
+        typeof accessToken === "string" ? accessToken : null,
         verified
       );
 
@@ -113,7 +112,7 @@ export class TokenManager {
     }
   }
 
-  async localVerifyToken(token?: Token): Promise<boolean> {
+  async localVerifyToken(token?: Token | null): Promise<boolean> {
     if (token && !jwtUtils.checkTokenExpired(token, 120)) {
       return true;
     }
@@ -122,10 +121,10 @@ export class TokenManager {
     return !!accessToken;
   }
 
-  getTokenClaim(token?: Token): UserInfo | null {
+  getTokenClaim(token?: Token | null): User | null {
     if (!token) return null;
 
-    const payload = jwtUtils.getTokenPayload(token) as TokenPayload | null;
+    const payload = jwtUtils.getTokenPayload(token) as AccessTokenPayload | null;
 
     if (!payload) return null;
 
@@ -133,8 +132,11 @@ export class TokenManager {
       id: payload.user_id,
       username: payload.username,
       email: payload.email,
+      first_name: payload.first_name,
+      last_name: payload.last_name,
       full_name: payload.full_name,
       avatar: payload.avatar,
+      bio: null,
     };
   }
 }
