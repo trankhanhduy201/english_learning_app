@@ -20,6 +20,7 @@ import type {
   UpdateTopicThunkArgs,
   UpdateTopicMembersThunkArgs,
   TopicInteractionThunkArgs,
+  TopicInteractionResult,
 } from "../../redux/thunks";
 
 export const getMembersThunk = createThunkWithCallback<
@@ -185,7 +186,7 @@ export const updateTopicMembersThunk = createThunkWithCallback<
 
 export const memberInteractTopicThunk = createThunkWithCallback<
   TopicInteractionThunkArgs,
-  { id: number; current_member: TopicMemberPermissions },
+  TopicInteractionResult,
   TErrorResult<ApiErrors>
 >(
   "topic/member/interact",

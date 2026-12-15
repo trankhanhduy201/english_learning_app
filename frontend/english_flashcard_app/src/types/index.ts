@@ -1,4 +1,5 @@
 export * from "./common";
+export * from "../redux/slices";
 export * from "./images";
 export * from "./api";
 export * from "../redux/thunks";

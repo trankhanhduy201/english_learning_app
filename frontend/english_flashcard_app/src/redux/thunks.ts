@@ -6,6 +6,7 @@ import type {
   TopicMember,
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
+  TopicMemberPermissions,
 } from "../types/topics";
 import type {
   CreateVocabularyRequest,
@@ -80,6 +81,11 @@ export type UpdateTopicMembersThunkArgs =
 export type TopicInteractionThunkArgs =
   TopicIdThunkArgs
   & { action: "join" | "leave" };
+
+export interface TopicInteractionResult {
+  id: number;
+  current_member: TopicMemberPermissions;
+}
 
 export type ImportVocabThunkArgs =
   TopicIdThunkArgs
