@@ -35,6 +35,14 @@ export interface TPaginationResult<T> {
   pagination: ApiPaginationMeta["paginations"] | null;
 }
 
+export interface TopicIdThunkArgs {
+  topicId: number;
+}
+
+export interface VocabIdThunkArgs {
+  vocabId: number;
+}
+
 export interface LoginThunkArgs {
   data: LoginRequest;
 }
@@ -53,10 +61,6 @@ export interface RefreshTokenThunkArgs {
 
 export type RevokeTokensThunkArgs = RevokeTokensRequest;
 
-export interface TopicIdThunkArgs {
-  topicId: number;
-}
-
 export interface GetTopicsThunkArgs {
   filters: GetTopicsRequest;
 }
@@ -65,58 +69,46 @@ export interface CreateTopicThunkArgs {
   data: CreateTopicRequest;
 }
 
-export interface UpdateTopicThunkArgs {
-  topicId: number;
-  data: UpdateTopicRequest;
-}
+export type UpdateTopicThunkArgs =
+  TopicIdThunkArgs
+  & { data: UpdateTopicRequest };
 
-export interface UpdateTopicMembersThunkArgs {
-  topicId: number;
-  data: UpdateTopicMemberRequest[];
-}
+export type UpdateTopicMembersThunkArgs =
+  TopicIdThunkArgs
+  & { data: UpdateTopicMemberRequest[] };
 
-export interface TopicInteractionThunkArgs {
-  topicId: number;
-  action: "join" | "leave";
-}
+export type TopicInteractionThunkArgs =
+  TopicIdThunkArgs
+  & { action: "join" | "leave" };
 
-export interface ImportVocabThunkArgs {
-  topicId: number;
-  data: ImportVocabulariesRequest;
-}
+export type ImportVocabThunkArgs =
+  TopicIdThunkArgs
+  & { data: ImportVocabulariesRequest };
 
-export interface GetVocabsThunkArgs {
-  topicId: number;
-  inclTranslations?: boolean;
-  filters?: GetVocabsRequest;
-}
+export type GetVocabsThunkArgs =
+  TopicIdThunkArgs
+  & {
+    inclTranslations?: boolean;
+    filters?: GetVocabsRequest;
+  };
 
-export interface GetVocabThunkArgs {
-  topicId: number;
-  vocabId: number;
-  inclTranslations?: boolean;
-}
+export type GetVocabThunkArgs =
+  TopicIdThunkArgs & VocabIdThunkArgs
+  & { inclTranslations?: boolean };
 
-export interface CreateVocabThunkArgs {
-  topicId: number;
-  data: CreateVocabularyRequest;
-}
+export type CreateVocabThunkArgs =
+  TopicIdThunkArgs
+  & { data: CreateVocabularyRequest };
 
-export interface UpdateVocabThunkArgs {
-  topicId: number;
-  vocabId: number;
-  data: UpdateVocabularyRequest;
-}
+export type UpdateVocabThunkArgs =
+  TopicIdThunkArgs & VocabIdThunkArgs
+  & { data: UpdateVocabularyRequest };
 
-export interface DeleteVocabThunkArgs {
-  topicId: number;
-  vocabId: number;
-  params?: { _form_name?: string };
-}
+export type DeleteVocabThunkArgs =
+  TopicIdThunkArgs & VocabIdThunkArgs
+  & { params?: { _form_name?: string } };
 
-export interface DeleteAllVocabThunkArgs {
-  topicId: number;
-}
+export type DeleteAllVocabThunkArgs = TopicIdThunkArgs;
 
 export interface UpdateProfileThunkArgs {
   data: UpdateProfileRequest;
