@@ -21,7 +21,7 @@ import type {
   UpdateTopicMembersThunkArgs,
   TopicInteractionThunkArgs,
   TopicInteractionResult,
-} from "../../redux/thunks";
+} from "../../types/redux/thunks";
 
 export const getMembersThunk = createThunkWithCallback<
   TopicIdThunkArgs,

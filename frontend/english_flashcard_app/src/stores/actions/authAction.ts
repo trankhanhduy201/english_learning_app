@@ -19,7 +19,7 @@ import type {
   LoginThunkArgs,
   LogoutThunkArgs,
   RegisterThunkArgs,
-} from "../../redux/thunks";
+} from "../../types/redux/thunks";
 
 export const loginThunk = createThunkWithCallback<
   LoginThunkArgs,

@@ -1,5 +1,5 @@
 import type { Middleware, ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
-import type { StoreState } from "../../redux/slices";
+import type { StoreState } from "../../types/redux/slices";
 import * as jwtUtils from "../../commons/jwt";
 import { getAuthManager } from "auth";
 import { clearUser } from "../slices/userSlice";

@@ -21,7 +21,7 @@ import {
   disconnectNotificationSocket,
   setWebSocketStatus,
 } from "../slices/notificationSlice";
-import type { StoreState } from "../../redux/slices";
+import type { StoreState } from "../../types/redux/slices";
 
 type NotificationStore = MiddlewareAPI<
   ThunkDispatch<StoreState, unknown, UnknownAction>,

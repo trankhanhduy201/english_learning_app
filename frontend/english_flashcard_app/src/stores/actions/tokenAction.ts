@@ -7,7 +7,7 @@ import type {
   TSuccessResult,
   Token,
 } from "../../types";
-import type { RefreshTokenThunkArgs, RevokeTokensThunkArgs } from "../../redux/thunks";
+import type { RefreshTokenThunkArgs, RevokeTokensThunkArgs } from "../../types/redux/thunks";
 
 export const refreshTokenThunk = createThunkWithCallback<
   RefreshTokenThunkArgs,

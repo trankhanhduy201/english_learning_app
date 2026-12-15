@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { AlertItem, AlertState } from "../../redux/slices";
+import type { AlertItem, AlertState } from "../../types/redux/slices";
 import * as utils from "../../utils/commons";
 
 const initialState: AlertState = [];

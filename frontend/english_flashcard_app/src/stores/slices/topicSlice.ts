@@ -1,5 +1,5 @@
 import { createSlice, isAnyOf, type PayloadAction } from "@reduxjs/toolkit";
-import type { TopicState } from "../../redux/slices";
+import type { TopicState } from "../../types/redux/slices";
 import type {
   Topic,
   TopicMember,
@@ -7,7 +7,7 @@ import type {
   TSuccessResult,
   Vocabulary,
 } from "../../types";
-import type { TopicInteractionResult } from "../../redux/thunks";
+import type { TopicInteractionResult } from "../../types/redux/thunks";
 import {
   getTopicThunk,
   getMembersThunk,

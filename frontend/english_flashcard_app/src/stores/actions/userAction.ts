@@ -11,7 +11,7 @@ import type {
   TErrorResult,
   UserProfile,
 } from "../../types";
-import type { UpdateProfileThunkArgs } from "../../redux/thunks";
+import type { UpdateProfileThunkArgs } from "../../types/redux/thunks";
 
 export const getProfileThunk = createThunkWithCallback<
   void,

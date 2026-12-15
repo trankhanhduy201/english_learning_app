@@ -1,5 +1,5 @@
 import type { UnknownAction } from "@reduxjs/toolkit";
-import type { ApiErrors, ApiPaginationMeta, ApiStatus } from "../types/api";
+import type { ApiErrors, ApiPaginationMeta, ApiStatus } from "../api";
 import type {
   CreateTopicRequest,
   GetTopicsRequest,
@@ -7,19 +7,19 @@ import type {
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
   TopicMemberPermissions,
-} from "../types/topics";
+} from "../topics";
 import type {
   CreateVocabularyRequest,
   GetVocabsRequest,
   ImportVocabulariesRequest,
   UpdateVocabularyRequest,
-} from "../types/vocabularies";
+} from "../vocabularies";
 import type {
   LoginRequest,
   RegisterUserRequest,
   RevokeTokensRequest,
-} from "../types/auth";
-import type { UpdateProfileRequest } from "../types/users";
+} from "../auth";
+import type { UpdateProfileRequest } from "../users";
 
 export type TSuccessResult<T = void> =
   [T] extends [void]

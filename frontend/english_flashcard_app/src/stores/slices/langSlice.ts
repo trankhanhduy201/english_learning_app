@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { LangState } from "../../redux/slices";
+import type { LangState } from "../../types/redux/slices";
 import type { LanguageCode } from "../../types";
 import { getLang } from "../../commons/localStorage";
 

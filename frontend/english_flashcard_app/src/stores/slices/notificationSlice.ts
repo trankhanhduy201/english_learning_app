@@ -1,6 +1,6 @@
 import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import { WS_STATUS } from "../../configs/notificationSocketConfig";
-import type { NotificationState, NotificationSocketMessage } from "../../redux/slices";
+import type { NotificationState, NotificationSocketMessage } from "../../types/redux/slices";
 import type { Notification } from "../../types";
 import {
   fetchNotifications,

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import type { SidebarState } from "../../redux/slices";
+import type { SidebarState } from "../../types/redux/slices";
 
 const initialState: SidebarState = {
   isOpen: false,

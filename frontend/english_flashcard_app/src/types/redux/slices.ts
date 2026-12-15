@@ -1,10 +1,10 @@
-import type { Topic, TopicMember } from "../types/topics";
-import type { Vocabulary } from "../types/vocabularies";
-import type { User } from "../types/users";
-import type { Notification } from "../types/notifications";
+import type { Topic, TopicMember } from "../topics";
+import type { Vocabulary } from "../vocabularies";
+import type { User } from "../users";
+import type { Notification } from "../notifications";
 import type { TPaginationResult } from "./thunks";
-import type { LanguageCode } from "../types/common";
-import type { ApiPaginationMeta } from "../types/api";
+import type { LanguageCode } from "../common";
+import type { ApiPaginationMeta } from "../api";
 
 export interface AlertItem {
   idx: number;
