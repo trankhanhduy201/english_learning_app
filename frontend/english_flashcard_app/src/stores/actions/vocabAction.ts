@@ -7,9 +7,9 @@ import {
 import type {
   ApiErrors,
   Vocabulary,
-  TPaginationResult,
-  TErrorResult,
-  TSuccessResult,
+  PaginationResult,
+  ErrorResult,
+  SuccessResult,
 } from "../../types";
 import type {
   GetVocabsThunkArgs,
@@ -24,7 +24,7 @@ import type {
 export const importVocabThunk = createThunkWithCallback<
   ImportVocabThunkArgs,
   Vocabulary[],
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "vocab/import",
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
@@ -43,8 +43,8 @@ export const importVocabThunk = createThunkWithCallback<
 
 export const getVocabsThunk = createThunkWithCallback<
   GetVocabsThunkArgs,
-  TPaginationResult<Vocabulary>,
-  TErrorResult<ApiErrors>
+  PaginationResult<Vocabulary>,
+  ErrorResult<ApiErrors>
 >(
   "vocabs/get",
   async (
@@ -73,7 +73,7 @@ export const getVocabsThunk = createThunkWithCallback<
 export const getVocabThunk = createThunkWithCallback<
   GetVocabThunkArgs,
   Vocabulary,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "vocab/get",
   async (
@@ -99,7 +99,7 @@ export const getVocabThunk = createThunkWithCallback<
 export const createVocabThunk = createThunkWithCallback<
   CreateVocabThunkArgs,
   Vocabulary,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "vocab/create",
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
@@ -122,7 +122,7 @@ export const createVocabThunk = createThunkWithCallback<
 export const updateVocabThunk = createThunkWithCallback<
   UpdateVocabThunkArgs,
   Vocabulary,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "vocab/update",
   async ({ topicId, vocabId, data }, { dispatch, rejectWithValue }) => {
@@ -145,7 +145,7 @@ export const updateVocabThunk = createThunkWithCallback<
 export const deleteVocabThunk = createThunkWithCallback<
   DeleteVocabThunkArgs,
   { id: number },
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "vocab/delete",
   async ({ topicId, vocabId, params }, { dispatch, rejectWithValue }) => {
@@ -165,8 +165,8 @@ export const deleteVocabThunk = createThunkWithCallback<
 
 export const deleteAllVocabThunk = createThunkWithCallback<
   DeleteAllVocabThunkArgs,
-  TSuccessResult<{ topic_id: number }>,
-  TErrorResult<ApiErrors>
+  SuccessResult<{ topic_id: number }>,
+  ErrorResult<ApiErrors>
 >(
   "vocabs/delete",
   async ({ topicId }, { dispatch, rejectWithValue }) => {

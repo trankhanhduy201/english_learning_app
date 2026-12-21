@@ -2,8 +2,7 @@ import type { Topic, TopicMember } from "../topics";
 import type { Vocabulary } from "../vocabularies";
 import type { User } from "../users";
 import type { Notification } from "../notifications";
-import type { TPaginationResult } from "./thunks";
-import type { LanguageCode } from "../common";
+import type { LanguageCode, PaginationResult } from "../common";
 import type { ApiPaginationMeta } from "../api";
 
 export interface AlertItem {
@@ -28,7 +27,7 @@ export interface TopicVocabFilter {
 
 export interface TopicState {
   topic: Topic | null;
-  vocabs: TPaginationResult<Vocabulary>;
+  vocabs: PaginationResult<Vocabulary>;
   members: TopicMember[];
   vocabFilters: TopicVocabFilter;
   force_reload_vocab: boolean;

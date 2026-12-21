@@ -3,8 +3,8 @@ import type { TopicState } from "../../types/redux/slices";
 import type {
   Topic,
   TopicMember,
-  TPaginationResult,
-  TSuccessResult,
+  PaginationResult,
+  SuccessResult,
   Vocabulary,
 } from "../../types";
 import type { TopicInteractionResult } from "../../types/redux/thunks";
@@ -94,7 +94,7 @@ const topicSlice = createSlice({
       })
       .addCase(
         getVocabsThunk.fulfilled,
-        (state, action: PayloadAction<TPaginationResult<Vocabulary>>) => {
+        (state, action: PayloadAction<PaginationResult<Vocabulary>>) => {
         state.vocabs = action.payload;
         state.force_reload_vocab = false;
       })
@@ -132,7 +132,7 @@ const topicSlice = createSlice({
       })
       .addCase(
         deleteAllVocabThunk.fulfilled,
-        (state, _action: PayloadAction<TSuccessResult<{ topic_id: number }>>) => {
+        (state, _action: PayloadAction<SuccessResult<{ topic_id: number }>>) => {
         state.vocabFilters.page = 1;
         state.force_reload_vocab = true;
       })

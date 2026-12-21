@@ -2,11 +2,11 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import type { ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
 import * as alertConfig from "../../configs/alertConfig";
 import { setAlert } from "../slices/alertSlice";
-import type { ApiErrors, TErrorResult } from "../../types";
+import type { ApiErrors, ErrorResult } from "../../types";
 
 export type AppDispatch = ThunkDispatch<unknown, unknown, UnknownAction>;
 
-export interface ThunkApi<TReject = TErrorResult<ApiErrors>> {
+export interface ThunkApi<TReject = ErrorResult<ApiErrors>> {
   dispatch: AppDispatch;
   rejectWithValue: (value: TReject) => never;
 }
@@ -23,7 +23,7 @@ export const dispatchSuccessAlert = (
   );
 };
 
-export const rejectWithErrorValue = <TReject extends TErrorResult<ApiErrors>>(
+export const rejectWithErrorValue = <TReject extends ErrorResult<ApiErrors>>(
   dispatch: AppDispatch | null,
   rejectWithValue: (value: TReject) => never,
   errors: ApiErrors,
@@ -38,14 +38,16 @@ export const rejectWithErrorValue = <TReject extends TErrorResult<ApiErrors>>(
 
   return rejectWithValue({
     status: "error",
-    errors,
+    errors: typeof errors === 'string'
+      ? [errors] 
+      : errors,
   } as TReject) as never;
 };
 
 export const createThunkWithCallback = <
   TArg,
   TResult,
-  TReject extends TErrorResult<ApiErrors> = TErrorResult<ApiErrors>,
+  TReject extends ErrorResult<ApiErrors> = ErrorResult<ApiErrors>,
 >(
   type: string,
   callback: (
@@ -66,7 +68,10 @@ export const createThunkWithCallback = <
       });
     } catch (error: unknown) {
       console.error(error);
-      const message = error instanceof Error ? error.message : "An error occurred";
+      const message = error instanceof Error 
+        ? error.message 
+        : "An error occurred";
+
       return thunkAPI.rejectWithValue({
         status: "error",
         errors: [message],

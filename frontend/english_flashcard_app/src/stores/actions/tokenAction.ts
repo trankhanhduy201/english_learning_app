@@ -3,16 +3,16 @@ import { getAuthManager } from "auth";
 import { revokeTokens } from "../../services/authApi";
 import type {
   ApiErrors,
-  TErrorResult,
-  TSuccessResult,
+  ErrorResult,
+  SuccessResult,
   Token,
 } from "../../types";
 import type { RefreshTokenThunkArgs, RevokeTokensThunkArgs } from "../../types/redux/thunks";
 
 export const refreshTokenThunk = createThunkWithCallback<
   RefreshTokenThunkArgs,
-  TSuccessResult<{ accessToken: Token }>,
-  TErrorResult<ApiErrors>
+  SuccessResult<{ accessToken: Token }>,
+  ErrorResult<ApiErrors>
 >(
   "token/refresh",
   async ({ originalAction }, { dispatch }) => {
@@ -32,7 +32,7 @@ export const refreshTokenThunk = createThunkWithCallback<
 export const revokeTokensThunk = createThunkWithCallback<
   RevokeTokensThunkArgs,
   void,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "tokens/revoke",
   async ({ permanent }, { dispatch, rejectWithValue }) => {

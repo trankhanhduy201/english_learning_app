@@ -8,7 +8,7 @@ import { setUser } from "../slices/userSlice";
 import { getAuthManager } from "auth";
 import type {
   ApiErrors,
-  TErrorResult,
+  ErrorResult,
   UserProfile,
 } from "../../types";
 import type { UpdateProfileThunkArgs } from "../../types/redux/thunks";
@@ -16,7 +16,7 @@ import type { UpdateProfileThunkArgs } from "../../types/redux/thunks";
 export const getProfileThunk = createThunkWithCallback<
   void,
   UserProfile,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "user/profile/get",
   async (_, { dispatch, rejectWithValue }) => {
@@ -44,7 +44,7 @@ export const getProfileThunk = createThunkWithCallback<
 export const updateProfileThunk = createThunkWithCallback<
   UpdateProfileThunkArgs,
   UserProfile,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "user/profile/update",
   async ({ data }, { dispatch, rejectWithValue }) => {

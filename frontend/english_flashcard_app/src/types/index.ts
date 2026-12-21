@@ -12,3 +12,4 @@ export * from "./vocabularies";
 export * from "./dashboard";
 export * from "./notifications";
 export * from "./websocket";
+export * from "./routes";

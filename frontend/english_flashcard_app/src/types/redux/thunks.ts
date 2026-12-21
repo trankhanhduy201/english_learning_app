@@ -1,5 +1,4 @@
 import type { UnknownAction } from "@reduxjs/toolkit";
-import type { ApiErrors, ApiPaginationMeta, ApiStatus } from "../api";
 import type {
   CreateTopicRequest,
   GetTopicsRequest,
@@ -21,20 +20,6 @@ import type {
 } from "../auth";
 import type { UpdateProfileRequest } from "../users";
 
-export type TSuccessResult<T = void> =
-  [T] extends [void]
-    ? { status: Extract<ApiStatus, "success"> }
-    : { status: Extract<ApiStatus, "success">; data: T };
-
-export type TErrorResult<T = ApiErrors> = {
-  status: Extract<ApiStatus, "error">;
-  errors: T;
-};
-
-export interface TPaginationResult<T> {
-  items: T[];
-  pagination: ApiPaginationMeta["paginations"] | null;
-}
 
 export interface TopicIdThunkArgs {
   topicId: number;

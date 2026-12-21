@@ -1,3 +1,19 @@
+/**
+ * @param {unknown} value
+ * @returns {value is import("../types").ErrorResult<import("../types").ErrorData>}
+ */
+export const isErrorResult = (value) =>
+  typeof value === "object"
+  && value !== null
+  && "status" in value
+  && value.status === "error"
+  && "errors" in value
+  && (
+    typeof value.errors === "string"
+    || Array.isArray(value.errors)
+    || (typeof value.errors === "object" && value.errors !== null)
+  );
+
 export const getRandomInt = (min, max) => {
   min = Math.ceil(min);
   max = Math.floor(max);

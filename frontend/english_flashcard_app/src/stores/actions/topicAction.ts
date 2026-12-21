@@ -9,9 +9,9 @@ import type {
   Topic,
   TopicMember,
   TopicMemberPermissions,
-  TPaginationResult,
-  TErrorResult,
-  TSuccessResult,
+  PaginationResult,
+  ErrorResult,
+  SuccessResult,
 } from "../../types";
 import type {
   TopicIdThunkArgs,
@@ -26,7 +26,7 @@ import type {
 export const getMembersThunk = createThunkWithCallback<
   TopicIdThunkArgs,
   TopicMember[],
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/members/get",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -44,8 +44,8 @@ export const getMembersThunk = createThunkWithCallback<
 
 export const getTopicsThunk = createThunkWithCallback<
   GetTopicsThunkArgs,
-  TPaginationResult<Topic>,
-  TErrorResult<ApiErrors>
+  PaginationResult<Topic>,
+  ErrorResult<ApiErrors>
 >(
   "topics/get",
   async ({ filters }, { dispatch, rejectWithValue }) => {
@@ -67,7 +67,7 @@ export const getTopicsThunk = createThunkWithCallback<
 export const getTopicThunk = createThunkWithCallback<
   TopicIdThunkArgs,
   Topic,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/get",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -89,7 +89,7 @@ export const getTopicThunk = createThunkWithCallback<
 export const createTopicThunk = createThunkWithCallback<
   CreateTopicThunkArgs,
   Topic,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/create",
   async ({ data }, { dispatch, rejectWithValue }) => {
@@ -112,7 +112,7 @@ export const createTopicThunk = createThunkWithCallback<
 export const updateTopicThunk = createThunkWithCallback<
   UpdateTopicThunkArgs,
   Topic,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/update",
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
@@ -135,7 +135,7 @@ export const updateTopicThunk = createThunkWithCallback<
 export const deleteTopicThunk = createThunkWithCallback<
   TopicIdThunkArgs,
   { id: number },
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/delete",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -154,8 +154,8 @@ export const deleteTopicThunk = createThunkWithCallback<
 
 export const deleteTopicsThunk = createThunkWithCallback<
   void,
-  TSuccessResult,
-  TErrorResult<ApiErrors>
+  SuccessResult,
+  ErrorResult<ApiErrors>
 >(
   "topics/delete",
   async (_, { dispatch }) => {
@@ -168,7 +168,7 @@ export const deleteTopicsThunk = createThunkWithCallback<
 export const updateTopicMembersThunk = createThunkWithCallback<
   UpdateTopicMembersThunkArgs,
   TopicMember[],
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/members/update",
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
@@ -187,7 +187,7 @@ export const updateTopicMembersThunk = createThunkWithCallback<
 export const memberInteractTopicThunk = createThunkWithCallback<
   TopicInteractionThunkArgs,
   TopicInteractionResult,
-  TErrorResult<ApiErrors>
+  ErrorResult<ApiErrors>
 >(
   "topic/member/interact",
   async ({ topicId, action }, { dispatch, rejectWithValue }) => {
@@ -205,7 +205,10 @@ export const memberInteractTopicThunk = createThunkWithCallback<
           ? "Joined topic successfully"
           : "Left topic successfully",
       );
-      return { id: topicId, current_member: response.data };
+      return { 
+        id: topicId,
+        current_member: response.data
+      };
     }
 
     return rejectWithErrorValue(

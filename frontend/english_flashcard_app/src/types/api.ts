@@ -1,7 +1,7 @@
-import type { QueryParams } from "./common";
+import type { QueryParams, ResultStatus, ErrorData } from "./common";
 
-export type ApiStatus = "success" | "error";
-export type ApiErrors = Record<string, unknown> | unknown[];
+export type ApiStatus = ResultStatus;
+export type ApiErrors = ErrorData;
 
 export interface ApiPaginationMeta {
   paginations: {
