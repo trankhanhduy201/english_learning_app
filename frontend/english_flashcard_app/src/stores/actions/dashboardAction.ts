@@ -3,12 +3,11 @@ import {
   createThunkWithCallback,
   rejectWithErrorValue,
 } from "./commonAction";
-import type { ApiErrors, DashboardSummary, ErrorResult } from "../../types";
+import type { DashboardSummary } from "../../types";
 
 export const getDashboardSummaryThunk = createThunkWithCallback<
   void,
-  DashboardSummary,
-  ErrorResult<ApiErrors>
+  DashboardSummary
 >(
   "dashboard/getSummary",
   async (_, { dispatch, rejectWithValue }) => {

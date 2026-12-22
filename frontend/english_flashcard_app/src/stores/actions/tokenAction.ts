@@ -2,8 +2,6 @@ import { createThunkWithCallback, rejectWithErrorValue } from "./commonAction";
 import { getAuthManager } from "auth";
 import { revokeTokens } from "../../services/authApi";
 import type {
-  ApiErrors,
-  ErrorResult,
   SuccessResult,
   Token,
 } from "../../types";
@@ -11,8 +9,7 @@ import type { RefreshTokenThunkArgs, RevokeTokensThunkArgs } from "../../types/r
 
 export const refreshTokenThunk = createThunkWithCallback<
   RefreshTokenThunkArgs,
-  SuccessResult<{ accessToken: Token }>,
-  ErrorResult<ApiErrors>
+  SuccessResult<{ accessToken: Token }>
 >(
   "token/refresh",
   async ({ originalAction }, { dispatch }) => {
@@ -31,8 +28,7 @@ export const refreshTokenThunk = createThunkWithCallback<
 
 export const revokeTokensThunk = createThunkWithCallback<
   RevokeTokensThunkArgs,
-  void,
-  ErrorResult<ApiErrors>
+  void
 >(
   "tokens/revoke",
   async ({ permanent }, { dispatch, rejectWithValue }) => {

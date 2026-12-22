@@ -5,12 +5,9 @@ import {
   rejectWithErrorValue,
 } from "./commonAction";
 import type {
-  ApiErrors,
   Topic,
   TopicMember,
-  TopicMemberPermissions,
   PaginationResult,
-  ErrorResult,
   SuccessResult,
 } from "../../types";
 import type {
@@ -25,8 +22,7 @@ import type {
 
 export const getMembersThunk = createThunkWithCallback<
   TopicIdThunkArgs,
-  TopicMember[],
-  ErrorResult<ApiErrors>
+  TopicMember[]
 >(
   "topic/members/get",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -44,8 +40,7 @@ export const getMembersThunk = createThunkWithCallback<
 
 export const getTopicsThunk = createThunkWithCallback<
   GetTopicsThunkArgs,
-  PaginationResult<Topic>,
-  ErrorResult<ApiErrors>
+  PaginationResult<Topic>
 >(
   "topics/get",
   async ({ filters }, { dispatch, rejectWithValue }) => {
@@ -66,8 +61,7 @@ export const getTopicsThunk = createThunkWithCallback<
 
 export const getTopicThunk = createThunkWithCallback<
   TopicIdThunkArgs,
-  Topic,
-  ErrorResult<ApiErrors>
+  Topic
 >(
   "topic/get",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -88,8 +82,7 @@ export const getTopicThunk = createThunkWithCallback<
 
 export const createTopicThunk = createThunkWithCallback<
   CreateTopicThunkArgs,
-  Topic,
-  ErrorResult<ApiErrors>
+  Topic
 >(
   "topic/create",
   async ({ data }, { dispatch, rejectWithValue }) => {
@@ -111,8 +104,7 @@ export const createTopicThunk = createThunkWithCallback<
 
 export const updateTopicThunk = createThunkWithCallback<
   UpdateTopicThunkArgs,
-  Topic,
-  ErrorResult<ApiErrors>
+  Topic
 >(
   "topic/update",
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
@@ -134,8 +126,7 @@ export const updateTopicThunk = createThunkWithCallback<
 
 export const deleteTopicThunk = createThunkWithCallback<
   TopicIdThunkArgs,
-  { id: number },
-  ErrorResult<ApiErrors>
+  { id: number }
 >(
   "topic/delete",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -154,8 +145,7 @@ export const deleteTopicThunk = createThunkWithCallback<
 
 export const deleteTopicsThunk = createThunkWithCallback<
   void,
-  SuccessResult,
-  ErrorResult<ApiErrors>
+  SuccessResult
 >(
   "topics/delete",
   async (_, { dispatch }) => {
@@ -167,8 +157,7 @@ export const deleteTopicsThunk = createThunkWithCallback<
 
 export const updateTopicMembersThunk = createThunkWithCallback<
   UpdateTopicMembersThunkArgs,
-  TopicMember[],
-  ErrorResult<ApiErrors>
+  TopicMember[]
 >(
   "topic/members/update",
   async ({ topicId, data }, { dispatch, rejectWithValue }) => {
@@ -186,8 +175,7 @@ export const updateTopicMembersThunk = createThunkWithCallback<
 
 export const memberInteractTopicThunk = createThunkWithCallback<
   TopicInteractionThunkArgs,
-  TopicInteractionResult,
-  ErrorResult<ApiErrors>
+  TopicInteractionResult
 >(
   "topic/member/interact",
   async ({ topicId, action }, { dispatch, rejectWithValue }) => {

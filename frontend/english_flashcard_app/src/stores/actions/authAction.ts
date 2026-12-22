@@ -10,8 +10,6 @@ import { clearNotifications, disconnectNotificationSocket } from "../slices/noti
 import { clearUser, setUser } from "../slices/userSlice";
 import type {
   AccessToken,
-  ErrorResult,
-  ApiErrors,
   RegisteredUser,
   SuccessResult,
 } from "../../types";
@@ -23,8 +21,7 @@ import type {
 
 export const loginThunk = createThunkWithCallback<
   LoginThunkArgs,
-  AccessToken,
-  ErrorResult<ApiErrors>
+  AccessToken
 >(
   "auth/login",
   async ({ data }, { dispatch, rejectWithValue }) => {
@@ -63,8 +60,7 @@ export const loginThunk = createThunkWithCallback<
 
 export const logoutThunk = createThunkWithCallback<
   LogoutThunkArgs,
-  SuccessResult,
-  ErrorResult<ApiErrors>
+  SuccessResult
 >(
   "auth/logout",
   async ({ revokeTokenPermanent }, { dispatch }) => {
@@ -81,8 +77,7 @@ export const logoutThunk = createThunkWithCallback<
 
 export const registerThunk = createThunkWithCallback<
   RegisterThunkArgs,
-  RegisteredUser,
-  ErrorResult<ApiErrors>
+  RegisteredUser
 >(
   "auth/register",
   async ({ data }, { dispatch, rejectWithValue }) => {
