@@ -5,8 +5,8 @@ import { useFetcher } from "react-router-dom";
 import RadioButtons from "../../RadioButtons";
 import FieldErrors from "../../FieldErrors";
 import { TOPIC_MEMBER_STATUSES } from "../../../configs/appConfig";
-import UserAvatar, { getUserDisplayName } from "../../../commons/userAvatar";
-import { memberToUserData } from "../../../commons/topicMember";
+import UserAvatar, { getUserDisplayName } from "../../UserAvatar";
+import { memberToUserData } from "../../../utils/topicMember";
 
 const TopicMemberSettingModal = memo(({ allMembers, topicId, show, onHide }) => {
   const fetcher = useFetcher();

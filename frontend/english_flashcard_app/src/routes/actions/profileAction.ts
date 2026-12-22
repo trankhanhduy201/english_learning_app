@@ -1,7 +1,7 @@
 import store from "../../stores/store";
 import type { ActionFunctionArgs } from "react-router-dom";
 import { updateProfileThunk } from "../../stores/actions/userAction";
-import { blobToBase64 } from "../../commons/images";
+import { blobToBase64 } from "../../utils/images";
 import { validateUpdateProfile } from "../../validations/profileValidation";
 import type {
   UpdateProfileRequest,

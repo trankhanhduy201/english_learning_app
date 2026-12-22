@@ -2,7 +2,7 @@ import { memo, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { List } from "react-window";
 import DeleteConfirmButton from "../../DeleteConfirmButton";
-import { getUserDisplayName } from "../../../commons/userAvatar";
+import { getUserDisplayName } from "../../UserAvatar";
 
 const ROW_HEIGHT = 60;
 const LIST_HEIGHT = ROW_HEIGHT * 10;

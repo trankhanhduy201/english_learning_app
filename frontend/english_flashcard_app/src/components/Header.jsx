@@ -5,7 +5,7 @@ import { memo } from "react";
 import LogoutItem from "./LogoutItem";
 import NotificationBell from "./NotificationBell";
 import TopicAutocompleteSearch from "./TopicAutocompleteSearch";
-import UserAvatar from "../commons/userAvatar";
+import UserAvatar from "./UserAvatar";
 
 const Header = memo(() => {
   const currentUser = useSelector((state) => state.user ?? {});

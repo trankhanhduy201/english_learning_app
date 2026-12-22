@@ -1,8 +1,8 @@
 import { memo, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
-import UserAvatar from "../../../commons/userAvatar";
-import { memberToUserData } from "../../../commons/topicMember";
+import UserAvatar from "../../UserAvatar";
+import { memberToUserData } from "../../../utils/topicMember";
 import TopicMemberSettingModal from "./TopicMemberSettingModal";
 
 const TopicMembers = memo(() => {

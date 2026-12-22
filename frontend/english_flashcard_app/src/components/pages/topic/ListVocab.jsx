@@ -11,7 +11,7 @@ import DeleteConfirmButton from "../../DeleteConfirmButton";
 import useAudio from "../../../hooks/useAudio";
 import useFetchAudioNotification from "../../../hooks/useFetchAudioNotification";
 import Pagination from "../../Pagination";
-import { getUserDisplayName } from "../../../commons/userAvatar";
+import { getUserDisplayName } from "../../UserAvatar";
 import { useSelector } from "react-redux";
 import useVocabSearch from "../../../hooks/useVocabSearch";
 

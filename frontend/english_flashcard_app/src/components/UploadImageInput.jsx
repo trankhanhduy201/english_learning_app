@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { resolveAvatarUrl } from "../commons/userAvatar";
+import { resolveAvatarUrl } from "./UserAvatar";
 
 const DEFAULT_PLACEHOLDER_URL = "https://ui-avatars.com/api/?name=User&background=0D6EFD&color=fff&size=200";
 

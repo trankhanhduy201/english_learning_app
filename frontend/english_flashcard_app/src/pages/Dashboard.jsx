@@ -1,8 +1,8 @@
 import { memo, Suspense } from "react";
 import { Await, Link, useLoaderData } from "react-router-dom";
 import LoadingOverlay from "../components/LoadingOverlay";
-import { getTopicImageSrc } from "../commons/topicImage";
-import UserAvatar, { getUserDisplayName } from "../commons/userAvatar";
+import { getTopicImageSrc } from "../utils/topicImage";
+import UserAvatar, { getUserDisplayName } from "../components/UserAvatar";
 import TopicStatTag from "../components/TopicStatTag";
 import StatusBadge from "../components/StatusBadge";
 

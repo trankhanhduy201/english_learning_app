@@ -9,7 +9,7 @@ import {
   updateTopicMembersThunk,
   updateTopicThunk,
 } from "../../stores/actions/topicAction";
-import { blobToBase64 } from "../../commons/images";
+import { blobToBase64 } from "../../utils/images";
 import { validateTopicDetail } from "../../validations/topicValidation";
 import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
 import type {

@@ -1,9 +1,9 @@
 import { memo, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { TOPIC_STATUS } from "../../../configs/appConfig";
-import { getTopicImageSrc } from "../../../commons/topicImage";
-import UserAvatar, { getUserDisplayName } from "../../../commons/userAvatar";
-import { memberToUserData } from "../../../commons/topicMember";
+import { getTopicImageSrc } from "../../../utils/topicImage";
+import UserAvatar, { getUserDisplayName } from "../../UserAvatar";
+import { memberToUserData } from "../../../utils/topicMember";
 import TopicStatTag from "../../TopicStatTag";
 import StatusBadge from "../../StatusBadge";
 import JoinButton from "../topic/JoinButton";
