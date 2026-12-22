@@ -1,7 +1,17 @@
+import { LANG_KEY } from "../../configs/langConfig";
+import { createStorage } from "../../storages";
 import { setLang } from "../slices/langSlice";
-import { setLang as setLangLocalStorage } from "../../commons/localStorage";
+
+const languageStorage = createStorage("local");
+
+const isLanguageCode = (value) =>
+  value === "en" || value === "vn" || value === "ja";
 
 export const setLangThunk = (lang) => (dispatch) => {
   dispatch(setLang(lang));
-  setLangLocalStorage(lang);
+};
+
+export const loadLangThunk = () => async (dispatch) => {
+  const storedLang = await languageStorage.get(LANG_KEY);
+  if (isLanguageCode(storedLang)) dispatch(setLang(storedLang));
 };

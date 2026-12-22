@@ -8,17 +8,29 @@ export interface FactoryOptions {
   cookieOptions?: CookieOptions;
 }
 
+const storageInstances: Partial<Record<StorageType, Storage>> = {};
+
 export function createStorage(type: StorageType, options?: FactoryOptions): Storage {
+  const cachedStorage = storageInstances[type];
+  if (cachedStorage) return cachedStorage;
+
+  let storage: Storage;
   switch (type) {
     case 'local':
-      return new LocalStorage();
+      storage = new LocalStorage();
+      break;
     case 'session':
-      return new SessionStorage();
+      storage = new SessionStorage();
+      break;
     case 'cookie':
-      return new CookieStorage();
+      storage = new CookieStorage();
+      break;
     default:
-      return new LocalStorage();
+      storage = new LocalStorage();
   }
+
+  storageInstances[type] = storage;
+  return storage;
 }
 
 export default createStorage;

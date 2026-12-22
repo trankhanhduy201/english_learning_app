@@ -1,4 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
+import { loadLangThunk } from "./actions/langAction";
 import notificationMiddleware from "./middlewares/notificationMiddleware";
 import alertSlice from "./slices/alertSlice";
 import langSlice from "./slices/langSlice";
@@ -18,6 +19,10 @@ const store = configureStore({
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(notificationMiddleware),
+});
+
+store.dispatch(loadLangThunk()).catch((error) => {
+  console.error("Failed to load language preference", error);
 });
 
 export default store;

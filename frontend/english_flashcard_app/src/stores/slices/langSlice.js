@@ -1,12 +1,21 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { setLangReducer } from "../reducers/langReducer";
-import { getLang } from "../../commons/localStorage";
+import { DEFAULT_LANG, LANG_KEY } from "../../configs/langConfig";
+import { createStorage } from "../../storages";
+
+const languageStorage = createStorage("local");
 
 const langSlice = createSlice({
   name: "lang",
-  initialState: getLang(),
+  initialState: DEFAULT_LANG,
   reducers: {
-    setLang: setLangReducer,
+    setLang: (_state, action) => {
+      void languageStorage
+        .set(LANG_KEY, action.payload)
+        .catch((error) => {
+          console.error("Failed to persist language preference", error);
+        });
+      return action.payload;
+    },
   },
 });
 

@@ -6,8 +6,9 @@ import Alerts from "../components/Alerts";
 import useCheckAuth from "../hooks/useCheckAuth";
 import LoadingOverlay from "../components/LoadingOverlay";
 import CountdownLogoutModal from "../components/CountdownLogoutModal";
-import { clearAll as localStorageClearAll } from "../commons/localStorage";
+import { createStorage } from "../storages";
 
+const storage = createStorage("local");
 
 const GuestLayout = () => {
   const { isLogged } = useCheckAuth({});
@@ -57,7 +58,9 @@ const UserLayout = () => {
         <CountdownLogoutModal
           seconds={5}
           onFinish={() => {
-            localStorageClearAll();
+            void storage.clear().catch((error) => {
+              console.error("Failed to clear local storage", error);
+            });
             setIsLogged(false);
             setIsExpired(false);
           }}

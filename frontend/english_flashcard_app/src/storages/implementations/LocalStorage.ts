@@ -5,8 +5,12 @@ export class LocalStorage implements Storage {
     try {
       const raw = window.localStorage.getItem(key);
       if (raw === null) return null;
-      return JSON.parse(raw) as T;
-    } catch (e) {
+      try {
+        return JSON.parse(raw) as T;
+      } catch {
+        return raw as T;
+      }
+    } catch {
       return null;
     }
   }
