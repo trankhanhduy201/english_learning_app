@@ -1,5 +1,5 @@
 import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { WS_STATUS } from "../../configs/notificationSocketConfig";
+import { WS_STATUS } from "../../constants/notificationSocket";
 import type { NotificationState, NotificationSocketMessage } from "../../types/redux/slices";
 import type { Notification } from "../../types";
 import {

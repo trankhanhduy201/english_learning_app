@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect } from "react";
 import { useFetcher, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { DEFAULT_LANG, LANGUAGES } from "../../../configs/langConfig";
+import { DEFAULT_LANG, LANGUAGES } from "../../../constants";
 import FieldErrors from "../../../components/FieldErrors";
 import Dropdown from "../../../components/Dropdown";
 

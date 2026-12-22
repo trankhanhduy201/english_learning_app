@@ -1,13 +1,13 @@
 import { memo } from "react";
 import { useFetcher, Link } from "react-router-dom";
 import DeleteConfirmButton from "../../DeleteConfirmButton";
-import { LANGUAGES } from "../../../configs/langConfig";
+import { LANGUAGES } from "../../../constants";
 import { useSelector } from "react-redux";
 import FieldErrors from "../../../components/FieldErrors";
 import Dropdown from "../../../components/Dropdown";
 import UploadImageInput from "../../UploadImageInput";
 import RadioButtons from "../../RadioButtons";
-import { TOPIC_STATUS } from "../../../configs/appConfig";
+import { TOPIC_STATUS } from "../../../constants";
 import TopicMembers from "./TopicMembers";
 
 const TopicDetail = memo(({ isNew = false }) => {

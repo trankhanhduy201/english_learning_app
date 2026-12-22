@@ -1,7 +1,7 @@
 import * as authApi from "../services/authApi";
 import * as jwtUtils from "../utils/jwt";
 import type { ITokenStorage } from "./TokenStorage";
-import type { ApiResp, RefreshToken, VerifyToken, AccessTokenPayload, Token, TokenKey } from "../types";
+import type { ApiResp, RefreshToken, VerifyToken, Token, TokenKey } from "../types";
 import type { User } from "../types";
 
 export class TokenManager {
@@ -124,7 +124,7 @@ export class TokenManager {
   getTokenClaim(token?: Token | null): User | null {
     if (!token) return null;
 
-    const payload = jwtUtils.getTokenPayload(token) as AccessTokenPayload | null;
+    const payload = jwtUtils.getTokenPayload(token);
 
     if (!payload) return null;
 

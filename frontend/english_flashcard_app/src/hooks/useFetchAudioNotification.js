@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useCallback } from "react";
-import { SUCCESS_TYPE } from "../configs/alertConfig";
+import { SUCCESS_TYPE } from "../constants/alerts";
 import { setAlert } from "../stores/slices/alertSlice";
 import { markLastSocketMessageAsReceived } from "../stores/slices/notificationSlice";
-import { GENERATING_VOCAB_AUDIO_NOTIFY } from "../enums/notificationType";
+import { GENERATING_VOCAB_AUDIO_NOTIFY } from "../constants/notificationTypes";
 
 export default function useFetchAudioNotification() {
   const dispatch = useDispatch();

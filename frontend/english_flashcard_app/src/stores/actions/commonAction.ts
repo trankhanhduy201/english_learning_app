@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import type { ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
-import * as alertConfig from "../../configs/alertConfig";
+import * as alertConfig from "../../constants/alerts";
 import { setAlert } from "../slices/alertSlice";
 import type { ApiErrors, ErrorResult } from "../../types";
 

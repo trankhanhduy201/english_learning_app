@@ -1,5 +1,5 @@
 import * as yup from "yup";
-import { TOPIC_MEMBER_STATUSES } from "../configs/appConfig";
+import { TOPIC_MEMBER_STATUSES } from "../constants/app";
 import { validateWithSchema } from "./base";
 import { parseJson } from "../utils/commons";
 

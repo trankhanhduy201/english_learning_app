@@ -12,7 +12,7 @@ import {
   WS_STATUS,
   WS_WORKER_COMMAND,
   WS_WORKER_EVENT,
-} from "../../configs/notificationSocketConfig";
+} from "../../constants/notificationSocket";
 import { issueWebSocketTicket } from "../../services/wsTicketApi";
 import { fetchNotifications } from "../actions/notificationAction";
 import {
@@ -56,7 +56,7 @@ const ensureWorker = (store: NotificationStore): NotificationWorker | null => {
   if (typeof SharedWorker === "undefined") return null;
 
   const sharedWorker = new SharedWorker(
-    new URL("../../workers/notificationSharedWorker.js", import.meta.url),
+    new URL("../../workers/notificationSharedWorker.ts", import.meta.url),
     { type: "module" },
   );
   sharedWorker.port.start();

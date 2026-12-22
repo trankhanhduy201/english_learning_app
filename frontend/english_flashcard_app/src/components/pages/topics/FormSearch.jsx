@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { LANGUAGES } from "../../../configs/langConfig";
+import { LANGUAGES } from "../../../constants";
 import { useSearchParams, Form } from "react-router-dom";
 
 const FormSearch = memo(() => {

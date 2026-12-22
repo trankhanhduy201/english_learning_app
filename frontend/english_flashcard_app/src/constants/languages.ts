@@ -14,4 +14,4 @@ export const LANGUAGES = {
     key: "vn",
     text: "Việt Nam",
   },
-};
+} as const;

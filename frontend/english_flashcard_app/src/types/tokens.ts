@@ -1,3 +1,4 @@
+import type { JwtPayload } from "jwt-decode";
 import type { User } from "./users";
 
 export type Token = string;
@@ -9,14 +10,17 @@ export interface VerifyCache {
   token: Token | null;
 }
 
-export type AccessTokenPayload =
-  Pick<User, "username" | "email" | "first_name" | "last_name" | "full_name" | "avatar"> 
-  & {
-    user_id: number;
-    is_staff: boolean;
-    token_version: number;
-    token_type: "access";
-    [key: string]: unknown;
+export interface AccessTokenPayload
+  extends JwtPayload,
+    Pick<
+      User,
+      "username" | "email" | "first_name" | "last_name" | "full_name" | "avatar"
+    > {
+  user_id: number;
+  is_staff: boolean;
+  token_version: number;
+  token_type: "access";
+  // [key: string]: unknown;
 }
 
 export interface AccessToken {

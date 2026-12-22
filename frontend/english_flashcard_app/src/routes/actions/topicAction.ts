@@ -10,6 +10,7 @@ import {
   updateTopicThunk,
 } from "../../stores/actions/topicAction";
 import { blobToBase64 } from "../../utils/images";
+import { requireRouteId } from "../../utils/routes";
 import { validateTopicDetail } from "../../validations/topicValidation";
 import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
 import type {
@@ -23,7 +24,7 @@ import type {
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
 } from "../../types";
-import { requireRouteId, type ActionResult } from "../../types/routes";
+import type { ActionResult } from "../../types/routes";
 import { isErrorResult } from "../../utils/commons";
 
 const getMemberUpdateErrorData = (

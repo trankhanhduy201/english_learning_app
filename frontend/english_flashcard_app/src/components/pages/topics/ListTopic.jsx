@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { TOPIC_STATUS } from "../../../configs/appConfig";
+import { TOPIC_STATUS } from "../../../constants";
 import { getTopicImageSrc } from "../../../utils/topicImage";
 import UserAvatar, { getUserDisplayName } from "../../UserAvatar";
 import { memberToUserData } from "../../../utils/topicMember";

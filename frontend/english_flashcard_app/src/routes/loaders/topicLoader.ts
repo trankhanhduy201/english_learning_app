@@ -14,7 +14,7 @@ import type {
   PaginationResult,
   Vocabulary,
 } from "../../types";
-import { getRouteId } from "../../types/routes";
+import { getRouteId } from "../../utils/routes";
 
 export const getFilters = (
   { request }: Pick<LoaderFunctionArgs, "request">

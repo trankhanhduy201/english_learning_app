@@ -1,6 +1,6 @@
 import { memo } from "react";
 import _ from "lodash";
-import { LANGUAGES } from "../../../configs/langConfig";
+import { LANGUAGES } from "../../../constants";
 import FieldErrors from "../../../components/FieldErrors";
 import Dropdown from "../../../components/Dropdown";
 

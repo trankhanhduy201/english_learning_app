@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { useDispatch } from "react-redux";
 import { throttle } from "lodash";
 import { setAlert } from "../stores/slices/alertSlice";
-import * as alertConfig from "../configs/alertConfig";
+import { ERROR_TYPE } from "../constants/alerts";
 
 const useFetch = ({ callApiFunc, manualFetch = false, throttlingFetch = 0.5 }) => {
   const [data, setData] = useState(null);
@@ -42,7 +42,7 @@ const useFetch = ({ callApiFunc, manualFetch = false, throttlingFetch = 0.5 }) =
         if (err.name !== "AbortError") {
           const message = err?.errors?.detail || "Something wrong";
           setError(message);
-          dispatch(setAlert({ type: alertConfig.ERROR_TYPE, message }));
+          dispatch(setAlert({ type: ERROR_TYPE, message }));
         }
       } finally {
         setLoading(false);

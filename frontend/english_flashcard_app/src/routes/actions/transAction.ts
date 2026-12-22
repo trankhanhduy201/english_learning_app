@@ -6,7 +6,8 @@ import type {
   Translation,
   UpdateTranslationRequest,
 } from "../../types";
-import { requireRouteId, type ActionResult } from "../../types/routes";
+import { requireRouteId } from "../../utils/routes";
+import type { ActionResult } from "../../types/routes";
 
 export const editTrans = async ({
   request,

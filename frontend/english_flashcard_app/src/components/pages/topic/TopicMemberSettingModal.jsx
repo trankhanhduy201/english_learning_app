@@ -4,7 +4,7 @@ import { debounce } from "lodash";
 import { useFetcher } from "react-router-dom";
 import RadioButtons from "../../RadioButtons";
 import FieldErrors from "../../FieldErrors";
-import { TOPIC_MEMBER_STATUSES } from "../../../configs/appConfig";
+import { TOPIC_MEMBER_STATUSES } from "../../../constants";
 import UserAvatar, { getUserDisplayName } from "../../UserAvatar";
 import { memberToUserData } from "../../../utils/topicMember";
 

@@ -31,7 +31,7 @@ import {
   isVocabDeleteParams,
   parseImportVocabulariesRequest,
   requireRouteId,
-} from "../../types/routes";
+} from "../../utils/routes";
 import { isErrorResult } from "../../utils/commons";
 
 type ValidatedVocabularyPayload =

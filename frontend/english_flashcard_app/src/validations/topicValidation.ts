@@ -1,8 +1,7 @@
 import * as yup from "yup";
 import type { LanguageCode } from "../types";
 import type { TopicStatus } from "../types/topics";
-import { LANGUAGES } from "../configs/langConfig";
-import { TOPIC_STATUS } from "../configs/appConfig";
+import { TOPIC_STATUS, LANGUAGES } from "../constants";
 import type { TopicFormFields } from "../types/routes";
 import {
   isImageFile,

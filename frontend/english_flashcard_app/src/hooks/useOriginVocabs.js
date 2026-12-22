@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { EMPTY_VOCAB } from "../components/Flashcard";
 import { setAlert } from "../stores/slices/alertSlice";
-import * as alertConfig from "../configs/alertConfig";
+import { ERROR_TYPE } from "../constants/alerts";
 import _ from "lodash";
 
 const getOriginDatas = (vocabs) => {
@@ -73,7 +73,7 @@ const useOriginVocabs = ({ vocabsPromise }) => {
       } catch (error) {
         dispatch(
           setAlert({
-            type: alertConfig.ERROR_TYPE,
+            type: ERROR_TYPE,
             message: "Can not get vocabularies",
           }),
         );

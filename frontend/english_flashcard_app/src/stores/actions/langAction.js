@@ -1,4 +1,4 @@
-import { LANG_KEY } from "../../configs/langConfig";
+import { LANG_KEY } from "../../constants/languages";
 import { createStorage } from "../../storages";
 import { setLang } from "../slices/langSlice";
 

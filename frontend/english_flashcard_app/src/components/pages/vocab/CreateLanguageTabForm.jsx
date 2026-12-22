@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from "react";
 import { useFetcher, useParams } from "react-router-dom";
-import * as transType from "../../../enums/transType";
-import { LANGUAGES } from "../../../configs/langConfig";
+import * as transType from "../../../constants";
+import { LANGUAGES } from "../../../constants";
 
 const CreateLanguageTabForm = memo(({ onCreated, vocabFormRef }) => {
   const { topicId } = useParams();

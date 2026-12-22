@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import { getAuthManager } from "auth";
-import { TOKEN_VERIFY_INTERVAL } from "../configs/appConfig";
+import { TOKEN_VERIFY_INTERVAL } from "../auth/constants";
 
 const useCheckAuth = ({ 
   pageName = null, 

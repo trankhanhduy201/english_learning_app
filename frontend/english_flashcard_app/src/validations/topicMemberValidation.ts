@@ -1,6 +1,6 @@
 import * as yup from "yup";
 import type { TopicMemberStatus, UpdateTopicMemberRequest } from "../types";
-import { TOPIC_MEMBER_STATUSES } from "../configs/appConfig";
+import { TOPIC_MEMBER_STATUSES } from "../constants";
 import { parseJson } from "../utils/commons";
 import {
   validateWithSchema,

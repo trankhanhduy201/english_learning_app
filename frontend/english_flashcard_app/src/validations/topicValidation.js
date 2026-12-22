@@ -1,7 +1,7 @@
 import * as yup from "yup";
 import { isImageFile, validateWithSchema } from "./base";
-import { LANGUAGES } from "../configs/langConfig";
-import { TOPIC_STATUS } from "../configs/appConfig";
+import { LANGUAGES } from "../constants/languages";
+import { TOPIC_STATUS } from "../constants/app";
 
 const MAX_TOPIC_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
 

@@ -8,8 +8,8 @@ import React, {
 } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { getRandomIntWithExceptions } from "../utils/commons";
-import * as transType from "../enums/transType";
-import { LANGUAGES } from "../configs/langConfig";
+import * as transType from "../constants";
+import { LANGUAGES } from "../constants";
 import useAudio from "../hooks/useAudio";
 import { Link, useParams } from "react-router-dom";
 

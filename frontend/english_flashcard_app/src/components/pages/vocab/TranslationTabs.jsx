@@ -17,7 +17,7 @@ import {
 } from "@dnd-kit/sortable";
 import { SortableTr } from "../../../components/SortableTr";
 import * as utils from "../../../utils/commons";
-import * as transType from "../../../enums/transType";
+import * as transType from "../../../constants";
 import CreateLanguageTabForm from "./CreateLanguageTabForm";
 
 const EVENT_KEY_NEW_TAB = "new";

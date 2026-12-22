@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from "react";
 import { Dropdown } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
-import { WS_STATUS } from "../configs/notificationSocketConfig";
+import { WS_STATUS } from "../constants";
 import { markNotificationAsRead } from "../stores/actions/notificationAction";
 
 const NotificationBell = memo(() => {

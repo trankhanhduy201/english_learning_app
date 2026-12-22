@@ -1,5 +1,5 @@
 import { createAction, createSlice } from "@reduxjs/toolkit";
-import { WS_STATUS } from "../../configs/notificationSocketConfig";
+import { WS_STATUS } from "../../constants/notificationSocket";
 import {
   fetchNotifications,
   markNotificationAsRead,

@@ -1,7 +1,7 @@
 import * as yup from "yup";
 import { validateWithSchema } from "./base";
-import { LANGUAGES } from "../configs/langConfig";
-import { getDatas as getTransType } from "../enums/transType";
+import { LANGUAGES } from "../constants/languages";
+import { getDatas as getTransType } from "../constants/translationTypes";
 
 const LANGUAGE_KEYS = Object.values(LANGUAGES).map((item) => item.key);
 const TRANS_TYPES = getTransType().map((item) => item.key);

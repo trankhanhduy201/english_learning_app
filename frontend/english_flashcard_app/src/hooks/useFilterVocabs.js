@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { DEFAULT_LANG } from "../configs/langConfig";
+import { DEFAULT_LANG } from "../constants/languages";
 
 const useFilterVocabs = ({ getOriginVocabs }) => {
   const [isReverse, setIsReverse] = useState(false);

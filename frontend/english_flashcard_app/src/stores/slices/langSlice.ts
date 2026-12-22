@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { LanguageCode, LangState } from "../../types";
-import { DEFAULT_LANG, LANG_KEY } from "../../configs/langConfig";
+import { DEFAULT_LANG, LANG_KEY } from "../../constants/languages";
 import { createStorage } from "../../storages";
 
 const languageStorage = createStorage("local");

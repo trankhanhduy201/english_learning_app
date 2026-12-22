@@ -1,7 +1,7 @@
 import * as yup from "yup";
 import type { LanguageCode, TranslationType, UpdateTranslationRequest } from "../types";
-import { LANGUAGES } from "../configs/langConfig";
-import { getDatas as getTransType } from "../enums/transType";
+import { LANGUAGES } from "../constants";
+import { getDatas as getTransType } from "../constants/translationTypes";
 import {
   validateWithSchema,
   withValidatedType,
