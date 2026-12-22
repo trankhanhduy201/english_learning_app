@@ -126,7 +126,7 @@ export const updateTopicThunk = createThunkWithCallback<
 
 export const deleteTopicThunk = createThunkWithCallback<
   TopicIdThunkArgs,
-  { id: number }
+  Pick<Topic, "id">
 >(
   "topic/delete",
   async ({ topicId }, { dispatch, rejectWithValue }) => {

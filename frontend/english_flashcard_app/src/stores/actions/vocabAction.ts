@@ -137,7 +137,7 @@ export const updateVocabThunk = createThunkWithCallback<
 
 export const deleteVocabThunk = createThunkWithCallback<
   DeleteVocabThunkArgs,
-  { id: number }
+  Pick<Vocabulary, "id">
 >(
   "vocab/delete",
   async ({ topicId, vocabId, params }, { dispatch, rejectWithValue }) => {
