@@ -2,11 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import _ from "lodash";
 import { EMPTY_VOCAB } from "../components/Flashcard";
-import { ERROR_TYPE } from "../constants/alerts";
+import { ERROR_TYPE } from "../constants";
 import { setAlert } from "../stores/slices/alertSlice";
 import type { AppDispatch } from "../stores/store";
-import type { LanguageCode } from "../types/common";
-import type { Vocabulary } from "../types/vocabularies";
+import type { LanguageCode, Vocabulary } from "../types";
 
 export interface OriginVocab {
   idx: number | string;

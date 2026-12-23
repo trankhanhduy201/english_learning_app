@@ -9,8 +9,7 @@ import {
   updateTopicMembersThunk,
   updateTopicThunk,
 } from "../../stores/actions/topicAction";
-import { blobToBase64 } from "../../utils/images";
-import { requireRouteId } from "../../utils/routes";
+import { blobToBase64, isErrorResult, requireRouteId } from "../../utils";
 import { validateTopicDetail } from "../../validations/topicValidation";
 import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
 import type {
@@ -21,11 +20,11 @@ import type {
   Topic,
   TopicInteractionResult,
   TopicMember,
+  UpdatedTopicMember,
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
 } from "../../types";
-import type { ActionResult } from "../../types/routes";
-import { isErrorResult } from "../../utils/commons";
+import type { ActionResult } from "../../types";
 
 const getMemberUpdateErrorData = (
   rawErrors: unknown,
@@ -52,7 +51,7 @@ const getMemberUpdateErrorData = (
 const updateTopicMembers = async (
   topicId: number,
   data: UpdateTopicMemberRequest[],
-): Promise<TopicMember[] | ErrorResult<ErrorData>> => {
+): Promise<UpdatedTopicMember[] | ErrorResult<ErrorData>> => {
   try {
     return await store
       .dispatch(updateTopicMembersThunk({ topicId, data }))
@@ -216,7 +215,7 @@ export const deleteTopics = async (): Promise<ActionResult<SuccessResult>> => {
 
 export const updateMembers = async (
   { request, params }: ActionFunctionArgs,
-): Promise<ActionResult<TopicMember[]>> => {
+): Promise<ActionResult<UpdatedTopicMember[]>> => {
   const topicId = requireRouteId(params.topicId, "Topic ID");
   const formData = await request.formData();
   const rawData = Object.fromEntries(formData);

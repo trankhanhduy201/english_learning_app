@@ -1,8 +1,6 @@
 import * as yup from "yup";
-import type { LanguageCode } from "../types";
-import type { TopicStatus } from "../types/topics";
+import type { LanguageCode, TopicFormFields, TopicStatus } from "../types";
 import { TOPIC_STATUS, LANGUAGES } from "../constants";
-import type { TopicFormFields } from "../types/routes";
 import {
   isImageFile,
   validateWithSchema,

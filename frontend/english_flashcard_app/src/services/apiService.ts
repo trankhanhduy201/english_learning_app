@@ -1,4 +1,4 @@
-import * as apiConfig from "../configs/apiConfig";
+import * as apiConfig from "../configs";
 import { getAuthManager } from "auth";
 import type { ApiCallOptions, ApiResp, QueryParams } from "../types";
 

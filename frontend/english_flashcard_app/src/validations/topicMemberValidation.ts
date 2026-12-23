@@ -1,13 +1,16 @@
 import * as yup from "yup";
-import type { TopicMemberStatus, UpdateTopicMemberRequest } from "../types";
+import type {
+  TopicMemberFormFields,
+  TopicMemberStatus,
+  UpdateTopicMemberRequest,
+} from "../types";
 import { TOPIC_MEMBER_STATUSES } from "../constants";
-import { parseJson } from "../utils/commons";
+import { parseJson } from "../utils";
 import {
   validateWithSchema,
   withValidatedType,
   type ValidationResult,
 } from "./base";
-import type { TopicMemberFormFields } from "../types/routes";
 
 const MEMBER_STATUS_KEYS = Object.values(
   TOPIC_MEMBER_STATUSES as Record<string, { key: TopicMemberStatus }>,

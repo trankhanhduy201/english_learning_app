@@ -1,5 +1,5 @@
 import type { ImageInfo } from "../types";
-import { API_BASE_URL } from "../configs/apiConfig";
+import { API_BASE_URL } from "../configs";
 
 export const DEFAULT_TOPIC_IMAGE_SRC = "/default_image.jpeg";
 

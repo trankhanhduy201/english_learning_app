@@ -3,7 +3,7 @@ import {
   WS_STATUS,
   WS_WORKER_COMMAND,
   WS_WORKER_EVENT,
-} from "../constants/notificationSocket";
+} from "../constants";
 
 interface WorkerCommandMessage {
   type: string;

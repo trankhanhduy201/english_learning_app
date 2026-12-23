@@ -1,5 +1,12 @@
 import type { ErrorData, ErrorResult } from "../types";
 
+export const isRecord = (
+  value: unknown,
+): value is Record<string, unknown> =>
+  typeof value === "object"
+  && value !== null
+  && !Array.isArray(value);
+
 export const isErrorResult = (
   value: unknown,
 ): value is ErrorResult<ErrorData> =>
@@ -13,6 +20,23 @@ export const isErrorResult = (
     || Array.isArray(value.errors)
     || (typeof value.errors === "object" && value.errors !== null)
   );
+
+export const getErrorFields = (
+  value: unknown,
+): Record<string, unknown> | undefined => {
+  if (!isErrorResult(value)) return undefined;
+  const { errors } = value;
+  return isRecord(errors) ? errors : undefined;
+};
+
+export const getErrorMessages = (value: unknown): string[] => {
+  const values = Array.isArray(value) ? value : [value];
+  return values.flatMap((item) =>
+    typeof item === "string" || typeof item === "number"
+      ? [String(item)]
+      : [],
+  );
+};
 
 export const getRandomInt = (min: number, max: number): number => {
   min = Math.ceil(min);

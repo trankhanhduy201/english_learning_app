@@ -17,7 +17,7 @@ import type {
   LoginThunkArgs,
   LogoutThunkArgs,
   RegisterThunkArgs,
-} from "../../types/redux/thunks";
+} from "../../types";
 
 export const loginThunk = createThunkWithCallback<
   LoginThunkArgs,

@@ -2,8 +2,8 @@ import { redirect } from "react-router-dom";
 import type { ActionFunctionArgs } from "react-router-dom";
 import { loginThunk, logoutThunk } from "../../stores/actions/authAction";
 import store from "../../stores/store";
-import type { ActionResult } from "../../types/routes";
-import { isErrorResult } from "../../utils/commons";
+import type { ActionResult } from "../../types";
+import { isErrorResult } from "../../utils";
 import { validateLogin } from "../../validations/loginValidation";
 
 export const login = async (

@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import type { ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
-import * as alertConfig from "../../constants/alerts";
+import { ERROR_TYPE, SUCCESS_TYPE } from "../../constants";
 import { setAlert } from "../slices/alertSlice";
 import type { ApiErrors, ErrorResult } from "../../types";
 
@@ -17,7 +17,7 @@ export const dispatchSuccessAlert = (
 ): void => {
   dispatch?.(
     setAlert({
-      type: alertConfig.SUCCESS_TYPE,
+      type: SUCCESS_TYPE,
       message,
     }),
   );
@@ -31,7 +31,7 @@ export const rejectWithErrorValue = <TReject extends ErrorResult<ApiErrors>>(
 ): never => {
   dispatch?.(
     setAlert({
-      type: alertConfig.ERROR_TYPE,
+      type: ERROR_TYPE,
       message: message || "There was something wrong",
     }),
   );

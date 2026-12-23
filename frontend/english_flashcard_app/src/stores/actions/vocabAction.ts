@@ -17,7 +17,7 @@ import type {
   UpdateVocabThunkArgs,
   DeleteVocabThunkArgs,
   DeleteAllVocabThunkArgs,
-} from "../../types/redux/thunks";
+} from "../../types";
 
 export const importVocabThunk = createThunkWithCallback<
   ImportVocabThunkArgs,

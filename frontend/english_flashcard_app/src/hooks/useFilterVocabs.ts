@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import { DEFAULT_LANG } from "../constants/languages";
-import type { LanguageCode } from "../types/common";
+import { DEFAULT_LANG } from "../constants";
+import type { LanguageCode } from "../types";
 import type { OriginVocab } from "./useOriginVocabs";
 
 interface UseFilterVocabsArgs {

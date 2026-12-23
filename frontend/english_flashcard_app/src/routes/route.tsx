@@ -202,5 +202,9 @@ export const createAppRouter = () => {
     },
   ];
 
-  return createBrowserRouter(routes);
+  return createBrowserRouter(routes, {
+    future: {
+      v7_skipActionErrorRevalidation: true,
+    },
+  });
 };

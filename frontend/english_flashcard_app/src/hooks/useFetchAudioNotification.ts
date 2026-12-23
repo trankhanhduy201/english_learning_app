@@ -1,12 +1,22 @@
 import { useCallback, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { SUCCESS_TYPE } from "../constants/alerts";
-import { GENERATING_VOCAB_AUDIO_NOTIFY } from "../constants/notificationTypes";
+import {
+  notificationTypes,
+  SUCCESS_TYPE,
+} from "../constants";
 import { setAlert } from "../stores/slices/alertSlice";
 import {
   markLastSocketMessageAsReceived,
 } from "../stores/slices/notificationSlice";
 import type { AppDispatch, RootState } from "../stores/store";
+
+const isAudioData = (value: unknown): value is Record<string, string> =>
+  typeof value === "object"
+  && value !== null
+  && !Array.isArray(value)
+  && Object.values(value).every(
+    (audio) => typeof audio === "string",
+  );
 
 const useFetchAudioNotification = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -17,11 +27,12 @@ const useFetchAudioNotification = () => {
   const shouldReceiveMessage = useCallback(
     () =>
       lastSocketMessage?.status === "pending"
-      && lastSocketMessage?.type === GENERATING_VOCAB_AUDIO_NOTIFY,
+      && lastSocketMessage?.type
+        === notificationTypes.GENERATING_VOCAB_AUDIO_NOTIFY,
     [lastSocketMessage],
   );
 
-  const audioDatas = useMemo<Record<string, unknown> | null>(() => {
+  const audioDatas = useMemo<Record<string, string> | null>(() => {
     if (!shouldReceiveMessage()) return null;
 
     try {
@@ -30,9 +41,7 @@ const useFetchAudioNotification = () => {
 
       const parsedData =
         typeof rawData === "string" ? JSON.parse(rawData) : rawData;
-      return typeof parsedData === "object" && parsedData !== null
-        ? parsedData as Record<string, unknown>
-        : null;
+      return isAudioData(parsedData) ? parsedData : null;
     } catch (error) {
       console.error("Error parsing audio notification payload:", error);
       return null;

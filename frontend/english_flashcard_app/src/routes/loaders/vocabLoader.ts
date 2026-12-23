@@ -2,7 +2,7 @@ import store from "../../stores/store";
 import type { LoaderFunctionArgs } from "react-router-dom";
 import { getVocabThunk, getVocabsThunk } from "../../stores/actions/vocabAction";
 import type { GetVocabsRequest, PaginationResult, Vocabulary } from "../../types";
-import { getRouteId, requireRouteId } from "../../utils/routes";
+import { getRouteId, requireRouteId } from "../../utils";
 
 export const getVocabFilters = (
   { request }: Pick<LoaderFunctionArgs, "request">

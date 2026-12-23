@@ -1,5 +1,5 @@
 import * as authApi from "../services/authApi";
-import * as jwtUtils from "../utils/jwt";
+import * as jwtUtils from "../utils";
 import type { ITokenStorage } from "./TokenStorage";
 import type { ApiResp, RefreshToken, VerifyToken, Token, TokenKey } from "../types";
 import type { User } from "../types";

@@ -1,14 +1,13 @@
 import store from "../../stores/store";
 import type { ActionFunctionArgs } from "react-router-dom";
 import { updateProfileThunk } from "../../stores/actions/userAction";
-import { blobToBase64 } from "../../utils/images";
+import { blobToBase64, isErrorResult } from "../../utils";
 import { validateUpdateProfile } from "../../validations/profileValidation";
 import type {
   UpdateProfileRequest,
   UserProfile,
 } from "../../types";
-import type { ActionResult } from "../../types/routes";
-import { isErrorResult } from "../../utils/commons";
+import type { ActionResult } from "../../types";
 
 export const updateProfile = async (
   { request }: ActionFunctionArgs,

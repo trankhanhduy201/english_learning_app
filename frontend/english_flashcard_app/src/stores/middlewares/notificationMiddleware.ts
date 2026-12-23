@@ -5,14 +5,14 @@ import type {
   UnknownAction,
 } from "@reduxjs/toolkit";
 import throttle from "lodash/throttle";
-import { WS_BASE_URL } from "../../configs/apiConfig";
+import { WS_BASE_URL } from "../../configs";
 import {
   WS_CONNECT_THROTTLE_INTERVAL_MS,
   WS_ERROR,
   WS_STATUS,
   WS_WORKER_COMMAND,
   WS_WORKER_EVENT,
-} from "../../constants/notificationSocket";
+} from "../../constants";
 import { issueWebSocketTicket } from "../../services/wsTicketApi";
 import { fetchNotifications } from "../actions/notificationAction";
 import {
@@ -21,7 +21,7 @@ import {
   disconnectNotificationSocket,
   setWebSocketStatus,
 } from "../slices/notificationSlice";
-import type { StoreState } from "../../types/redux/slices";
+import type { StoreState } from "../../types";
 
 type NotificationStore = MiddlewareAPI<
   ThunkDispatch<StoreState, unknown, UnknownAction>,

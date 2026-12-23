@@ -25,14 +25,13 @@ import type {
   ActionResult,
   VocabDeleteParams,
   VocabularyDetailFormFields,
-} from "../../types/routes";
+} from "../../types";
 import {
   formDataToStringRecord,
   isVocabDeleteParams,
   parseImportVocabulariesRequest,
   requireRouteId,
-} from "../../utils/routes";
-import { isErrorResult } from "../../utils/commons";
+} from "../../utils";
 
 type ValidatedVocabularyPayload =
   VocabularyDetailFormFields

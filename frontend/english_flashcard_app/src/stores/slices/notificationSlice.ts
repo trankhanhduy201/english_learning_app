@@ -1,12 +1,15 @@
 import { createAction, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { WS_STATUS } from "../../constants/notificationSocket";
-import type { NotificationState, NotificationSocketMessage } from "../../types/redux/slices";
-import type { Notification } from "../../types";
+import { WS_STATUS } from "../../constants";
+import type {
+  Notification,
+  NotificationSocketMessage,
+  NotificationState,
+} from "../../types";
 import {
   fetchNotifications,
   markNotificationAsRead,
 } from "../actions/notificationAction";
-import { generateUniqueId } from "../../utils/commons";
+import { generateUniqueId } from "../../utils";
 
 const syncUnreadCount = (state: NotificationState): void => {
   state.unreadCount = state.items.filter((item) => !item.is_read).length;

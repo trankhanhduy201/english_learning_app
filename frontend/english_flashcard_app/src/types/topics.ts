@@ -60,3 +60,5 @@ export type UpdateTopicMemberRequest =
   Pick<TopicMember, "id" | "status">
   & Partial<Pick<TopicMember, "member">>
   & { is_remove?: boolean };
+
+export type UpdatedTopicMember = TopicMember & { is_remove?: boolean };

@@ -1,6 +1,9 @@
-import type { LanguageCode } from "../types/common";
-import type { ImportType, ImportVocabulariesRequest } from "../types/vocabularies";
-import type { VocabDeleteParams } from "../types/routes";
+import type {
+  ImportType,
+  ImportVocabulariesRequest,
+  LanguageCode,
+  VocabDeleteParams,
+} from "../types";
 
 export const formDataToStringRecord = (
   formData: FormData,

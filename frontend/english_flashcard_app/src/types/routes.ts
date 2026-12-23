@@ -5,6 +5,7 @@ import type { UpdateTranslationRequest } from "./translations";
 import type { UpdateTopicMemberRequest } from "./topics";
 
 export type ActionResult<T = void> = T | ErrorResult<ErrorData> | Response;
+export type RouteData<T> = Exclude<Awaited<T>, Response>;
 
 export type TopicFormFields = Omit<CreateTopicRequest, "upload_image"> & {
   image_remove?: boolean;

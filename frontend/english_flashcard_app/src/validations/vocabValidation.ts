@@ -1,7 +1,7 @@
 import * as yup from "yup";
 import type { LanguageCode, TranslationType, UpdateTranslationRequest } from "../types";
 import { LANGUAGES } from "../constants";
-import { getDatas as getTransType } from "../constants/translationTypes";
+import { translationTypes } from "../constants";
 import {
   validateWithSchema,
   withValidatedType,
@@ -19,7 +19,7 @@ export interface VocabularyDetailFormFields {
 const LANGUAGE_KEYS = Object.values(
   LANGUAGES as Record<string, { key: LanguageCode }>,
 ).map((item) => item.key);
-const TRANS_TYPES = getTransType().map((item) => item.key);
+const TRANS_TYPES = translationTypes.getDatas().map((item) => item.key);
 
 const translationItemSchema = yup.object({
   language: yup

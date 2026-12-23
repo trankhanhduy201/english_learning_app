@@ -2,9 +2,9 @@ import store from "../../stores/store";
 import type { ActionFunctionArgs } from "react-router-dom";
 import { registerThunk } from "../../stores/actions/authAction";
 import type { RegisteredUser } from "../../types";
-import type { ActionResult } from "../../types/routes";
+import type { ActionResult } from "../../types";
 import { validateRegister } from "../../validations/registerValidation";
-import { isErrorResult } from "../../utils/commons";
+import { isErrorResult } from "../../utils";
 
 export const register = async (
   { request }: ActionFunctionArgs,

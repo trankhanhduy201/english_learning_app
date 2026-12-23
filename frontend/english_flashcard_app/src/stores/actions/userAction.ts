@@ -9,7 +9,7 @@ import { getAuthManager } from "auth";
 import type {
   UserProfile,
 } from "../../types";
-import type { UpdateProfileThunkArgs } from "../../types/redux/thunks";
+import type { UpdateProfileThunkArgs } from "../../types";
 
 export const getProfileThunk = createThunkWithCallback<
   void,

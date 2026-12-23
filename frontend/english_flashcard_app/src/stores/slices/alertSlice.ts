@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { AlertItem, AlertState } from "../../types/redux/slices";
-import * as utils from "../../utils/commons";
+import type { AlertItem, AlertState } from "../../types";
+import { getNextMaxId } from "../../utils";
 
 const initialState: AlertState = [];
 
@@ -11,7 +11,7 @@ const alertSlice = createSlice({
     setAlert: (state, action: PayloadAction<Omit<AlertItem, "idx">>) => {
       state.push({
         ...action.payload,
-        idx: utils.getNextMaxId(state, "idx"),
+        idx: getNextMaxId(state, "idx"),
       });
     },
     clearAlert: (state, action: PayloadAction<number>) =>

@@ -4,8 +4,7 @@ import { debounce } from "lodash";
 import { getVocabsThunk } from "../stores/actions/vocabAction";
 import { setVocabFilters, setVocabItems } from "../stores/slices/topicSlice";
 import type { AppDispatch, RootState } from "../stores/store";
-import type { Vocabulary } from "../types/vocabularies";
-import type { TopicVocabFilter } from "../types/redux/slices";
+import type { TopicVocabFilter, Vocabulary } from "../types";
 
 interface UseVocabSearchArgs {
   topicId: string | undefined;
