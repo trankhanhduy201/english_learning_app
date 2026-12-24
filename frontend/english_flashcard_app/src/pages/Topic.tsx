@@ -15,10 +15,12 @@ import { clearTopicDetail } from "../stores/slices/topicSlice";
 import JoinButton from "../components/pages/topic/JoinButton";
 import type { RootState } from "../stores/store";
 import type { getTopic } from "../routes/loaders/topicLoader";
-import type { RouteData, Topic as TopicData } from "../types";
+import type { RouteData, Topic } from "../types";
 
 const TopicHeader = memo(() => {
-  const topic = useSelector((state: RootState) => state.topicDetail?.topic ?? null);
+  const topic: Topic | null = useSelector(
+    (state: RootState) => state.topicDetail?.topic ?? null
+  );
 
   return (
     <>
@@ -26,8 +28,8 @@ const TopicHeader = memo(() => {
         <h2>Topic info</h2>
         {topic?.current_member && 
           <JoinButton
-            topicId={topic.id}
-            topicMember={topic.current_member}
+            topicId={topic?.id}
+            topicMember={topic?.current_member}
           />
         }
       </div>
@@ -38,10 +40,13 @@ const TopicHeader = memo(() => {
 
 const Topic = memo(() => {
   const { topicId } = useParams();
-  const isNew = (): boolean =>
-    topicId === undefined || topicId === "new" || Number.isNaN(Number(topicId));
   const loaderData = useLoaderData<RouteData<ReturnType<typeof getTopic>>>();
   const dispatch = useDispatch();
+
+  const isNew = (): boolean =>
+    topicId === undefined || 
+    topicId === "new" || 
+    Number.isNaN(Number(topicId));
 
   // Clear topic state when unmounting
   useEffect(() => {
@@ -49,8 +54,8 @@ const Topic = memo(() => {
     return () => dispatch(clearTopicDetail());
   }, [dispatch, topicId]);
 
-  const redirectToTopics = (topic: TopicData) => {
-    return !(topic && !topic?.current_member?.is_blocking);
+  const redirectToTopics = (topic: Topic) => {
+    return !(topic && !topic.current_member.is_blocking);
   }
 
   return (
@@ -69,7 +74,7 @@ const Topic = memo(() => {
                   }
                 >
                   <Await resolve={loaderData.topicData}>
-                    {(topic) => (
+                    {(topic: Topic) => (
                       <>
                         {!redirectToTopics(topic) ? (
                           <>
@@ -96,10 +101,12 @@ const Topic = memo(() => {
           <div className="col-lg-12 text-start">
             <h2>Vocabularies</h2>
             <hr />
-            <ErrorBoundary
-              fallback={<p className="alert alert-danger">Can not get data</p>}
-            >
-              <Suspense fallback={<p className="text-center">Loading...</p>}>
+            <ErrorBoundary fallback={
+              <p className="alert alert-danger">Can not get data</p>
+            }>
+              <Suspense fallback={
+                <p className="text-center">Loading...</p>
+              }>
                 <ListVocab />
               </Suspense>
             </ErrorBoundary>

@@ -1,5 +1,8 @@
 import type { ErrorData, ErrorResult } from "../types";
 
+export const normalizeStringValue = (value: unknown): string =>
+  (value ?? "").toString().trim();
+
 export const isRecord = (
   value: unknown,
 ): value is Record<string, unknown> =>

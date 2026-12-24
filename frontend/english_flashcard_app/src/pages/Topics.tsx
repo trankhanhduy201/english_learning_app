@@ -1,22 +1,27 @@
 import { memo, Suspense, useCallback, useEffect } from "react";
-import ListTopic from "../components/pages/topics/ListTopic";
 import {
   useLoaderData,
+  useSearchParams,
+  useNavigate,
   Await,
   Outlet,
   useFetcher,
   Navigate
 } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
+
 import LoadingOverlay from "../components/LoadingOverlay";
 import Pagination from "../components/Pagination";
-import { useSearchParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import ListTopic from "../components/pages/topics/ListTopic";
 import TopicFormSearch from "../components/pages/topics/FormSearch";
 import TopicHeader from "../components/pages/topics/Header";
 import type { editTopic } from "../routes/actions/topicAction";
 import type { getTopics } from "../routes/loaders/topicLoader";
-import type { RouteData } from "../types";
+import type { 
+  RouteData,
+  PaginationResult,
+  Topic
+} from "../types";
 import { isErrorResult } from "../utils";
 
 const Topics = memo(() => {
@@ -72,16 +77,16 @@ const Topics = memo(() => {
       <ErrorBoundary fallback={<Navigate to="/dashboard" />}>
         <Suspense fallback={<LoadingOverlay />}>
           <Await resolve={topicDatas}>
-            {({ topics, paginations }) => 
+            {({ items, pagination } : PaginationResult<Topic>) => 
               <>
                 <ListTopic 
-                  topics={topics} 
+                  topics={items} 
                   removeTopic={removeTopic} 
                 />
-                {topics.length > 0 && paginations && (
+                {items.length > 0 && pagination && (
                   <Pagination 
-                    current_page={paginations.current_page}
-                    total_pages={paginations.total_pages}
+                    current_page={pagination.current_page}
+                    total_pages={pagination.total_pages}
                     onPageChange={(page) => navigate(getPageLink(page))}
                   />
                 )}

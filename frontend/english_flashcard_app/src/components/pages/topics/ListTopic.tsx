@@ -7,7 +7,7 @@ import { memberToUserData } from "../../../utils";
 import TopicStatTag from "../../TopicStatTag";
 import StatusBadge from "../../StatusBadge";
 import JoinButton from "../topic/JoinButton";
-import type { Topic } from "../../../types";
+import type { Topic, TopicMember } from "../../../types";
 
 interface ListTopicProps {
   topics: Topic[];
@@ -15,19 +15,19 @@ interface ListTopicProps {
 }
 
 const ListTopic = memo(({ topics, removeTopic }: ListTopicProps) => {
-  const [topicList, setTopicList] = useState<Topic[]>(topics ?? []);
+  const [topicList, setTopicList] = useState<Topic[]>(topics);
 
   useEffect(() => {
-    setTopicList(topics ?? []);
+    setTopicList(topics);
   }, [topics]);
 
   const updateTopicMember = useCallback((
     topicId: number,
     newTopicMember: Partial<Topic["current_member"]>,
   ) => {
-    setTopicList((currentTopics) => currentTopics.map((topic) =>
-      topic.id === topicId
-        ? {
+    setTopicList(
+      (currentTopics: Topic[]) => currentTopics.map((topic) =>
+        topic.id === topicId ? {
             ...topic,
             current_member: {
               ...topic.current_member,
@@ -35,20 +35,24 @@ const ListTopic = memo(({ topics, removeTopic }: ListTopicProps) => {
             },
           }
         : topic
-    ));
+      )
+    );
   }, []);
 
   const allowLearn = (topic: Topic) =>
-    topic.current_member?.is_owner || topic.current_member?.is_accepted;
+    topic.current_member.is_owner || 
+    topic.current_member.is_accepted;
 
   const allowWatch = (topic: Topic) =>
     topic.status === TOPIC_STATUS.PUBLIC.key &&
-    topic.current_member?.is_blocking === false;
+    topic.current_member.is_blocking === false;
 
   const allowEdit = (topic: Topic) =>
-    topic.current_member?.is_owner || topic.current_member?.is_accepted;
+    topic.current_member.is_owner || 
+    topic.current_member.is_accepted;
 
-  const allowDelete = (topic: Topic) => topic.current_member?.is_owner;
+  const allowDelete = (topic: Topic) => 
+    topic.current_member.is_owner;
 
   const getShortDescription = (description: string | null) => {
     if (!description) {
@@ -61,15 +65,10 @@ const ListTopic = memo(({ topics, removeTopic }: ListTopicProps) => {
   };
 
   const renderedMembers = (topic: Topic) => {
-    const members = Array.isArray(topic?.members) ? topic.members : [];
-    const displayMembers = members.reduce((results, member) => {
-      const isAccepted = member?.member_permissions?.is_accepted ?? false
-      if (isAccepted && results.length < 4) {
-          results.push(member);
-      }
-      return results;
-    }, []);
-    const restCount = Math.max(0, (topic?.member_count ?? 0) - displayMembers.length);
+    const displayMembers = topic.members
+      .filter(member => member.member_permissions.is_accepted)
+      .slice(0, 4);
+    const restCount = Math.max(0, topic.member_count - displayMembers.length);
 
     return (
       <div className="d-flex align-items-center gap-1">
@@ -77,7 +76,7 @@ const ListTopic = memo(({ topics, removeTopic }: ListTopicProps) => {
           {displayMembers.map((member) => {
             const normalizedMember = memberToUserData(member);
             return (
-              <div key={member?.member_id}>
+              <div key={member.member_id}>
                 <UserAvatar
                   user={normalizedMember}
                   size={24}
@@ -98,7 +97,7 @@ const ListTopic = memo(({ topics, removeTopic }: ListTopicProps) => {
 
   return (
     <div className="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4">
-      {topicList.map((topic) => {
+      {topicList.map((topic: Topic) => {
         const hasActions =
           allowLearn(topic) ||
           allowEdit(topic) ||
@@ -110,7 +109,7 @@ const ListTopic = memo(({ topics, removeTopic }: ListTopicProps) => {
             <div className="card h-100 shadow-sm topic-card">
               <Link to={`/topic/${topic.id}`} className="text-decoration-none">
                 <img
-                  src={getTopicImageSrc(topic?.image_info)}
+                  src={getTopicImageSrc(topic.image_info)}
                   alt={topic.name}
                   className="card-img-top"
                   style={{ height: 220, objectFit: "cover" }}

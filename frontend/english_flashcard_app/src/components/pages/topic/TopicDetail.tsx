@@ -11,7 +11,7 @@ import { TOPIC_STATUS } from "../../../constants";
 import TopicMembers from "./TopicMembers";
 import type { RootState } from "../../../stores/store";
 import type { editTopic } from "../../../routes/actions/topicAction";
-import type { RouteData } from "../../../types";
+import type { RouteData, Topic } from "../../../types";
 import { getErrorFields, getErrorMessages } from "../../../utils";
 
 interface TopicDetailProps {
@@ -23,10 +23,11 @@ const TopicDetail = memo(({ isNew = false }: TopicDetailProps) => {
     useFetcher<RouteData<ReturnType<typeof editTopic>>>();
   const delTopicFetcher =
     useFetcher<RouteData<ReturnType<typeof editTopic>>>();
-  const topicErrors = getErrorFields(editTopicFetcher.data);
-  const topic = useSelector(
+  const topic: Topic | null = useSelector(
     (state: RootState) => state.topicDetail?.topic ?? null,
   );
+
+  const topicErrors = getErrorFields(editTopicFetcher.data);
 
   const isSubmitting =
     editTopicFetcher.state === "submitting" ||
@@ -47,7 +48,7 @@ const TopicDetail = memo(({ isNew = false }: TopicDetailProps) => {
                 Image
               </label>
               <UploadImageInput
-                name="image"
+                name="upload_image"
                 imageUrl={topic?.image_info?.url}
                 placeholderUrl={undefined}
                 shape="circle"
@@ -127,7 +128,7 @@ const TopicDetail = memo(({ isNew = false }: TopicDetailProps) => {
                 <RadioButtons
                   name="status"
                   options={Object.values(TOPIC_STATUS)}
-                  selectedOption={topic?.status ?? "private"}
+                  selectedOption={topic?.status ?? TOPIC_STATUS.PRIVATE.key}
                 />
               </div>
               {topicErrors?.status && (

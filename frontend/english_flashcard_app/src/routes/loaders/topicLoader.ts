@@ -15,41 +15,29 @@ import type {
   Vocabulary,
 } from "../../types";
 import { getRouteId } from "../../utils";
+import { LANGUAGES } from "constants";
 
 export const getFilters = (
   { request }: Pick<LoaderFunctionArgs, "request">
 ): GetTopicsRequest => {
   const searchParams = new URL(request.url).searchParams;
-  const learningLanguage = searchParams.get("learning_language");
   return {
     page: searchParams.get("page") ?? "1",
     text_search: searchParams.get("text_search") ?? "",
-    learning_language:
-      learningLanguage === "en" || learningLanguage === "vn" || learningLanguage === "ja"
-        ? learningLanguage
-        : undefined,
+    learning_language: searchParams.get("learning_language") ?? LANGUAGES.EN.key,
     only_my_topic: searchParams.get("only_my_topic") ?? "",
   };
 };
 
 export const getTopics = async (
   { request }: LoaderFunctionArgs
-): Promise<{
-  topicDatas: Promise<{ 
-    topics: Topic[]; 
-    paginations: PaginationResult<Topic>["pagination"] 
-  }>;
-}> => {
+): Promise<{ topicDatas: Promise<PaginationResult<Topic>> }> => {
   try {
     const topicDatas = store
       .dispatch(getTopicsThunk({
         filters: getFilters({ request })
       }))
-      .unwrap()
-      .then((resp) => ({
-        topics: resp.items,
-        paginations: resp.pagination,
-      }));
+      .unwrap();
     return { topicDatas };
   } catch (error: unknown) {
     throw new Response("", { status: 400 });

@@ -1,6 +1,7 @@
-import { API_BASE_URL } from "../configs";
 import type { CSSProperties } from "react";
-import type { User } from "../types";
+import { API_BASE_URL } from "../configs";
+import type { UserAvatar as UserAvatarData } from "../types";
+import { normalizeStringValue } from "../utils";
 
 const AVATAR_COLORS = [
   "#003BFF",
@@ -15,45 +16,41 @@ const AVATAR_COLORS = [
   "#E69A00",
 ];
 
-const normalizeNameValue = (value) =>
-  (value ?? "")
-    .toString()
-    .trim();
-
 export const normalizeUserData = (
-  user: Partial<User> | Record<string, unknown> | null = {},
+  user: UserAvatarData | null,
 ) => {
-  const normalized = user && typeof user === "object" ? user : {};
-  const firstName = normalizeNameValue(normalized.first_name);
-  const lastName = normalizeNameValue(normalized.last_name);
-  const fullName = normalizeNameValue(normalized.full_name) || [firstName, lastName].filter(Boolean).join(" ");
+  const firstName = normalizeStringValue(user?.first_name);
+  const lastName = normalizeStringValue(user?.last_name);
+  const fullName =
+    normalizeStringValue(user?.full_name)
+    || [firstName, lastName].filter(Boolean).join(" ");
 
   return {
-    username: normalizeNameValue(normalized.username),
+    username: normalizeStringValue(user?.username),
     full_name: fullName,
     first_name: firstName,
     last_name: lastName,
-    avatar: normalized.avatar ?? null
+    avatar: user?.avatar ?? null,
   };
 };
 
 export const getUserDisplayName = (
-  user: Partial<User> | Record<string, unknown> | null,
+  user: UserAvatarData | null,
 ) => {
   const normalized = normalizeUserData(user);
   const candidate = normalized.full_name || normalized.username || "User";
-  return normalizeNameValue(candidate);
+  return normalizeStringValue(candidate);
 };
 
 export const getUserAvatarInitial = (
-  user: Partial<User> | Record<string, unknown> | null,
+  user: UserAvatarData | null,
 ) => {
   const fullName = getUserDisplayName(user);
   return (fullName.charAt(0) || "U").toUpperCase();
 };
 
 export const getUserAvatarBackground = (
-  user: Partial<User> | Record<string, unknown> | null,
+  user: UserAvatarData | null,
 ) => {
   const source = getUserDisplayName(user);
   const hash = Array.from(source).reduce((acc, char) => acc + char.charCodeAt(0), 0);
@@ -82,7 +79,7 @@ export const resolveAvatarUrl = (avatarValue: string | null | undefined) => {
 };
 
 export const getUserAvatarImageSrc = (
-  user: Partial<User> | Record<string, unknown> | null,
+  user: UserAvatarData | null,
 ) => {
   const normalized = normalizeUserData(user);
   return resolveAvatarUrl(
@@ -91,7 +88,7 @@ export const getUserAvatarImageSrc = (
 };
 
 interface UserAvatarProps {
-  user: Partial<User> | Record<string, unknown> | null;
+  user: UserAvatarData | null;
   size?: number;
   className?: string;
   style?: CSSProperties;

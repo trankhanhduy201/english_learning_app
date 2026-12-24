@@ -1,29 +1,40 @@
 import { useState } from "react";
 
 interface UseConfirmModalArgs {
-  submitActionCallback?: () => void | Promise<void>;
+  submitActionCallback?: () => Promise<void> | void;
 }
 
-const useConfirmModal = ({
-  submitActionCallback,
-}: UseConfirmModalArgs) => {
+interface UseConfirmModalReturn {
+  isShowModal: boolean;
+  isSubmitting: boolean;
+  showConfirmModal: () => void;
+  hideConfirmModal: () => void;
+  onClickNo: () => void;
+  onClickYes: () => Promise<void>;
+}
+
+const useConfirmModal = (
+  { submitActionCallback }: UseConfirmModalArgs
+): UseConfirmModalReturn => {
   const [isShowModal, setIsShowModal] = useState(false);
-  const [isSubmmiting, setIsSubmmiting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const showConfirmModal = () => setIsShowModal(true);
   const hideConfirmModal = () => setIsShowModal(false);
+
   const onClickYes = async () => {
-    setIsSubmmiting(true);
-    if (submitActionCallback) {
-      await submitActionCallback();
+    try {
+      setIsSubmitting(true);
+      await submitActionCallback?.();
+      hideConfirmModal();
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmmiting(false);
-    hideConfirmModal();
   };
 
   return {
     isShowModal,
-    isSubmmiting,
+    isSubmitting,
     showConfirmModal,
     hideConfirmModal,
     onClickNo: hideConfirmModal,

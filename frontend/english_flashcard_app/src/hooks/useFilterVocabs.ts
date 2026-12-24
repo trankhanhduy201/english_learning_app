@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { DEFAULT_LANG } from "../constants";
+import { DEFAULT_LANG } from "../configs";
 import type { LanguageCode } from "../types";
 import type { OriginVocab } from "./useOriginVocabs";
 

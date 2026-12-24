@@ -1,6 +1,6 @@
 import type { Dispatch, UnknownAction } from "@reduxjs/toolkit";
 import type { LanguageCode } from "../../types";
-import { LANG_KEY } from "../../constants";
+import { LANG_KEY } from "../../configs";
 import { createStorage } from "../../storages";
 import { setLang } from "../slices/langSlice";
 

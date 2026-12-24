@@ -53,7 +53,8 @@ export type CreateTopicRequest =
   & { upload_image?: string | null };
 
 export type UpdateTopicRequest =
-  Partial<Pick<Topic, "name" | "status" | "descriptions">>
+  Pick<Topic, "name" | "learning_language" | "status">
+  & Partial<Pick<Topic, "descriptions">>
   & { upload_image?: string | null };
 
 export type UpdateTopicMemberRequest =

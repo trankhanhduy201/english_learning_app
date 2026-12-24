@@ -28,6 +28,7 @@ import type {
 } from "../../types";
 import {
   formDataToStringRecord,
+  isErrorResult,
   isVocabDeleteParams,
   parseImportVocabulariesRequest,
   requireRouteId,

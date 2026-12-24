@@ -1,6 +1,3 @@
-export const DEFAULT_LANG = "en";
-export const LANG_KEY = "lang";
-
 export const LANGUAGES = {
   EN: {
     key: "en",

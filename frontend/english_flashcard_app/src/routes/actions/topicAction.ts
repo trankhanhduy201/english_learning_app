@@ -19,7 +19,6 @@ import type {
   SuccessResult,
   Topic,
   TopicInteractionResult,
-  TopicMember,
   UpdatedTopicMember,
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
@@ -90,7 +89,7 @@ const updateTopic = async (
 const deleteTopic = async (
   topicId: number,
   redirectTo: string | null = null,
-): Promise<{ id: number } | Response | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<{ id: number }>> => {
   try {
     const result = await store.dispatch(deleteTopicThunk({ topicId })).unwrap();
     return redirectTo ? redirect(`/${redirectTo}`) : result;
@@ -114,24 +113,28 @@ const memberInteractTopic = async (
   }
 };
 
-const getValidatedTopicPayload = async (
-  request: Request,
-): Promise<CreateTopicRequest | ErrorResult<ErrorData>> => {
+const getValidatedTopicPayload = async <T>(
+  request: Request
+): Promise<T | ErrorResult<ErrorData>> => {
   const formData = await request.formData();
   const rawData = Object.fromEntries(formData);
-  const validation = await validateTopicDetail(rawData);
+  console.log(rawData)
+  const { validatedData, errors } = await validateTopicDetail(rawData);
 
-  if (validation.errors) {
-    return { status: "error", errors: validation.errors };
+  if (errors) {
+    return {
+      status: "error", 
+      errors 
+    };
   }
-  if (!validation.validatedData) {
+  if (!validatedData) {
     throw new Error("Topic validation returned no data");
   }
 
   const { 
     image_remove: removeImage, 
     upload_image: uploadImage 
-  } = validation.validatedData;
+  } = validatedData;
 
   let encodedImage: string | null | undefined;
   if (removeImage) {
@@ -146,24 +149,23 @@ const getValidatedTopicPayload = async (
     encodedImage = uploadImage;
   }
 
-  const payload: CreateTopicRequest = {
-    name: validation.validatedData.name,
-    learning_language: validation.validatedData.learning_language,
-    status: validation.validatedData.status,
-    descriptions: validation.validatedData.descriptions,
+  return {
+    name: validatedData.name,
+    learning_language: validatedData.learning_language,
+    status: validatedData.status,
+    descriptions: validatedData.descriptions,
     ...(
       encodedImage !== undefined 
         ? { upload_image: encodedImage } 
         : {}
     ),
-  };
-  return payload;
+  } as T;
 };
 
 export const createTopic = async (
   { request }: ActionFunctionArgs,
 ): Promise<ActionResult> => {
-  const data = await getValidatedTopicPayload(request);
+  const data = await getValidatedTopicPayload<CreateTopicRequest>(request);
   if (isErrorResult(data)) return data;
 
   try {
@@ -198,7 +200,7 @@ export const editTopic = async (
     );
   }
 
-  const updateData = await getValidatedTopicPayload(request);
+  const updateData = await getValidatedTopicPayload<UpdateTopicRequest>(request);
   if (isErrorResult(updateData)) return updateData;
   return updateTopic(topicId, updateData);
 };
