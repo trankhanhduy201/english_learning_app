@@ -2,10 +2,10 @@ import type { UnknownAction } from "@reduxjs/toolkit";
 import type {
   CreateTopicRequest,
   GetTopicsRequest,
-  TopicMember,
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
   TopicMemberPermissions,
+  TopicMemberAction,
 } from "../topics";
 import type {
   CreateVocabularyRequest,
@@ -65,7 +65,7 @@ export type UpdateTopicMembersThunkArgs =
 
 export type TopicInteractionThunkArgs =
   TopicIdThunkArgs
-  & { action: "join" | "leave" };
+  & { action: TopicMemberAction };
 
 export interface TopicInteractionResult {
   id: number;

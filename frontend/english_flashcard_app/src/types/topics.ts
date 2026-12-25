@@ -18,6 +18,7 @@ export interface Topic {
 
 export type TopicStatus = "private" | "public";
 export type TopicMemberStatus = "pending" | "read_only" | "editable" | "block";
+export type TopicMemberAction = "join" | "leave";
 
 export interface TopicMemberPermissions {
   is_owner: boolean;

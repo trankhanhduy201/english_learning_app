@@ -2,6 +2,7 @@ import type { ApiPaginationMeta } from "./api";
 
 export type EmptyObject = Record<string, never>;
 export type EmptyArray = readonly never[];
+export type HttpMethod = "delete" | "post" | "put" | "patch"
 export type QueryParams = Record<string, string | number | boolean | null | undefined>;
 export type LanguageCode = "en" | "vn" | "ja";
 

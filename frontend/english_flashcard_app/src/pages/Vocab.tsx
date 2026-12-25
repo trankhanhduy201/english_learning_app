@@ -87,7 +87,6 @@ const Vocab = memo(() => {
                     <VocabDetail
                       vocabData={vocabData}
                       topicData={topicData}
-                      topicId={topicId}
                       errors={vocabErrors}
                     />
                   )}

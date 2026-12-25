@@ -157,7 +157,7 @@ export const deleteVocabThunk = createThunkWithCallback<
 
 export const deleteAllVocabThunk = createThunkWithCallback<
   DeleteAllVocabThunkArgs,
-  SuccessResult<{ topic_id: number }>
+  SuccessResult
 >(
   "vocabs/delete",
   async ({ topicId }, { dispatch, rejectWithValue }) => {
@@ -170,6 +170,6 @@ export const deleteAllVocabThunk = createThunkWithCallback<
       );
     }
     dispatchSuccessAlert(dispatch, "All vocabs are deleted successfully");
-    return { status: "success", data: { topic_id: topicId } };
+    return { status: "success" };
   },
 );

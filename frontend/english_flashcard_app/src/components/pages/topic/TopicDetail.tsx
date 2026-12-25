@@ -12,6 +12,7 @@ import TopicMembers from "./TopicMembers";
 import type { RootState } from "../../../stores/store";
 import type { editTopic } from "../../../routes/actions/topicAction";
 import type { RouteData, Topic } from "../../../types";
+import type { DeleteConfirmFetcherData } from "../../DeleteConfirmButton";
 import { getErrorFields, getErrorMessages } from "../../../utils";
 
 interface TopicDetailProps {
@@ -21,8 +22,7 @@ interface TopicDetailProps {
 const TopicDetail = memo(({ isNew = false }: TopicDetailProps) => {
   const editTopicFetcher =
     useFetcher<RouteData<ReturnType<typeof editTopic>>>();
-  const delTopicFetcher =
-    useFetcher<RouteData<ReturnType<typeof editTopic>>>();
+  const delTopicFetcher = useFetcher<DeleteConfirmFetcherData>();
   const topic: Topic | null = useSelector(
     (state: RootState) => state.topicDetail?.topic ?? null,
   );

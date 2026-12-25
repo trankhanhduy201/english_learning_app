@@ -16,8 +16,7 @@ import { useSelector } from "react-redux";
 import useVocabSearch from "../../../hooks/useVocabSearch";
 import type { Topic, Vocabulary } from "../../../types";
 import type { ApiPaginationMeta } from "../../../types";
-import type { editVocab } from "../../../routes/actions/vocabAction";
-import type { RouteData } from "../../../types";
+import type { DeleteConfirmFetcherData } from "../../DeleteConfirmButton";
 
 interface TopicData {
   topicId: string;
@@ -55,8 +54,7 @@ const ListVocabDetail = memo(({
   onPageChange,
 }: ListVocabDetailProps) => {
   const { audioRef, onPlayAudio } = useAudio();
-  const delVocabFetcher =
-    useFetcher<RouteData<ReturnType<typeof editVocab>>>();
+  const delVocabFetcher = useFetcher<DeleteConfirmFetcherData>();
 
   return (
     <>

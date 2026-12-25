@@ -42,7 +42,7 @@ const CreateLanguageTabForm = memo(({
   const actionPath = `/topic/${topicId}/vocab/translation_tab/create`;
   const fetcher =
     useFetcher<RouteData<ReturnType<typeof createTranslationTab>>>();
-  const errors = getErrorFields(fetcher.data) ?? {};
+  const errors = getErrorFields(fetcher.data);
   const isSubmitting = fetcher.state === "submitting";
 
   const submitTranslation = () => {
@@ -95,12 +95,12 @@ const CreateLanguageTabForm = memo(({
         </label>
         <input
           type="text"
-          className={`form-control ${errors.translation ? "is-invalid" : ""}`}
+          className={`form-control ${errors?.translation ? "is-invalid" : ""}`}
           id="textInput"
           name="translation_tab[translation]"
           placeholder="Translation..."
         />
-        {errors.translation && (
+        {errors?.translation && (
           <div className="invalid-feedback">
             {getErrorMessages(errors.translation).join(", ")}
           </div>
@@ -113,7 +113,7 @@ const CreateLanguageTabForm = memo(({
               Select Language
             </label>
             <select
-              className={`form-select ${errors.language ? "is-invalid" : ""}`}
+              className={`form-select ${errors?.language ? "is-invalid" : ""}`}
               id="languageSelect"
               name="translation_tab[language]"
             >
@@ -124,7 +124,7 @@ const CreateLanguageTabForm = memo(({
                 </option>
               ))}
             </select>
-            {errors.language && (
+            {errors?.language && (
               <div className="invalid-feedback">
                 {getErrorMessages(errors.language).join(", ")}
               </div>
@@ -136,7 +136,7 @@ const CreateLanguageTabForm = memo(({
             </label>
             <select
               id="type"
-              className={`form-control ${errors.type ? "is-invalid" : ""}`}
+              className={`form-control ${errors?.type ? "is-invalid" : ""}`}
               name="translation_tab[type]"
             >
               <option value="">-- No choice --</option>
@@ -146,7 +146,7 @@ const CreateLanguageTabForm = memo(({
                 </option>
               ))}
             </select>
-            {errors.type && (
+            {errors?.type && (
               <div className="invalid-feedback">
                 {getErrorMessages(errors.type).join(", ")}
               </div>
@@ -159,13 +159,13 @@ const CreateLanguageTabForm = memo(({
           Note
         </label>
         <textarea
-          className={`form-control ${errors.note ? "is-invalid" : ""}`}
+          className={`form-control ${errors?.note ? "is-invalid" : ""}`}
           rows={4}
           placeholder="Examples..."
           id="note"
           name="translation_tab[note]"
         ></textarea>
-        {errors.note && (
+        {errors?.note && (
           <div className="invalid-feedback">
             {getErrorMessages(errors.note).join(", ")}
           </div>

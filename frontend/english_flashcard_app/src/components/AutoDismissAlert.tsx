@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 interface AutoDismissAlertProps {
   idx: number | string;
-  message: React.ReactNode;
+  message: string;
   type?: string;
   duration?: number;
   onClose: (idx: number | string) => void;
@@ -16,12 +16,13 @@ const AutoDismissAlert = ({
   onClose,
 }: AutoDismissAlertProps) => {
   const [isVisible, setIsVisible] = useState(true);
-  const handleCloseAlert = (idx) => {
-    setIsVisible(false);
-    setTimeout(() => {
-      onClose(idx);
-    }, 200);
-  };
+  const handleCloseAlert = 
+    (idx: number | string) => {
+      setIsVisible(false);
+      setTimeout(() => {
+        onClose(idx);
+      }, 200);
+    };
 
   useEffect(() => {
     const timer = setTimeout(() => {

@@ -2,7 +2,7 @@
 import { memo, useCallback, useEffect } from "react";
 import { useFetcher } from "react-router-dom";
 import type { editTopic } from "../../../routes/actions/topicAction";
-import type { RouteData, TopicMemberPermissions } from "../../../types";
+import type { RouteData, TopicMemberAction, TopicMemberPermissions } from "../../../types";
 
 interface JoinButtonProps {
   buttonType?: "" | "sm" | "lg";
@@ -47,7 +47,7 @@ const JoinButton = memo(({
           : 'Join',
       };
 
-  const handleJoin = useCallback((action: "join" | "leave") => {
+  const handleJoin = useCallback((action: TopicMemberAction) => {
     const formData = new FormData();
     formData.append("_not_revalidate", "1");
 

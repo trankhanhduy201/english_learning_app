@@ -4,15 +4,15 @@ import LoadingSpinner from "./LoadingSpinner";
 
 interface ConfirmModalProps {
   isShow: boolean;
-  isSubmmiting: boolean;
-  message: React.ReactNode;
+  isSubmitting: boolean;
+  message: string;
   onClose: () => void;
   onSubmit: () => void | Promise<void>;
 }
 
 const ConfirmModal = ({
   isShow,
-  isSubmmiting,
+  isSubmitting,
   message,
   onClose,
   onSubmit,
@@ -24,10 +24,10 @@ const ConfirmModal = ({
       </Modal.Header>
       <Modal.Body>{message}</Modal.Body>
       <Modal.Footer>
-        <Button variant="primary" onClick={onSubmit} disabled={isSubmmiting}>
-          {isSubmmiting && <LoadingSpinner color={"light"} size={"sm"} />} Yes
+        <Button variant="primary" onClick={onSubmit} disabled={isSubmitting}>
+          {isSubmitting && <LoadingSpinner color={"light"} size={"sm"} />} Yes
         </Button>
-        <Button variant="secondary" onClick={onClose} disabled={isSubmmiting}>
+        <Button variant="secondary" onClick={onClose} disabled={isSubmitting}>
           No
         </Button>
       </Modal.Footer>

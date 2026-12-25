@@ -5,21 +5,19 @@ import useConfirmModal from "../hooks/useConfirmModal";
 import ConfirmModal from "./ConfirmModal";
 import type { FetcherWithComponents } from "react-router-dom";
 import { isErrorResult } from "../utils";
-import type { editTopic } from "../routes/actions/topicAction";
-import type { editVocab } from "../routes/actions/vocabAction";
-import type { deleteTopics } from "../routes/actions/topicAction";
-import type { deleteVocabs } from "../routes/actions/vocabAction";
-import type { RouteData } from "../types";
+import type {
+  ActionResult,
+  HttpMethod,
+  SuccessResult,
+} from "../types";
 
 export type DeleteConfirmFetcherData =
-  | RouteData<ReturnType<typeof editTopic>>
-  | RouteData<ReturnType<typeof editVocab>>
-  | RouteData<ReturnType<typeof deleteTopics>>
-  | RouteData<ReturnType<typeof deleteVocabs>>;
+  | ActionResult<SuccessResult>
+  | { id: number };
 
 interface DeleteConfirmButtonProps {
   action: string;
-  method?: "delete" | "post" | "put" | "patch";
+  method?: HttpMethod;
   formName?: string;
   allowHideBtnText?: boolean;
   revalidate?: boolean;
@@ -153,7 +151,7 @@ const DeleteConfirmButton = memo(
           <ConfirmModal
             message={confirmMessage}
             isShow={confirmDeleteModal.isShowModal}
-            isSubmmiting={confirmDeleteModal.isSubmmiting}
+            isSubmitting={confirmDeleteModal.isSubmitting}
             onClose={confirmDeleteModal.onClickNo}
             onSubmit={confirmDeleteModal.onClickYes}
           />

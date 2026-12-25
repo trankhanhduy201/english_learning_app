@@ -1,7 +1,7 @@
 import { memo } from "react";
 
 interface StatusBadgeProps {
-  text?: React.ReactNode;
+  text?: string;
   tone?: "secondary" | "success" | "danger" | "warning" | "info" | "primary" | "light";
   uppercase?: boolean;
   className?: string;

@@ -1,10 +1,12 @@
 import { memo } from "react";
 
 interface FieldErrorsProps {
-  errors: readonly React.ReactNode[] | React.ReactNode;
+  errors: unknown[] | string
 }
 
-const FieldErrors = memo(({ errors }: FieldErrorsProps) => {
+const FieldErrors = memo((
+  { errors }: FieldErrorsProps
+) => {
   if (!errors) return null;
   const errorItems = Array.isArray(errors) ? errors : [errors];
   if (errorItems.length === 0) return null;

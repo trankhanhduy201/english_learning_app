@@ -46,11 +46,11 @@ const LogoutItem = memo(({
       {confirmLogoutModal.isShowModal && (
         <ConfirmModal
           message={revokeTokens 
-            ? "Are you sure you want to logout all machines? " 
+            ? "Are you sure you want to logout all machines? "
             : "Are you sure you want to logout?"
           }
           isShow={confirmLogoutModal.isShowModal}
-          isSubmmiting={confirmLogoutModal.isSubmmiting}
+          isSubmitting={confirmLogoutModal.isSubmitting}
           onClose={confirmLogoutModal.onClickNo}
           onSubmit={confirmLogoutModal.onClickYes}
         />

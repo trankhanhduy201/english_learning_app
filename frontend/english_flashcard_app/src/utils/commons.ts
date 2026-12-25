@@ -1,3 +1,4 @@
+
 import type { ErrorData, ErrorResult } from "../types";
 
 export const normalizeStringValue = (value: unknown): string =>
@@ -26,14 +27,18 @@ export const isErrorResult = (
 
 export const getErrorFields = (
   value: unknown,
-): Record<string, unknown> | undefined => {
-  if (!isErrorResult(value)) return undefined;
+): Record<string, unknown> | null => {
+  if (!isErrorResult(value)) {
+    return null;
+  }
+
   const { errors } = value;
-  return isRecord(errors) ? errors : undefined;
+  return isRecord(errors) ? errors : null;
 };
 
 export const getErrorMessages = (value: unknown): string[] => {
   const values = Array.isArray(value) ? value : [value];
+
   return values.flatMap((item) =>
     typeof item === "string" || typeof item === "number"
       ? [String(item)]
@@ -41,10 +46,16 @@ export const getErrorMessages = (value: unknown): string[] => {
   );
 };
 
-export const getRandomInt = (min: number, max: number): number => {
+export const getRandomInt = (
+  min: number,
+  max: number,
+): number => {
   min = Math.ceil(min);
   max = Math.floor(max);
-  return Math.floor(Math.random() * (max - min + 1) + min);
+
+  return Math.floor(
+    Math.random() * (max - min + 1) + min
+  );
 };
 
 export const getRandomIntWithExceptions = (
@@ -54,8 +65,8 @@ export const getRandomIntWithExceptions = (
 ): number => {
   min = Math.ceil(min);
   max = Math.floor(max);
-  const possibleNumbers: number[] = [];
 
+  const possibleNumbers: number[] = [];
   for (let value = min; value <= max; value++) {
     if (!exceptions.includes(value)) {
       possibleNumbers.push(value);
@@ -66,7 +77,10 @@ export const getRandomIntWithExceptions = (
     throw new Error("No valid numbers available in the range.");
   }
 
-  const randomIndex = Math.floor(Math.random() * possibleNumbers.length);
+  const randomIndex = Math.floor(
+    Math.random() * possibleNumbers.length,
+  );
+
   return possibleNumbers[randomIndex];
 };
 
@@ -80,7 +94,10 @@ export const getNextMaxId = <
   if (!items || items.length === 0) {
     return 1;
   }
-  return Math.max(...items.map((item) => item[field])) + 1;
+
+  return Math.max(
+    ...items.map((item) => item[field])
+  ) + 1;
 };
 
 export const parseJson = (
@@ -97,15 +114,21 @@ export const parseJson = (
       return null;
     }
 
-    return valueOnly ? Object.values(parsed) : parsed;
+    return valueOnly 
+      ? Object.values(parsed) 
+      : parsed;
   } catch {
     return null;
   }
 };
 
 export const generateUniqueId = (): string => {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined"
+    && typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
+
   return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 };

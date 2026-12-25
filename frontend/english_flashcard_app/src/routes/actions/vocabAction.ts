@@ -77,7 +77,7 @@ const getValidatedVocabPayload = async (
 const createVocab = async (
   topicId: number,
   data: CreateVocabularyRequest,
-): Promise<Response | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<Response>> => {
   try {
     await store
       .dispatch(createVocabThunk({ topicId, data }))
@@ -93,7 +93,7 @@ const updateVocab = async (
   topicId: number,
   vocabId: number,
   data: UpdateVocabularyRequest,
-): Promise<Response | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<Response>> => {
   try {
     await store
       .dispatch(updateVocabThunk({ topicId, vocabId, data }))
@@ -109,7 +109,7 @@ const deleteVocab = async (
   topicId: number,
   vocabId: number,
   params: VocabDeleteParams = {},
-): Promise<{ id: number } | Response | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<{ id: number } | Response>> => {
   try {
     const result = await store.dispatch(
       deleteVocabThunk({ topicId, vocabId, params }),
@@ -126,7 +126,7 @@ const deleteVocab = async (
 
 const doDeleteAllVocabs = async (
   topicId: number,
-): Promise<SuccessResult | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<SuccessResult>> => {
   try {
     await store
       .dispatch(deleteAllVocabThunk({ topicId }))
@@ -141,7 +141,7 @@ const doDeleteAllVocabs = async (
 const doImportVocab = async (
   topicId: number,
   data: ImportVocabulariesRequest,
-): Promise<Vocabulary[] | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<Vocabulary[]>> => {
   try {
     return await store
       .dispatch(importVocabThunk({ topicId, data }))
@@ -175,9 +175,7 @@ export const createTranslationTab = async (
 
 export const editVocab = async (
   { request, params }: ActionFunctionArgs,
-): Promise<
-  ActionResult<Pick<Vocabulary, "id">>
-> => {
+): Promise<ActionResult<Pick<Vocabulary, "id"> | Response>> => {
   const topicId = requireRouteId(params.topicId, "Topic ID");
   const validatedData = await getValidatedVocabPayload(request);
   if (isErrorResult(validatedData)) return validatedData;

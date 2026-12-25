@@ -132,7 +132,7 @@ const topicSlice = createSlice({
       })
       .addCase(
         deleteAllVocabThunk.fulfilled,
-        (state, _action: PayloadAction<SuccessResult<{ topic_id: number }>>) => {
+        (state, _action: PayloadAction<SuccessResult>) => {
         state.vocabFilters.page = 1;
         state.force_reload_vocab = true;
       })

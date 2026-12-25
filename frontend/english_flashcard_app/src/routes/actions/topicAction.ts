@@ -14,11 +14,9 @@ import { validateTopicDetail } from "../../validations/topicValidation";
 import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
 import type {
   CreateTopicRequest,
-  ErrorData,
-  ErrorResult,
-  SuccessResult,
   Topic,
   TopicInteractionResult,
+  TopicMemberAction,
   UpdatedTopicMember,
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
@@ -50,7 +48,7 @@ const getMemberUpdateErrorData = (
 const updateTopicMembers = async (
   topicId: number,
   data: UpdateTopicMemberRequest[],
-): Promise<UpdatedTopicMember[] | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<UpdatedTopicMember[]>> => {
   try {
     return await store
       .dispatch(updateTopicMembersThunk({ topicId, data }))
@@ -75,7 +73,7 @@ const updateTopicMembers = async (
 const updateTopic = async (
   topicId: number,
   data: UpdateTopicRequest,
-): Promise<Topic | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<Topic>> => {
   try {
     return await store
       .dispatch(updateTopicThunk({ topicId, data }))
@@ -89,7 +87,7 @@ const updateTopic = async (
 const deleteTopic = async (
   topicId: number,
   redirectTo: string | null = null,
-): Promise<ActionResult<{ id: number }>> => {
+): Promise<ActionResult<{ id: number } | Response>> => {
   try {
     const result = await store.dispatch(deleteTopicThunk({ topicId })).unwrap();
     return redirectTo ? redirect(`/${redirectTo}`) : result;
@@ -101,8 +99,8 @@ const deleteTopic = async (
 
 const memberInteractTopic = async (
   topicId: number,
-  action: "join" | "leave",
-): Promise<TopicInteractionResult | ErrorResult<ErrorData>> => {
+  action: TopicMemberAction,
+): Promise<ActionResult<TopicInteractionResult>> => {
   try {
     return await store
       .dispatch(memberInteractTopicThunk({ topicId, action }))
@@ -115,7 +113,7 @@ const memberInteractTopic = async (
 
 const getValidatedTopicPayload = async <T>(
   request: Request
-): Promise<T | ErrorResult<ErrorData>> => {
+): Promise<ActionResult<T>> => {
   const formData = await request.formData();
   const rawData = Object.fromEntries(formData);
   console.log(rawData)
@@ -164,7 +162,7 @@ const getValidatedTopicPayload = async <T>(
 
 export const createTopic = async (
   { request }: ActionFunctionArgs,
-): Promise<ActionResult> => {
+): Promise<ActionResult<Response>> => {
   const data = await getValidatedTopicPayload<CreateTopicRequest>(request);
   if (isErrorResult(data)) return data;
 
@@ -183,7 +181,7 @@ export const editTopic = async (
   { request, params }: ActionFunctionArgs,
 ): Promise<
   ActionResult<
-    Topic | Pick<Topic, "id"> | TopicInteractionResult
+    Topic | Pick<Topic, "id"> | TopicInteractionResult | Response
   >
 > => {
   const topicId = requireRouteId(params.topicId, "Topic ID");
@@ -205,7 +203,7 @@ export const editTopic = async (
   return updateTopic(topicId, updateData);
 };
 
-export const deleteTopics = async (): Promise<ActionResult<SuccessResult>> => {
+export const deleteTopics = async (): Promise<ActionResult<Response>> => {
   try {
     await store.dispatch(deleteTopicsThunk()).unwrap();
     return redirect("/topics");
