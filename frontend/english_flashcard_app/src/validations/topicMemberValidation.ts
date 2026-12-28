@@ -43,7 +43,9 @@ const normalizeTopicMemberData = (rawValue: unknown): unknown =>
 export const validateTopicMemberUpdate = async (
   data: Partial<Record<keyof TopicMemberFormFields, unknown>>,
 ): Promise<ValidationResult<TopicMemberFormFields>> => {
-  const parsedData = normalizeTopicMemberData(data.updating_member_data);
+  const parsedData = normalizeTopicMemberData(
+    data.updating_member_data
+  );
   if (
     !parsedData
     || typeof parsedData !== "object"
@@ -68,13 +70,14 @@ export const validateTopicMemberUpdate = async (
     return withValidatedType<TopicMemberFormFields>(result);
   }
 
-  const memberShape = Object.keys(parsedData).reduce<Record<string, yup.AnySchema>>(
-    (shape, memberId) => {
-      shape[memberId] = topicMemberItemSchema;
-      return shape;
-    },
-    {},
-  );
+  const memberShape = Object.keys(parsedData)
+    .reduce<Record<string, yup.AnySchema>>(
+      (shape, memberId) => {
+        shape[memberId] = topicMemberItemSchema;
+        return shape;
+      },
+      {},
+    );
   const schema = yup
     .object({
       updating_member_data: yup
@@ -83,14 +86,18 @@ export const validateTopicMemberUpdate = async (
         .test(
           "notEmpty",
           "Updating member data is invalid.",
-          (value) => Boolean(value && typeof value === "object" && Object.keys(value).length),
+          (value) => Boolean(
+            value && 
+            typeof value === "object" && 
+            Object.keys(value).length
+          ),
         )
         .shape(memberShape),
     })
     .required();
 
   const result = await validateWithSchema(schema, {
-    updating_member_data: parsedData,
+    updating_member_data: parsedData
   });
   if (!result.validatedData) {
     const validationErrors = result.errors?.updating_member_data;
@@ -101,15 +108,16 @@ export const validateTopicMemberUpdate = async (
     return withValidatedType<TopicMemberFormFields>({
       validatedData: null,
       errors: {
-        updating_member_data: Object.keys(parsedData).reduce<Record<string, unknown>>(
-          (errorsByMemberId, memberId) => {
-            const itemErrors = memberErrors[memberId];
-            errorsByMemberId[memberId] =
-              typeof itemErrors === "object" && itemErrors !== null ? itemErrors : {};
-            return errorsByMemberId;
-          },
-          {},
-        ),
+        updating_member_data: Object.keys(parsedData)
+          .reduce<Record<string, unknown>>(
+            (errorsByMemberId, memberId) => {
+              const itemErrors = memberErrors[memberId];
+              errorsByMemberId[memberId] =
+                typeof itemErrors === "object" && itemErrors !== null ? itemErrors : {};
+              return errorsByMemberId;
+            },
+            {},
+          )
       },
     });
   }

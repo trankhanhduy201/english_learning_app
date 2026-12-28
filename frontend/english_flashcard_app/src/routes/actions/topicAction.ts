@@ -9,11 +9,13 @@ import {
   updateTopicMembersThunk,
   updateTopicThunk,
 } from "../../stores/actions/topicAction";
-import { blobToBase64, isErrorResult, requireRouteId } from "../../utils";
-import { validateTopicDetail } from "../../validations/topicValidation";
+import { isErrorResult, requireRouteId } from "../../utils";
+import { validateCreateTopic } from "../../validations/createTopicValidation";
+import { validateUpdateTopic } from "../../validations/updateTopicValidation";
 import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
+import { validateRawData } from "../../validations/base";
 import type {
-  CreateTopicRequest,
+  ActionResult,
   Topic,
   TopicInteractionResult,
   TopicMemberAction,
@@ -21,7 +23,6 @@ import type {
   UpdateTopicMemberRequest,
   UpdateTopicRequest,
 } from "../../types";
-import type { ActionResult } from "../../types";
 
 const getMemberUpdateErrorData = (
   rawErrors: unknown,
@@ -89,7 +90,9 @@ const deleteTopic = async (
   redirectTo: string | null = null,
 ): Promise<ActionResult<{ id: number } | Response>> => {
   try {
-    const result = await store.dispatch(deleteTopicThunk({ topicId })).unwrap();
+    const result = await store
+      .dispatch(deleteTopicThunk({ topicId }))
+      .unwrap();
     return redirectTo ? redirect(`/${redirectTo}`) : result;
   } catch (error: unknown) {
     if (isErrorResult(error)) return error;
@@ -111,64 +114,18 @@ const memberInteractTopic = async (
   }
 };
 
-const getValidatedTopicPayload = async <T>(
-  request: Request
-): Promise<ActionResult<T>> => {
-  const formData = await request.formData();
-  const rawData = Object.fromEntries(formData);
-  console.log(rawData)
-  const { validatedData, errors } = await validateTopicDetail(rawData);
-
-  if (errors) {
-    return {
-      status: "error", 
-      errors 
-    };
-  }
-  if (!validatedData) {
-    throw new Error("Topic validation returned no data");
-  }
-
-  const { 
-    image_remove: removeImage, 
-    upload_image: uploadImage 
-  } = validatedData;
-
-  let encodedImage: string | null | undefined;
-  if (removeImage) {
-    encodedImage = null;
-  } else if (uploadImage instanceof File) {
-    const result = await blobToBase64(uploadImage);
-    if (typeof result !== "string") {
-      throw new Error("Topic image could not be encoded");
-    }
-    encodedImage = result;
-  } else if (typeof uploadImage === "string" || uploadImage === null) {
-    encodedImage = uploadImage;
-  }
-
-  return {
-    name: validatedData.name,
-    learning_language: validatedData.learning_language,
-    status: validatedData.status,
-    descriptions: validatedData.descriptions,
-    ...(
-      encodedImage !== undefined 
-        ? { upload_image: encodedImage } 
-        : {}
-    ),
-  } as T;
-};
-
 export const createTopic = async (
   { request }: ActionFunctionArgs,
 ): Promise<ActionResult<Response>> => {
-  const data = await getValidatedTopicPayload<CreateTopicRequest>(request);
-  if (isErrorResult(data)) return data;
+  const validatedData = await validateRawData(
+    Object.fromEntries(await request.formData()), 
+    validateCreateTopic
+  );
+  if (isErrorResult(validatedData)) return validatedData;
 
   try {
     const result = await store
-      .dispatch(createTopicThunk({ data }))
+      .dispatch(createTopicThunk({ data: validatedData }))
       .unwrap();
     return redirect(`/topic/${result.id}`);
   } catch (error: unknown) {
@@ -179,11 +136,7 @@ export const createTopic = async (
 
 export const editTopic = async (
   { request, params }: ActionFunctionArgs,
-): Promise<
-  ActionResult<
-    Topic | Pick<Topic, "id"> | TopicInteractionResult | Response
-  >
-> => {
+): Promise<ActionResult<Topic | Pick<Topic, "id"> | TopicInteractionResult | Response>> => {
   const topicId = requireRouteId(params.topicId, "Topic ID");
 
   if (params.action === "delete") {
@@ -198,7 +151,10 @@ export const editTopic = async (
     );
   }
 
-  const updateData = await getValidatedTopicPayload<UpdateTopicRequest>(request);
+  const updateData = await validateRawData(
+    Object.fromEntries(await request.formData()),
+    validateUpdateTopic
+  );
   if (isErrorResult(updateData)) return updateData;
   return updateTopic(topicId, updateData);
 };
@@ -217,20 +173,11 @@ export const updateMembers = async (
   { request, params }: ActionFunctionArgs,
 ): Promise<ActionResult<UpdatedTopicMember[]>> => {
   const topicId = requireRouteId(params.topicId, "Topic ID");
-  const formData = await request.formData();
-  const rawData = Object.fromEntries(formData);
-  const { validatedData, errors } = await validateTopicMemberUpdate(rawData);
-
-  if (errors) {
-    return { 
-      status: "error", 
-      errors 
-    };
-  }
-
-  if (!validatedData) {
-    throw new Error("Topic member validation returned no data");
-  }
+  const validatedData = await validateRawData(
+    Object.fromEntries(await request.formData()),
+    validateTopicMemberUpdate,
+  );
+  if (isErrorResult(validatedData)) return validatedData;
 
   const updateData = Object.values(
     validatedData.updating_member_data

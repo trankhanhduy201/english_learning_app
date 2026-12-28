@@ -1,5 +1,9 @@
 import type { LanguageCode, QueryParams } from "./common";
-import type { Translation, UpdateTranslationRequest } from "./translations";
+import type { 
+  Translation, 
+  CreateTranslationRequest, 
+  UpdateTranslationRequest 
+} from "./translations";
 import type { User } from "./users";
 
 export interface Vocabulary {
@@ -30,10 +34,11 @@ export interface GetVocabRequest extends QueryParams {
 export type CreateVocabularyRequest =
   Pick<Vocabulary, "word">
   & Partial<Pick<Vocabulary, "descriptions">>
-  & { translations: UpdateTranslationRequest[] };
+  & { translations: CreateTranslationRequest[] };
 
 export type UpdateVocabularyRequest =
-  Partial<Pick<Vocabulary, "word" | "descriptions">>
+  Pick<Vocabulary, "word">
+  & Partial<Pick<Vocabulary, "descriptions">>
   & { translations: UpdateTranslationRequest[] };
 
 export interface ImportVocabulariesRequest {

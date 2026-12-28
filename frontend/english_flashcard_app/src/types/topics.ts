@@ -49,13 +49,12 @@ export interface GetTopicsRequest extends QueryParams {
 }
 
 export type CreateTopicRequest =
-  Pick<Topic, "name" | "learning_language" | "status">
-  & Partial<Pick<Topic, "descriptions">>
+  Pick<Topic, "name">
+  & Partial<Pick<Topic, "learning_language" | "status" | "descriptions">>
   & { upload_image?: string | null };
 
 export type UpdateTopicRequest =
-  Pick<Topic, "name" | "learning_language" | "status">
-  & Partial<Pick<Topic, "descriptions">>
+  & Partial<Pick<Topic, "name" | "status" | "descriptions">>
   & { upload_image?: string | null };
 
 export type UpdateTopicMemberRequest =

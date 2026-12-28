@@ -1,8 +1,7 @@
 import type {
   ImportType,
   ImportVocabulariesRequest,
-  LanguageCode,
-  VocabDeleteParams,
+  LanguageCode
 } from "../types";
 
 export const formDataToStringRecord = (
@@ -48,11 +47,6 @@ const parseImportType = (value: string | undefined): ImportType | undefined =>
 
 const parseLanguageCode = (value: string | undefined): LanguageCode | undefined =>
   value === "en" || value === "vn" || value === "ja" ? value : undefined;
-
-export const isVocabDeleteParams = (
-  value: object,
-): value is VocabDeleteParams =>
-  "_form_name" in value || "_redirect_to_topic" in value;
 
 export const getRouteId = (value: string | undefined): number | undefined => {
   if (!value || !/^\d+$/.test(value)) return undefined;

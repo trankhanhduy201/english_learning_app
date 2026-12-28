@@ -11,6 +11,10 @@ export interface Translation {
 
 export type TranslationType = "n" | "v" | "adj" | "adv" | "prep";
 
+export type CreateTranslationRequest =
+  Pick<Translation, "translation" | "language">
+  & Partial<Pick<Translation, "type" | "note">>;
+
 export type UpdateTranslationRequest =
   Pick<Translation, "translation" | "language">
   & Partial<Pick<Translation, "id" | "type" | "note">>;

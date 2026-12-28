@@ -1,5 +1,6 @@
 import * as yup from "yup";
 import type { AnyObject, AnyObjectSchema, InferType, ValidateOptions } from "yup";
+import type { ErrorResult } from "../types";
 
 export type FieldErrors = Record<string, unknown>;
 
@@ -101,6 +102,22 @@ export interface ValidationResult<T> {
   validatedData: T | null;
   errors: FieldErrors | null;
 }
+
+export const validateRawData = async <RawData, T>(
+  rawData: RawData,
+  validate: (rawData: RawData) => Promise<ValidationResult<T>>,
+): Promise<T | ErrorResult<FieldErrors>> => {
+  const { validatedData, errors } = await validate(rawData);
+
+  if (errors) {
+    return { status: "error", errors };
+  }
+  if (!validatedData) {
+    throw new Error("Validation returned no data");
+  }
+
+  return validatedData;
+};
 
 export const withValidatedType = <T>(
   result: ValidationResult<unknown>,

@@ -12,66 +12,49 @@ import {
 import { validateVocabDetail } from "../../validations/vocabValidation";
 import { validateCreateTranslationTab } from "../../validations/createTranslationTabValidation";
 import type {
-  CreateVocabularyRequest,
-  ErrorData,
-  ErrorResult,
-  ImportVocabulariesRequest,
+  ActionResult,
   SuccessResult,
+  CreateVocabularyRequest,
+  ImportVocabulariesRequest,
   UpdateTranslationRequest,
   UpdateVocabularyRequest,
   Vocabulary,
-} from "../../types";
-import type {
-  ActionResult,
   VocabDeleteParams,
   VocabularyDetailFormFields,
 } from "../../types";
 import {
   formDataToStringRecord,
   isErrorResult,
-  isVocabDeleteParams,
   parseImportVocabulariesRequest,
   requireRouteId,
 } from "../../utils";
 
-type ValidatedVocabularyPayload =
-  VocabularyDetailFormFields
-  | VocabDeleteParams
-  | ErrorResult<ErrorData>;
-
 const getTrans = (
   data: VocabularyDetailFormFields,
 ): UpdateTranslationRequest[] =>
-  Object.values(data.translations).flatMap((translationsById) =>
-    Object.values(translationsById),
-  );
+  Object.values(data.translations)
+    .flatMap((translationsById) =>
+      Object.values(translationsById),
+    );
 
 const getValidatedVocabPayload = async (
   request: Request,
-): Promise<ValidatedVocabularyPayload> => {
-  const rawData = qs.parse(formDataToStringRecord(await request.formData()));
+): Promise<ActionResult<VocabularyDetailFormFields>> => {
+  const rawData = qs.parse(
+    formDataToStringRecord(await request.formData())
+  );
 
-  if (
-    rawData._form_name === "deleting_vocab"
-    || rawData._form_name === "deleting_vocab_from_list"
-  ) {
-    return {
-      _form_name: rawData._form_name,
-      _redirect_to_topic:
-        typeof rawData._redirect_to_topic === "string"
-          ? rawData._redirect_to_topic
-          : undefined,
+  const { validatedData, errors } = await validateVocabDetail(rawData);
+  if (errors) {
+    return { 
+      status: "error", 
+      errors 
     };
   }
-
-  const validation = await validateVocabDetail(rawData);
-  if (validation.errors) {
-    return { status: "error", errors: validation.errors };
-  }
-  if (!validation.validatedData) {
+  if (!validatedData) {
     throw new Error("Vocabulary validation returned no data");
   }
-  return validation.validatedData;
+  return validatedData;
 };
 
 const createVocab = async (
@@ -114,7 +97,8 @@ const deleteVocab = async (
     const result = await store.dispatch(
       deleteVocabThunk({ topicId, vocabId, params }),
     ).unwrap();
-    if (params._redirect_to_topic === "1") {
+
+    if (params._redirect_to_topic) {
       return redirect(`/topic/${topicId}`);
     }
     return result;
@@ -158,18 +142,21 @@ export const createTranslationTab = async (
   ActionResult<{ status: "success"; item: UpdateTranslationRequest }>
 > => {
   const rawData = Object.fromEntries(await request.formData());
-  const validation = await validateCreateTranslationTab(rawData);
+  const { validatedData, errors } = await validateCreateTranslationTab(rawData);
 
-  if (validation.errors) {
-    return { status: "error", errors: validation.errors };
+  if (errors) {
+    return { 
+      status: "error", 
+      errors 
+    };
   }
-  if (!validation.validatedData) {
+  if (!validatedData) {
     throw new Error("Translation validation returned no data");
   }
 
   return {
     status: "success",
-    item: validation.validatedData,
+    item: validatedData
   };
 };
 
@@ -177,39 +164,34 @@ export const editVocab = async (
   { request, params }: ActionFunctionArgs,
 ): Promise<ActionResult<Pick<Vocabulary, "id"> | Response>> => {
   const topicId = requireRouteId(params.topicId, "Topic ID");
+  
+  if (params.action === "delete") {
+    const vocabId = requireRouteId(params.vocabId, "Vocabulary ID");
+    const rawData = Object.fromEntries(await request.formData());
+
+    return deleteVocab(topicId, vocabId, {
+      _form_name: rawData._form_name,
+      _redirect_to_topic: rawData._redirect_to_topic === "1"
+    });
+  }
+
   const validatedData = await getValidatedVocabPayload(request);
   if (isErrorResult(validatedData)) return validatedData;
 
   if (params.vocabId === "new") {
-    if (isVocabDeleteParams(validatedData)) {
-      throw new Error("Vocabulary create form data is invalid");
-    }
-    const data: CreateVocabularyRequest & { topic: number } = {
+    const data: CreateVocabularyRequest = {
       word: validatedData.word,
       descriptions: validatedData.descriptions,
-      translations: getTrans(validatedData),
-      topic: topicId,
+      translations: getTrans(validatedData)
     };
     return createVocab(topicId, data);
   }
 
   const vocabId = requireRouteId(params.vocabId, "Vocabulary ID");
-  if (params.action === "delete") {
-    return deleteVocab(
-      topicId,
-      vocabId,
-      isVocabDeleteParams(validatedData) ? validatedData : {},
-    );
-  }
-  if (isVocabDeleteParams(validatedData)) {
-    throw new Error("Vocabulary update form data is invalid");
-  }
-
-  const data: UpdateVocabularyRequest & { id: number } = {
+  const data: UpdateVocabularyRequest = {
     word: validatedData.word,
     descriptions: validatedData.descriptions,
-    translations: getTrans(validatedData),
-    id: vocabId,
+    translations: getTrans(validatedData)
   };
   return updateVocab(topicId, vocabId, data);
 };
