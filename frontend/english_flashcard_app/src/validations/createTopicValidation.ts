@@ -7,9 +7,9 @@ import type {
 } from "../types";
 import { LANGUAGES, TOPIC_STATUS } from "../constants";
 import { MAX_TOPIC_IMAGE_SIZE_BYTES } from "../configs";
-import { blobToBase64 } from "../utils";
+import { blobToBase64, normalizeStringValue } from "../utils";
 import {
-  isImageFile,
+  createImageFileSchema,
   validateWithSchema,
   withValidatedType,
   type ValidationResult,
@@ -22,7 +22,7 @@ export const createTopicSchema: yup.ObjectSchema<CreateTopicFormFields> =
   yup.object({
     name: yup
       .string()
-      .transform((value) => (value ?? "").trim())
+      .transform(normalizeStringValue)
       .required("Topic name is required."),
     learning_language: yup
       .mixed<LanguageCode>()
@@ -30,41 +30,18 @@ export const createTopicSchema: yup.ObjectSchema<CreateTopicFormFields> =
       .required("Learning language is required."),
     descriptions: yup
       .string()
-      .transform((value) => (value ?? "").toString().trim())
+      .transform(normalizeStringValue)
       .nullable()
       .defined(),
     status: yup
       .mixed<TopicStatus>()
       .oneOf(TOPIC_STATUS_KEYS, "Status is invalid.")
       .required("Status is required."),
-    upload_image: yup
-      .mixed<File>()
-      .transform((_value, originalValue) => {
-        if (originalValue instanceof File && originalValue.size === 0) {
-          return null;
-        }
-        return originalValue;
-      })
-      .nullable()
-      .defined()
-      .test(
-        "fileType",
-        "Only image files are allowed.",
-        (value) => value == null || isImageFile(value),
-      )
-      .test(
-        "fileSize",
-        "Image file is too large (max 5MB).",
-        (value) =>
-          value == null || (
-            value instanceof File
-            && value.size <= MAX_TOPIC_IMAGE_SIZE_BYTES
-          ),
-      ),
+    upload_image: createImageFileSchema(MAX_TOPIC_IMAGE_SIZE_BYTES),
   }).required();
 
 export const validateCreateTopic = async (
-  rawData: Record<string, unknown>,
+  rawData: Partial<Record<keyof CreateTopicFormFields, unknown>>,
 ): Promise<ValidationResult<CreateTopicRequest>> => {
   const result = await validateWithSchema(createTopicSchema, rawData);
   if (result.errors) {

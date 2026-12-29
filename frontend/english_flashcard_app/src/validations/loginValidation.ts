@@ -1,5 +1,6 @@
 import * as yup from "yup";
 import type { LoginRequest } from "../types";
+import { normalizeStringValue } from "../utils";
 import {
   validateWithSchema,
   withValidatedType,
@@ -10,11 +11,11 @@ export const loginSchema: yup.ObjectSchema<LoginRequest> = yup
   .object({
     username: yup
       .string()
-      .transform((value) => (value ?? "").trim())
+      .transform(normalizeStringValue)
       .required("Username is required."),
     password: yup
       .string()
-      .transform((value) => (value ?? "").trim())
+      .transform(normalizeStringValue)
       .required("Password is required."),
   })
   .required();

@@ -4,7 +4,7 @@ import { loginThunk, logoutThunk } from "../../stores/actions/authAction";
 import store from "../../stores/store";
 import type { ActionResult } from "../../types";
 import { isErrorResult } from "../../utils";
-import { validateLogin } from "../../validations/loginValidation";
+import { validateLogin, validateRawData } from "../../validations";
 
 export const login = async (
   { request }: ActionFunctionArgs,
@@ -12,17 +12,8 @@ export const login = async (
   const formData = await request.formData();
   const data = Object.fromEntries(formData);
 
-  const { validatedData, errors } = await validateLogin(data);
-  if (errors) {
-    return {
-      status: "error",
-      errors,
-    };
-  }
-  
-  if (!validatedData) {
-    throw new Error("Login validation returned no data");
-  }
+  const validatedData = await validateRawData(data, validateLogin);
+  if (isErrorResult(validatedData)) return validatedData;
 
   try {
     await store.dispatch(

@@ -4,6 +4,7 @@ import type {
   TranslationType,
   UpdateTranslationRequest,
 } from "../types";
+import { normalizeStringValue } from "../utils";
 import {
   validateWithSchema,
   withValidatedType,
@@ -13,11 +14,11 @@ import {
 const LANGUAGE_CODES: readonly LanguageCode[] = ["en", "ja", "vn"];
 const TRANSLATION_TYPES: readonly TranslationType[] = ["n", "v", "adj", "adv", "prep"];
 
-export const translationSchema: yup.ObjectSchema<UpdateTranslationRequest> = yup
-  .object({
+export const translationSchema: yup.ObjectSchema<UpdateTranslationRequest> = 
+  yup.object({
     translation: yup
       .string()
-      .transform((value) => (value ?? "").toString().trim())
+      .transform(normalizeStringValue)
       .required("Translation is required."),
     language: yup
       .mixed<UpdateTranslationRequest["language"]>()
@@ -30,7 +31,7 @@ export const translationSchema: yup.ObjectSchema<UpdateTranslationRequest> = yup
       .optional(),
     note: yup
       .string()
-      .transform((value) => (value ?? "").toString().trim())
+      .transform(normalizeStringValue)
       .nullable()
       .optional(),
     id: yup.number().optional(),

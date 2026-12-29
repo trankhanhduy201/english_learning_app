@@ -2,7 +2,7 @@ import store from "../../stores/store";
 import type { ActionFunctionArgs } from "react-router-dom";
 import { updateProfileThunk } from "../../stores/actions/userAction";
 import { blobToBase64, isErrorResult } from "../../utils";
-import { validateUpdateProfile } from "../../validations/profileValidation";
+import { validateRawData, validateUpdateProfile } from "../../validations";
 import type {
   UpdateProfileRequest,
   UserProfile,
@@ -15,17 +15,8 @@ export const updateProfile = async (
   const formData = await request.formData();
   const data = Object.fromEntries(formData);
 
-  const { validatedData, errors } = await validateUpdateProfile(data);
-  if (errors) {
-    return {
-      status: "error",
-      errors,
-    };
-  }
-
-  if (!validatedData) {
-    throw new Error("Profile validation returned no data");
-  }
+  const validatedData = await validateRawData(data, validateUpdateProfile);
+  if (isErrorResult(validatedData)) return validatedData;
 
   try {
     const { 
@@ -53,8 +44,6 @@ export const updateProfile = async (
         throw new Error("Avatar could not be encoded");
       }
       profileData.avatar = encodedAvatar;
-    } else if (avatar === null) {
-      profileData.avatar = null;
     }
 
     return await store.dispatch(

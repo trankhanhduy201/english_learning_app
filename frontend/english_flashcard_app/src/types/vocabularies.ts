@@ -37,8 +37,7 @@ export type CreateVocabularyRequest =
   & { translations: CreateTranslationRequest[] };
 
 export type UpdateVocabularyRequest =
-  Pick<Vocabulary, "word">
-  & Partial<Pick<Vocabulary, "descriptions">>
+  & Partial<Pick<Vocabulary, "word" | "descriptions">>
   & { translations: UpdateTranslationRequest[] };
 
 export interface ImportVocabulariesRequest {

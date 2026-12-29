@@ -9,18 +9,22 @@ import {
   importVocabThunk,
   updateVocabThunk,
 } from "../../stores/actions/vocabAction";
-import { validateVocabDetail } from "../../validations/vocabValidation";
-import { validateCreateTranslationTab } from "../../validations/createTranslationTabValidation";
+import {
+  validateCreateTranslationTab,
+  validateCreateVocab,
+  validateRawData,
+  validateUpdateVocab,
+} from "../../validations";
 import type {
   ActionResult,
   SuccessResult,
   CreateVocabularyRequest,
+  CreateTranslationRequest,
   ImportVocabulariesRequest,
   UpdateTranslationRequest,
   UpdateVocabularyRequest,
   Vocabulary,
   VocabDeleteParams,
-  VocabularyDetailFormFields,
 } from "../../types";
 import {
   formDataToStringRecord,
@@ -29,33 +33,12 @@ import {
   requireRouteId,
 } from "../../utils";
 
-const getTrans = (
-  data: VocabularyDetailFormFields,
-): UpdateTranslationRequest[] =>
-  Object.values(data.translations)
+const getTrans = <T extends CreateTranslationRequest | UpdateTranslationRequest>
+(translations: Record<string, Record<string, T>>): T[] =>
+  Object.values(translations)
     .flatMap((translationsById) =>
       Object.values(translationsById),
     );
-
-const getValidatedVocabPayload = async (
-  request: Request,
-): Promise<ActionResult<VocabularyDetailFormFields>> => {
-  const rawData = qs.parse(
-    formDataToStringRecord(await request.formData())
-  );
-
-  const { validatedData, errors } = await validateVocabDetail(rawData);
-  if (errors) {
-    return { 
-      status: "error", 
-      errors 
-    };
-  }
-  if (!validatedData) {
-    throw new Error("Vocabulary validation returned no data");
-  }
-  return validatedData;
-};
 
 const createVocab = async (
   topicId: number,
@@ -138,21 +121,12 @@ const doImportVocab = async (
 
 export const createTranslationTab = async (
   { request }: ActionFunctionArgs,
-): Promise<
-  ActionResult<{ status: "success"; item: UpdateTranslationRequest }>
-> => {
-  const rawData = Object.fromEntries(await request.formData());
-  const { validatedData, errors } = await validateCreateTranslationTab(rawData);
-
-  if (errors) {
-    return { 
-      status: "error", 
-      errors 
-    };
-  }
-  if (!validatedData) {
-    throw new Error("Translation validation returned no data");
-  }
+): Promise<ActionResult<{ status: "success"; item: UpdateTranslationRequest }>> => {
+  const validatedData = await validateRawData(
+    Object.fromEntries(await request.formData()),
+    validateCreateTranslationTab,
+  );
+  if (isErrorResult(validatedData)) return validatedData;
 
   return {
     status: "success",
@@ -175,25 +149,30 @@ export const editVocab = async (
     });
   }
 
-  const validatedData = await getValidatedVocabPayload(request);
-  if (isErrorResult(validatedData)) return validatedData;
-
   if (params.vocabId === "new") {
-    const data: CreateVocabularyRequest = {
-      word: validatedData.word,
-      descriptions: validatedData.descriptions,
-      translations: getTrans(validatedData)
-    };
-    return createVocab(topicId, data);
+    const validatedData = await validateRawData(
+      qs.parse(formDataToStringRecord(await request.formData())), 
+      validateCreateVocab
+    );
+    if (isErrorResult(validatedData)) return validatedData;
+
+    return createVocab(topicId, {
+      ...validatedData,
+      translations: getTrans(validatedData.translations)
+    });
   }
 
+  const validatedData = await validateRawData(
+      qs.parse(formDataToStringRecord(await request.formData())), 
+      validateUpdateVocab
+    );
+  if (isErrorResult(validatedData)) return validatedData;
+
   const vocabId = requireRouteId(params.vocabId, "Vocabulary ID");
-  const data: UpdateVocabularyRequest = {
-    word: validatedData.word,
-    descriptions: validatedData.descriptions,
-    translations: getTrans(validatedData)
-  };
-  return updateVocab(topicId, vocabId, data);
+  return updateVocab(topicId, vocabId, {
+    ...validatedData,
+    translations: getTrans(validatedData.translations)
+  });
 };
 
 export const importVocabs = async (

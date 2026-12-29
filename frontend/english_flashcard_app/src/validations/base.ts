@@ -1,6 +1,7 @@
 import * as yup from "yup";
 import type { AnyObject, AnyObjectSchema, InferType, ValidateOptions } from "yup";
 import type { ErrorResult } from "../types";
+import { normalizeStringValue } from "utils";
 
 export type FieldErrors = Record<string, unknown>;
 
@@ -153,3 +154,38 @@ export const isImageFile = (file: unknown): file is File => {
   const name = (file.name ?? "").toLowerCase();
   return /\.(png|jpe?g|gif|webp|bmp|svg)$/.test(name);
 };
+
+export const createImageFileSchema = (maxSizeBytes: number) =>
+  yup
+    .mixed<File>()
+    .transform((_value, originalValue) => {
+      if (originalValue instanceof File && originalValue.size === 0) {
+        return null;
+      }
+      return originalValue;
+    })
+    .nullable()
+    .defined()
+    .test(
+      "fileType",
+      "Only image files are allowed.",
+      (value) => value == null || isImageFile(value),
+    )
+    .test(
+      "fileSize",
+      `Image file is too large (max ${maxSizeBytes / (1024 * 1024)}MB).`,
+      (value) =>
+        value == null || (
+          value instanceof File
+          && value.size <= maxSizeBytes
+        ),
+    );
+
+export const createRemoveImageSchema = () =>
+  yup
+    .boolean()
+    .transform((_value, originalValue) => {
+      const raw = normalizeStringValue(originalValue).toLowerCase();
+      return raw === "1" || raw === "true";
+    })
+    .default(false)

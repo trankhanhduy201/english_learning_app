@@ -10,10 +10,12 @@ import {
   updateTopicThunk,
 } from "../../stores/actions/topicAction";
 import { isErrorResult, requireRouteId } from "../../utils";
-import { validateCreateTopic } from "../../validations/createTopicValidation";
-import { validateUpdateTopic } from "../../validations/updateTopicValidation";
-import { validateTopicMemberUpdate } from "../../validations/topicMemberValidation";
-import { validateRawData } from "../../validations/base";
+import {
+  validateCreateTopic,
+  validateRawData,
+  validateTopicMemberUpdate,
+  validateUpdateTopic,
+} from "../../validations";
 import type {
   ActionResult,
   Topic,

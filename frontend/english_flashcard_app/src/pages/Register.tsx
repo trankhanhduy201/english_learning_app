@@ -69,7 +69,7 @@ const Register = () => {
                 <input
                   type="text"
                   className="form-control"
-                  name="firstname"
+                  name="first_name"
                   placeholder="First name"
                 />
                 <FieldErrors
@@ -83,7 +83,7 @@ const Register = () => {
                 <input
                   type="text"
                   className="form-control"
-                  name="lastname"
+                  name="last_name"
                   placeholder="Last name"
                 />
                 <FieldErrors
