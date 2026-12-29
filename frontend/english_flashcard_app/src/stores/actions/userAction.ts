@@ -33,7 +33,7 @@ export const getProfileThunk = createThunkWithCallback<
     dispatch(setUser(user));
 
     const authManager = getAuthManager();
-    await authManager.getUserManager().setUser(user);
+    authManager.getUserManager().setUser(user);
     return user;
   },
 );
@@ -60,7 +60,7 @@ export const updateProfileThunk = createThunkWithCallback<
     dispatch(setUser(updatedUser));
 
     const authManager = getAuthManager();
-    await authManager.getUserManager().setUser(updatedUser);
+    authManager.getUserManager().setUser(updatedUser);
 
     dispatchSuccessAlert(dispatch, "Profile updated successfully");
     return updatedUser;

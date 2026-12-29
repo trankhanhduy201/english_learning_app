@@ -42,7 +42,7 @@ export const callApi = async <
   options: ApiCallOptions<TQuery> = {},
 ): Promise<ApiResp<T>> => {
   const tokenManager = getAuthManager().getTokenManager();
-  const token = await tokenManager.getAccessToken();
+  const token = tokenManager.getAccessToken();
   const {
     throwEx = false,
     query = {},

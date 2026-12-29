@@ -30,10 +30,10 @@ export class AuthManager {
     return this.userManager;
   }
 
-  async login(
+  login(
     accessToken: Token | null,
     refreshTokenKey: TokenKey | null,
-  ): Promise<User | null> {
+  ): User | null {
     const tokenManager = this.getTokenManager();
     const userManager = this.getUserManager();
     const userInfo = tokenManager.getTokenClaim(accessToken);
@@ -42,22 +42,22 @@ export class AuthManager {
       return null;
     }
 
-    await tokenManager.setAccessToken(accessToken);
-    await tokenManager.setRefreshTokenKey(refreshTokenKey);
-    await tokenManager.setVerifyCache(accessToken, true);
-    await userManager.setUser(userInfo);
+    tokenManager.setAccessToken(accessToken);
+    tokenManager.setRefreshTokenKey(refreshTokenKey);
+    tokenManager.setVerifyCache(accessToken, true);
+    userManager.setUser(userInfo);
 
     return userInfo;
   }
 
-  async logout(): Promise<void> {
+  logout(): void {
     const tokenManager = this.getTokenManager();
     const userManager = this.getUserManager();
 
-    await tokenManager.clearAccessToken();
-    await tokenManager.clearRefreshTokenKey();
-    await tokenManager.clearVerifyCache();
-    await userManager.clearUser();
+    tokenManager.clearAccessToken();
+    tokenManager.clearRefreshTokenKey();
+    tokenManager.clearVerifyCache();
+    userManager.clearUser();
   }
 }
 

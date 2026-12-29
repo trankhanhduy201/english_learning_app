@@ -8,16 +8,16 @@ export class UserManager {
     this.repo = repo;
   }
 
-  async setUser(user: User | null): Promise<void> {
-    await this.repo.setUser(user);
+  setUser(user: User | null): void {
+    this.repo.setUser(user);
   }
 
-  async getUser(): Promise<User | null> {
-    return await this.repo.getUser();
+  getUser(): User | null {
+    return this.repo.getUser();
   }
 
-  async clearUser(): Promise<void> {
-    await this.repo.clearUser();
+  clearUser(): void {
+    this.repo.clearUser();
   }
 }
 

@@ -8,20 +8,20 @@ import {
 } from "./constants";
 
 export interface ITokenStorage {
-  setRefreshTokenKey(value: TokenKey | null): Promise<void>;
-  getRefreshTokenKey(): Promise<TokenKey | null>;
-  clearRefreshTokenKey(): Promise<void>;
+  setRefreshTokenKey(value: TokenKey | null): void;
+  getRefreshTokenKey(): TokenKey | null;
+  clearRefreshTokenKey(): void;
 
-  setAccessToken(token: Token | null): Promise<void>;
-  getAccessToken(): Promise<Token | null>;
-  clearAccessToken(): Promise<void>;
+  setAccessToken(token: Token | null): void;
+  getAccessToken(): Token | null;
+  clearAccessToken(): void;
 
   setVerifyCache(
     token: Token | null,
     verified: boolean
-  ): Promise<void>;
-  getVerifyCache(token: Token | null): Promise<boolean | null>;
-  clearVerifyCache(): Promise<void>;
+  ): void;
+  getVerifyCache(token: Token | null): boolean | null;
+  clearVerifyCache(): void;
 }
 
 export class TokenStorage implements ITokenStorage {
@@ -31,45 +31,44 @@ export class TokenStorage implements ITokenStorage {
     this.storage = storage;
   }
 
-  async setRefreshTokenKey(value: TokenKey | null): Promise<void> {
+  setRefreshTokenKey(value: TokenKey | null): void {
     if (value === null) {
-      await this.storage.remove(REFRESH_TOKEN_KEY);
+      this.storage.remove(REFRESH_TOKEN_KEY);
     } else {
-      await this.storage.set(REFRESH_TOKEN_KEY, value);
+      this.storage.set(REFRESH_TOKEN_KEY, value);
     }
   }
 
-  async getRefreshTokenKey(): Promise<TokenKey | null> {
-    const v = await this.storage.get<string>(REFRESH_TOKEN_KEY);
+  getRefreshTokenKey(): TokenKey | null {
+    const v = this.storage.get<string>(REFRESH_TOKEN_KEY);
     return v ?? null;
   }
 
-  async clearRefreshTokenKey(): Promise<void> {
-    await this.storage.remove(REFRESH_TOKEN_KEY);
+  clearRefreshTokenKey(): void {
+    this.storage.remove(REFRESH_TOKEN_KEY);
   }
 
-  async setAccessToken(token: Token | null): Promise<void> {
+  setAccessToken(token: Token | null): void {
     if (token === null) {
-      await this.storage.remove(TOKEN_KEY);
+      this.storage.remove(TOKEN_KEY);
     } else {
-      await this.storage.set<Token>(TOKEN_KEY, token);
+      this.storage.set<Token>(TOKEN_KEY, token);
     }
   }
 
-  async getAccessToken(): Promise<Token | null> {
-    const v = await this.storage.get<Token>(TOKEN_KEY);
+  getAccessToken(): Token | null {
+    const v = this.storage.get<Token>(TOKEN_KEY);
     return v ?? null;
   }
 
-  async clearAccessToken(): Promise<void> {
-    await this.storage.remove(TOKEN_KEY);
+  clearAccessToken(): void {
+    this.storage.remove(TOKEN_KEY);
   }
 
-  async getVerifyCache(
+  getVerifyCache(
     token: Token | null
-  ): Promise<boolean | null> {
-    const parsed =
-      await this.storage.get<VerifyCache>(VERIFY_CACHE_KEY);
+  ): boolean | null {
+    const parsed = this.storage.get<VerifyCache>(VERIFY_CACHE_KEY);
 
     if (!parsed) return null;
 
@@ -84,21 +83,21 @@ export class TokenStorage implements ITokenStorage {
     return null;
   }
 
-  async setVerifyCache(
+  setVerifyCache(
     token: Token | null,
     verified: boolean
-  ): Promise<void> {
+  ): void {
     const payload: VerifyCache = {
       at: Date.now(),
       verified,
       token,
     };
 
-    await this.storage.set(VERIFY_CACHE_KEY, payload);
+    this.storage.set(VERIFY_CACHE_KEY, payload);
   }
 
-  async clearVerifyCache(): Promise<void> {
-    await this.storage.remove(VERIFY_CACHE_KEY);
+  clearVerifyCache(): void {
+    this.storage.remove(VERIFY_CACHE_KEY);
   }
 }
 

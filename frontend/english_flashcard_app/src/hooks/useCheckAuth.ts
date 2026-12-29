@@ -50,7 +50,7 @@ const useCheckAuth = ({
     }
 
     const tokenManager = getAuthManager().getTokenManager();
-    const token = await tokenManager.getAccessToken();
+    const token = tokenManager.getAccessToken();
     const verified = await tokenManager.verifyToken(token);
     setIsLogged(verified);
   }, [isPassServerAuth, setIsLogged, skipFirstVerify]);
@@ -64,7 +64,7 @@ const useCheckAuth = ({
 
     const checkExpired = async () => {
       const tokenManager = getAuthManager().getTokenManager();
-      const token = await tokenManager.getAccessToken();
+      const token = tokenManager.getAccessToken();
       const verified = await tokenManager.localVerifyToken(token);
       setIsExpired(!verified);
     };

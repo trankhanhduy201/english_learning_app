@@ -38,7 +38,7 @@ export const loginThunk = createThunkWithCallback<
     }
 
     const authManager = getAuthManager();
-    const userInfo = await authManager.login(
+    const userInfo = authManager.login(
       response.data.access,
       response.data.refresh_token_key,
     );
@@ -70,7 +70,7 @@ export const logoutThunk = createThunkWithCallback<
     dispatch(clearUser());
     dispatch(clearNotifications());
     dispatch(disconnectNotificationSocket());
-    await authManager.logout();
+    authManager.logout();
     return { status: "success" };
   },
 );

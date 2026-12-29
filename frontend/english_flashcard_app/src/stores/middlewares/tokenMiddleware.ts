@@ -21,13 +21,13 @@ export const verifyTokenMiddleware: Middleware<
     }
 
     const tokenManager = getAuthManager().getTokenManager();
-    const token = await tokenManager.getAccessToken();
+    const token = tokenManager.getAccessToken();
 
     if (token && !jwtUtils.checkTokenExpired(token)) {
       return next(action);
     }
 
-    const refreshTokenKey = await tokenManager.getRefreshTokenKey();
+    const refreshTokenKey = tokenManager.getRefreshTokenKey();
     if (!refreshTokenKey) {
       console.warn("No token found. Blocked action:", action);
       store.dispatch(clearUser());

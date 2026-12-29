@@ -1,39 +1,62 @@
 import { Storage } from '../interfaces/Storage';
 
 export class LocalStorage implements Storage {
-  async get<T = any>(key: string): Promise<T | null> {
+  get<T = any>(key: string): T | null {
+    let raw: string | null;
     try {
-      const raw = window.localStorage.getItem(key);
-      if (raw === null) return null;
-      try {
-        return JSON.parse(raw) as T;
-      } catch {
-        return raw as T;
-      }
+      raw = window.localStorage.getItem(key);
+    } catch (error: unknown) {
+      console.error("LocalStorage.get failed", error);
+      throw error;
+    }
+
+    if (raw === null) return null;
+    try {
+      return JSON.parse(raw) as T;
     } catch {
-      return null;
+      return raw as T;
     }
   }
 
-  async set<T = any>(key: string, value: T): Promise<void> {
-    window.localStorage.setItem(key, JSON.stringify(value));
-  }
-
-  async remove(key: string): Promise<void> {
-    window.localStorage.removeItem(key);
-  }
-
-  async clear(): Promise<void> {
-    window.localStorage.clear();
-  }
-
-  async keys(): Promise<string[]> {
-    const keys: string[] = [];
-    for (let i = 0; i < window.localStorage.length; i++) {
-      const k = window.localStorage.key(i);
-      if (k) keys.push(k);
+  set<T = any>(key: string, value: T): void {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+    } catch (error: unknown) {
+      console.error("LocalStorage.set failed", error);
+      throw error;
     }
-    return keys;
+  }
+
+  remove(key: string): void {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (error: unknown) {
+      console.error("LocalStorage.remove failed", error);
+      throw error;
+    }
+  }
+
+  clear(): void {
+    try {
+      window.localStorage.clear();
+    } catch (error: unknown) {
+      console.error("LocalStorage.clear failed", error);
+      throw error;
+    }
+  }
+
+  keys(): string[] {
+    try {
+      const keys: string[] = [];
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k) keys.push(k);
+      }
+      return keys;
+    } catch (error: unknown) {
+      console.error("LocalStorage.keys failed", error);
+      throw error;
+    }
   }
 }
 

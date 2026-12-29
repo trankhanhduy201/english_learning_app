@@ -1,7 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { getAuthManager } from "auth";
 import type { User } from "../../types";
 
-const initialState: User | null = null;
+const initialState: User | null =
+  getAuthManager().getUserManager().getUser() ?? null;
 
 const userSlice = createSlice({
   name: "user",

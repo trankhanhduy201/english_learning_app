@@ -15,8 +15,8 @@ export const setLangThunk = (lang: LanguageCode) =>
   };
 
 export const loadLangThunk = () =>
-  async (dispatch: Dispatch<UnknownAction>): Promise<void> => {
-    const storedLang = await languageStorage.get<unknown>(LANG_KEY);
+  (dispatch: Dispatch<UnknownAction>): void => {
+    const storedLang = languageStorage.get<unknown>(LANG_KEY);
     if (isLanguageCode(storedLang)) {
       dispatch(setLang(storedLang));
     }

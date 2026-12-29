@@ -10,11 +10,7 @@ const langSlice = createSlice({
   initialState: DEFAULT_LANG as LangState,
   reducers: {
     setLang: (_state, action: PayloadAction<LanguageCode>) => {
-      void languageStorage
-        .set(LANG_KEY, action.payload)
-        .catch((error: unknown) => {
-          console.error("Failed to persist language preference", error);
-        });
+      languageStorage.set(LANG_KEY, action.payload);
       return action.payload;
     },
   },

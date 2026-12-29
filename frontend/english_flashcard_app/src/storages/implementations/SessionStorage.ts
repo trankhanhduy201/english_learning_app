@@ -1,35 +1,62 @@
 import { Storage } from '../interfaces/Storage';
 
 export class SessionStorage implements Storage {
-  async get<T = any>(key: string): Promise<T | null> {
+  get<T = any>(key: string): T | null {
+    let raw: string | null;
     try {
-      const raw = window.sessionStorage.getItem(key);
-      if (raw === null) return null;
+      raw = window.sessionStorage.getItem(key);
+    } catch (error: unknown) {
+      console.error("SessionStorage.get failed", error);
+      throw error;
+    }
+
+    if (raw === null) return null;
+    try {
       return JSON.parse(raw) as T;
-    } catch (e) {
+    } catch {
       return null;
     }
   }
 
-  async set<T = any>(key: string, value: T): Promise<void> {
-    window.sessionStorage.setItem(key, JSON.stringify(value));
-  }
-
-  async remove(key: string): Promise<void> {
-    window.sessionStorage.removeItem(key);
-  }
-
-  async clear(): Promise<void> {
-    window.sessionStorage.clear();
-  }
-
-  async keys(): Promise<string[]> {
-    const keys: string[] = [];
-    for (let i = 0; i < window.sessionStorage.length; i++) {
-      const k = window.sessionStorage.key(i);
-      if (k) keys.push(k);
+  set<T = any>(key: string, value: T): void {
+    try {
+      window.sessionStorage.setItem(key, JSON.stringify(value));
+    } catch (error: unknown) {
+      console.error("SessionStorage.set failed", error);
+      throw error;
     }
-    return keys;
+  }
+
+  remove(key: string): void {
+    try {
+      window.sessionStorage.removeItem(key);
+    } catch (error: unknown) {
+      console.error("SessionStorage.remove failed", error);
+      throw error;
+    }
+  }
+
+  clear(): void {
+    try {
+      window.sessionStorage.clear();
+    } catch (error: unknown) {
+      console.error("SessionStorage.clear failed", error);
+      throw error;
+    }
+  }
+
+  keys(): string[] {
+    try {
+      const keys: string[] = [];
+      for (let i = 0; i < window.sessionStorage.length; i++) {
+        const k = window.sessionStorage.key(i);
+        if (k) keys.push(k);
+      }
+      return keys;
+    } catch (error: unknown) {
+      console.error("SessionStorage.keys failed", error);
+      throw error;
+    }
   }
 }
 

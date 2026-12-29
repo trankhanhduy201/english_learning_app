@@ -11,51 +11,51 @@ export class TokenManager {
     this.repo = repo;
   }
 
-  async setRefreshTokenKey(key: TokenKey | null): Promise<void> {
-    await this.repo.setRefreshTokenKey(key);
+  setRefreshTokenKey(key: TokenKey | null): void {
+    this.repo.setRefreshTokenKey(key);
   }
 
-  async getRefreshTokenKey(): Promise<TokenKey | null> {
-    return await this.repo.getRefreshTokenKey();
+  getRefreshTokenKey(): TokenKey | null {
+    return this.repo.getRefreshTokenKey();
   }
 
-  async clearRefreshTokenKey(): Promise<void> {
-    await this.repo.clearRefreshTokenKey();
+  clearRefreshTokenKey(): void {
+    this.repo.clearRefreshTokenKey();
   }
 
-  async setAccessToken(token: Token | null): Promise<void> {
-    await this.repo.setAccessToken(token);
+  setAccessToken(token: Token | null): void {
+    this.repo.setAccessToken(token);
   }
 
-  async getAccessToken(): Promise<Token | null> {
-    return await this.repo.getAccessToken();
+  getAccessToken(): Token | null {
+    return this.repo.getAccessToken();
   }
 
-  async clearAccessToken(): Promise<void> {
-    await this.repo.clearAccessToken();
+  clearAccessToken(): void {
+    this.repo.clearAccessToken();
   }
 
-  async getVerifyCache(token: Token | null): Promise<boolean | null> {
-    return await this.repo.getVerifyCache(token);
+  getVerifyCache(token: Token | null): boolean | null {
+    return this.repo.getVerifyCache(token);
   }
 
-  async setVerifyCache(
+  setVerifyCache(
     token: Token | null,
     verified: boolean
-  ): Promise<boolean | null> {
-    await this.repo.setVerifyCache(token, verified);
-    return await this.repo.getVerifyCache(token);
+  ): boolean | null {
+    this.repo.setVerifyCache(token, verified);
+    return this.repo.getVerifyCache(token);
   }
 
-  async clearVerifyCache(): Promise<void> {
-    await this.repo.clearVerifyCache();
+  clearVerifyCache(): void {
+    this.repo.clearVerifyCache();
   }
 
   async refreshNewToken(): Promise<Token | false> {
-    const refreshTokenKey = await this.repo.getRefreshTokenKey();
+    const refreshTokenKey = this.repo.getRefreshTokenKey();
 
     if (!refreshTokenKey) {
-      await this.repo.clearAccessToken();
+      this.repo.clearAccessToken();
       return false;
     }
 
@@ -64,15 +64,15 @@ export class TokenManager {
     })) as ApiResp<RefreshToken>;
 
     if (resp.status === "error") {
-      await this.repo.clearAccessToken();
-      await this.repo.clearRefreshTokenKey();
+      this.repo.clearAccessToken();
+      this.repo.clearRefreshTokenKey();
       return false;
     }
 
     const accessToken = resp.data?.access;
 
     if (accessToken) {
-      await this.repo.setAccessToken(accessToken);
+      this.repo.setAccessToken(accessToken);
     }
 
     return accessToken || false;
@@ -80,7 +80,7 @@ export class TokenManager {
 
   async verifyToken(token: Token | null): Promise<boolean> {
     try {
-      const cached = await this.repo.getVerifyCache(token);
+      const cached = this.repo.getVerifyCache(token);
 
       if (cached !== null) {
         return cached;
@@ -90,7 +90,7 @@ export class TokenManager {
         const resp = (await authApi.verifyToken(token)) as ApiResp<VerifyToken>;
 
         if (resp.status === "success") {
-          await this.repo.setVerifyCache(token, true);
+          this.repo.setVerifyCache(token, true);
           return true;
         }
       }
@@ -98,7 +98,7 @@ export class TokenManager {
       const accessToken = await this.refreshNewToken();
       const verified = !!accessToken;
 
-      await this.repo.setVerifyCache(
+      this.repo.setVerifyCache(
         typeof accessToken === "string" ? accessToken : null,
         verified
       );

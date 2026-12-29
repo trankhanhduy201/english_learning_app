@@ -61,11 +61,9 @@ const UserLayout = () => {
         <CountdownLogoutModal
           seconds={5}
           onFinish={() => {
-            void storage.clear().catch((error) => {
-              console.error("Failed to clear local storage", error);
-            });
             setIsLogged(false);
             setIsExpired(false);
+            storage.clear();
           }}
         />
       )}
